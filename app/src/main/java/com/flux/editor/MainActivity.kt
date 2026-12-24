@@ -21,6 +21,11 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -48,7 +53,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             var classic by remember { mutableStateOf(prefs.getBoolean("classic", false)) }
             var welcomed by remember { mutableStateOf(prefs.getBoolean("welcome_done", false)) }
-            var selected by remember { mutableStateOf<Uri?>(null) }
+            var selected by remember { mutableStateOf(prefs.getString("last_project", null)?.let(Uri::parse)) }
             var selectedAudio by remember { mutableStateOf<Uri?>(null) }
             var page by remember { mutableStateOf("home") }
             val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -63,6 +68,7 @@ class MainActivity : ComponentActivity() {
                     runCatching {
                         contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
+                    prefs.edit().putString("last_project", uri.toString()).apply()
                     page = "editor"
                 }
             }
@@ -215,28 +221,48 @@ private fun MainContent(
     val exportContext = LocalContext.current
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("FLUX", fontSize = 30.sp, color = Color.White, fontWeight = FontWeight.Bold)
             Text(if (classic) "CLASSIC" else "LIQUID GLASS", color = Accent, fontSize = 11.sp)
         }
-        if (page == "home") {
-            Text("Create without limits.", color = Color.LightGray)
-            GlassPanel(classic) {
-                Text("Новый проект", fontSize = 22.sp)
-                Text("Импортируй видео и начни монтаж", color = Color.LightGray)
-                Button(onClick = onPickVideo) { Text("Выбрать видео") }
+        when (page) {
+            "home" -> {
+                Text("Проекты", fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                Button(onClick = onPickVideo, modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                    Icon(Icons.Default.Add, null)
+                    Text("Новый проект")
+                }
+                if (selected != null) {
+                    GlassPanel(classic) {
+                        Text("Последний проект", fontWeight = FontWeight.Bold)
+                        Text(selected.lastPathSegment ?: "Видео")
+                        Button(onClick = { onPageChange("editor") }) { Text("Продолжить монтаж") }
+                    }
+                } else Text("Здесь появится последний импортированный клип.")
             }
-            GlassPanel(classic) {
-                Text("Библиотека эффектов", fontSize = 19.sp)
-                Text("Tracking Boxes · GlitchSync", color = Accent)
-                Text("Эффекты пока находятся в разработке и не применяются к видео.", color = Color.LightGray)
+            "templates" -> {
+                Text("Шаблоны", fontSize = 32.sp)
+                Text("Каталог шаблонов пока пуст.")
             }
-            Spacer(Modifier.weight(1f))
-            OutlinedButton(onClick = onToggleTheme, modifier = Modifier.fillMaxWidth()) {
-                Text(if (classic) "Включить Liquid Glass" else "Отключить Liquid Glass")
+            "news" -> {
+                Text("Новости FLUX", fontSize = 32.sp)
+                Text("Локальная тестовая версия редактора.")
             }
-        } else {
+            "settings" -> {
+                Text("Настройки", fontSize = 32.sp)
+                GlassPanel(classic) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Liquid Glass")
+                            Text("Стеклянное оформление", color = Color.LightGray)
+                        }
+                        Switch(checked = !classic, onCheckedChange = { onToggleTheme() })
+                    }
+                }
+            }
+            else -> {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("МОНТАЖ", fontSize = 20.sp)
                 TextButton(onClick = { onPageChange("home") }) { Text("Назад") }
@@ -294,6 +320,23 @@ private fun MainContent(
                 Spacer(Modifier.height(8.dp))
                 Text("GlitchSync", color = Accent)
                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
+            }
+            }
+        }
+        }
+        if (page != "editor") {
+            val shape = RoundedCornerShape(28.dp)
+            NavigationBar(
+                modifier = Modifier.fillMaxWidth().clip(shape).border(1.dp, Color.White.copy(alpha = if (classic) 0f else 0.18f), shape),
+                containerColor = if (classic) Panel else Color(0xFF252A39),
+                tonalElevation = 0.dp,
+                windowInsets = WindowInsets(0, 0, 0, 0)
+            ) {
+                NavigationBarItem(selected = page == "home", onClick = { onPageChange("home") }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Проекты", fontSize = 10.sp) })
+                NavigationBarItem(selected = page == "templates", onClick = { onPageChange("templates") }, icon = { Icon(Icons.Default.Star, null) }, label = { Text("Шаблоны", fontSize = 10.sp) })
+                NavigationBarItem(selected = false, onClick = onPickVideo, icon = { Icon(Icons.Default.Add, "Создать") })
+                NavigationBarItem(selected = page == "news", onClick = { onPageChange("news") }, icon = { Icon(Icons.Default.Info, null) }, label = { Text("Новости", fontSize = 10.sp) })
+                NavigationBarItem(selected = page == "settings", onClick = { onPageChange("settings") }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text("Опции", fontSize = 10.sp) })
             }
         }
     }
