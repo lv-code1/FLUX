@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
                             GlassPanel(classic) {
                                 Text("Библиотека эффектов", fontSize = 19.sp)
                                 Text("Tracking Boxes · GlitchSync", color = Accent)
-                                Text("Эффекты запланированы к реализации; пока это не рабочие фильтры.", color = Color.LightGray)
+                                Text("Эффекты пока находятся в разработке и не применяются к видео.", color = Color.LightGray)
                             }
                             Spacer(Modifier.weight(1f))
                             OutlinedButton(onClick = {
@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
                             }
                             GlassPanel(classic) {
                                 Text(selected?.lastPathSegment ?: "Клип выбран")
-                                Text("Предпросмотр и монтажный движок подключаются поэтапно.", color = Color.LightGray)
+                                Text("Экран редактора — ранний каркас.", color = Color.LightGray)
                             }
                             GlassPanel(classic) {
                                 Text("TIMELINE")
@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
                             GlassPanel(classic) {
                                 Text("ЭФФЕКТЫ")
                                 Text("Tracking Boxes", color = Accent)
-                                Text("До 15 LK-трекеров · рамки 50 px · HELP / ME / PLEASE / ?")
+                                Text("Lucas–Kanade · до 15 трекеров · 50 px · HELP / ME / PLEASE / ?")
                                 Spacer(Modifier.height(8.dp))
                                 Text("GlitchSync", color = Accent)
                                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
@@ -101,15 +101,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun GlassPanel(classic: Boolean, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(24.dp)
-    Column(
-        Modifier.fillMaxWidth()
-            .background(
-                if (classic) Panel else Brush.linearGradient(listOf(Color(0xFF252B40), Color(0xFF111522))),
-                shape
-            )
-            .then(if (!classic) Modifier.border(1.dp, Color.White.copy(alpha = 0.16f), shape) else Modifier)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        content = content
-    )
+    val base = Modifier.fillMaxWidth().then(
+        if (classic) Modifier.background(Panel, shape)
+        else Modifier.background(
+            Brush.linearGradient(listOf(Color(0xFF252B40), Color(0xFF111522))), shape
+        ).border(1.dp, Color.White.copy(alpha = 0.16f), shape)
+    ).padding(18.dp)
+    Column(base, verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
 }
