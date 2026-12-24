@@ -22,7 +22,9 @@ object VideoExporter {
         context: Context,
         source: Uri,
         onCompleted: (Uri) -> Unit,
-        onError: (Throwable) -> Unit
+        onError: (Throwable) -> Unit,
+        startMs: Long = 0,
+        endMs: Long = Long.MAX_VALUE
     ): ExportHandle {
         val directory = context.getExternalFilesDir(Environment.DIRECTORY_MOVIES)
             ?: File(context.filesDir, "exports")
@@ -50,7 +52,10 @@ object VideoExporter {
             .setVideoMimeType(MimeTypes.VIDEO_H264)
             .addListener(listener)
             .build()
-        val edited = EditedMediaItem.Builder(MediaItem.fromUri(source)).build()
+        val clipping = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs)
+        if (endMs != Long.MAX_VALUE) clipping.setEndPositionMs(endMs)
+        val item = MediaItem.Builder().setUri(source).setClippingConfiguration(clipping.build()).build()
+        val edited = EditedMediaItem.Builder(item).build()
         transformer.start(edited, output.absolutePath)
         return ExportHandle(transformer, output)
     }
