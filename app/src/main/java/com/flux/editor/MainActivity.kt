@@ -256,7 +256,7 @@ private fun MainContent(
                                     selected,
                                     onCompleted = { file ->
                                         exporting = false
-                                        exportStatus = "Готово: ${file.name}"
+                                        exportStatus = "Сохранено в галерею: ${file.lastPathSegment ?: "FLUX.mp4"}"
                                     },
                                     onError = { error ->
                                         exporting = false
