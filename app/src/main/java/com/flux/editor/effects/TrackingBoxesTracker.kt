@@ -5,6 +5,8 @@ import org.opencv.core.CvType
 import org.opencv.core.Mat
 import org.opencv.core.MatOfPoint
 import org.opencv.core.MatOfPoint2f
+import org.opencv.core.MatOfByte
+import org.opencv.core.MatOfFloat
 import org.opencv.core.Point
 import org.opencv.core.Rect
 import org.opencv.core.Scalar
@@ -91,13 +93,12 @@ class TrackingBoxesTracker(
         if (tracks.isEmpty()) return
         val from = MatOfPoint2f(*tracks.map { it.point }.toTypedArray())
         val to = MatOfPoint2f()
-        val status = Mat()
-        val errors = Mat()
+        val status = MatOfByte()
+        val errors = MatOfFloat()
         try {
             Video.calcOpticalFlowPyrLK(previous, current, from, to, status, errors)
             val next = to.toArray()
-            val flags = ByteArray(status.rows() * status.cols())
-            if (flags.isNotEmpty()) status.get(0, 0, flags)
+            val flags = status.toArray()
             val surviving = mutableListOf<Track>()
             tracks.forEachIndexed { index, track ->
                 if (index < next.size && index < flags.size && flags[index].toInt() != 0) {
