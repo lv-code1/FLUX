@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import com.flux.editor.export.VideoExporter
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -211,6 +212,8 @@ private fun MainContent(
     onPickAudio: () -> Unit,
     onToggleTheme: () -> Unit
 ) {
+    var exportStatus by remember { mutableStateOf("") }
+    var exporting by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("FLUX", fontSize = 30.sp, color = Color.White, fontWeight = FontWeight.Bold)
@@ -241,6 +244,36 @@ private fun MainContent(
                 Text(selected?.lastPathSegment ?: "Клип выбран")
                 if (selected != null) VideoPreview(selected)
                 else Text("Выбери видео для предпросмотра", color = Color.LightGray)
+                if (selected != null) {
+                    Button(
+                        onClick = {
+                            exporting = true
+                            exportStatus = "Экспортируем MP4…"
+                            runCatching {
+                                VideoExporter.export(
+                                    LocalContext.current,
+                                    selected,
+                                    onCompleted = { file ->
+                                        exporting = false
+                                        exportStatus = "Готово: ${file.name}"
+                                    },
+                                    onError = { error ->
+                                        exporting = false
+                                        exportStatus = "Ошибка экспорта: ${error.message ?: "неизвестная ошибка"}"
+                                    }
+                                )
+                            }.onFailure {
+                                exporting = false
+                                exportStatus = "Ошибка экспорта: ${it.message ?: "не удалось начать"}"
+                            }
+                        },
+                        enabled = !exporting,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(if (exporting) "Экспорт…" else "Экспорт MP4")
+                    }
+                    if (exportStatus.isNotBlank()) Text(exportStatus, color = Accent, fontSize = 12.sp)
+                }
             }
             GlassPanel(classic) {
                 Text("TIMELINE")
