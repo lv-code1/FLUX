@@ -2,18 +2,15 @@
 Native Android video editor prototype (Kotlin + Jetpack Compose). No WebView.
 
 ## Build
-GitHub Actions builds a debug APK on pushes to main and manual dispatch.
-Open **Actions → Android Debug APK → Artifacts** to download it.
+GitHub Actions is configured to build a debug APK on pushes to `main` and on manual dispatch. Open **Actions → Android Debug APK → Artifacts** to download a successful build.
 
-## Current prototype
-- Native Compose interface and persistent Liquid Glass / Classic toggle.
-- Native Android video picker.
-- Editor/timeline and effect-library UI scaffolding.
-- Target device baseline: Android 8+; test target Android 14.
+## Implemented effect-engine modules in this revision
+- **Tracking Boxes core:** OpenCV Lucas–Kanade optical-flow point tracking, up to 15 points, 50 px box geometry, redetection every 30 frames, 1–3 second lifetimes, feature detection using quality 0.3 / min distance 8 / block size 7, labels HELP / ME / PLEASE / ?, and randomized connector geometry.
+- **GlitchSync analysis core:** offline PCM analysis per video frame, RMS loudness plus bass/high-frequency Goertzel bands, automatic combined effect decisions for frame shuffle, RGB shift, pixelation and block glitch. Produces a frame-indexed plan to preserve sync independently of playback speed.
+- Compose UI scaffold, persistent Liquid Glass / Classic theme toggle, and Android video picker.
 
-## Planned engine work
-- Tracking Boxes: port the supplied Python/OpenCV Lucas–Kanade optical-flow algorithm (up to 15 trackers, 50 px boxes, 30-frame redetection, 1–3 s lifetime, HELP/ME/PLEASE/? labels and white connector lines).
-- GlitchSync: pre-analyze audio and automatically combine frame slicing/shuffle, RGB/color distortion, pixelation and block distortion.
-- Real multitrack editing, keyframes, preview parity and MP4 export.
+## Important integration status
+These are effect-analysis/tracking modules, not yet a complete video-rendering pipeline. The app UI does not yet decode the selected clip/audio into these modules, draw Tracking Boxes onto frames, apply GlitchSync pixel operations in the Media3 export pipeline, or provide finished preview/export parity. The editor timeline, keyframes and project persistence are also still in progress. Do not treat the current APK as a finished CapCut replacement.
 
-**Important:** this commit is a prototype scaffold, not a finished editor. Tracking Boxes and GlitchSync are specified but not yet implemented. APK build status must be confirmed in Actions before installation.
+## Device target
+minSdk 26; compile/target SDK 35. Test target includes Android 14 devices.
