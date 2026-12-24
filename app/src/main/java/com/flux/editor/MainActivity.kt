@@ -3,6 +3,9 @@ package com.flux.editor
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.media.MediaMetadataRetriever
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.platform.LocalContext
 import androidx.media3.common.MediaItem
@@ -221,6 +224,22 @@ private fun MainContent(
     val exportContext = LocalContext.current
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
+    var duration by remember(selected) { mutableStateOf(0L) }
+    var trim by remember(selected) { mutableStateOf(0f..1f) }
+    LaunchedEffect(selected) {
+        duration = withContext(Dispatchers.IO) {
+            runCatching {
+                val retriever = MediaMetadataRetriever()
+                try {
+                    retriever.setDataSource(exportContext, selected ?: return@withContext 0L)
+                    retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                } finally { retriever.release() }
+            }.getOrDefault(0L)
+        }
+    }
+    val startMs = (duration * trim.start).toLong()
+    val endMs = (duration * trim.endInclusive).toLong()
+
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -269,7 +288,7 @@ private fun MainContent(
             }
             GlassPanel(classic) {
                 Text(selected?.lastPathSegment ?: "Клип выбран")
-                if (selected != null) VideoPreview(selected)
+                if (selected != null) VideoPreview(selected, startMs, if (duration > 0) endMs else Long.MAX_VALUE)
                 else Text("Выбери видео для предпросмотра", color = Color.LightGray)
                 if (selected != null) {
                     Button(
@@ -280,6 +299,8 @@ private fun MainContent(
                                 VideoExporter.export(
                                     exportContext,
                                     selected,
+                                    startMs = startMs,
+                                    endMs = if (duration > 0) endMs else Long.MAX_VALUE,
                                     onCompleted = { file ->
                                         exporting = false
                                         exportStatus = "Сохранено в галерею: ${file.lastPathSegment ?: "FLUX.mp4"}"
@@ -294,7 +315,7 @@ private fun MainContent(
                                 exportStatus = "Ошибка экспорта: ${it.message ?: "не удалось начать"}"
                             }
                         },
-                        enabled = !exporting,
+                        enabled = !exporting && (duration == 0L || endMs > startMs),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(if (exporting) "Экспорт…" else "Экспорт MP4")
@@ -304,10 +325,12 @@ private fun MainContent(
             }
             GlassPanel(classic) {
                 Text("TIMELINE")
-                Text("VIDEO  ━━━━━━━━━━━━━", color = Accent)
-                Text("OVERLAY ━━━━━━━━━━━")
-                Text("TEXT   ━━━━━━━━━━━━━")
-                Text("AUDIO  ━━━━━━━━━━━━━")
+                Text("Видео • ${duration / 1000.0} с", color = Accent)
+                if (duration > 0) {
+                    RangeSlider(value = trim, onValueChange = { if ((it.endInclusive - it.start) * duration >= 100) trim = it }, enabled = !exporting)
+                    Text("Обрезка: ${startMs / 1000.0} — ${endMs / 1000.0} с")
+                    TextButton(onClick = { trim = 0f..1f }) { Text("Сбросить обрезку") }
+                }
                 Text(selectedAudio?.lastPathSegment ?: "Аудио не добавлено", color = Color.LightGray)
                 OutlinedButton(onClick = onPickAudio, modifier = Modifier.fillMaxWidth()) {
                     Text("Добавить музыку")
@@ -343,14 +366,18 @@ private fun MainContent(
 }
 
 @Composable
-private fun VideoPreview(uri: Uri) {
+private fun VideoPreview(uri: Uri, startMs: Long, endMs: Long) {
     val context = LocalContext.current
     val player = remember(uri) {
         ExoPlayer.Builder(context).build().apply {
-            setMediaItem(MediaItem.fromUri(uri))
-            prepare()
             playWhenReady = false
         }
+    }
+    LaunchedEffect(player, startMs, endMs) {
+        val clip = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs)
+        if (endMs != Long.MAX_VALUE && endMs > startMs) clip.setEndPositionMs(endMs)
+        player.setMediaItem(MediaItem.Builder().setUri(uri).setClippingConfiguration(clip.build()).build())
+        player.prepare()
     }
     DisposableEffect(player) {
         onDispose { player.release() }
