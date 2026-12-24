@@ -212,6 +212,7 @@ private fun MainContent(
     onPickAudio: () -> Unit,
     onToggleTheme: () -> Unit
 ) {
+    val exportContext = LocalContext.current
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -251,7 +252,7 @@ private fun MainContent(
                             exportStatus = "Экспортируем MP4…"
                             runCatching {
                                 VideoExporter.export(
-                                    LocalContext.current,
+                                    exportContext,
                                     selected,
                                     onCompleted = { file ->
                                         exporting = false
