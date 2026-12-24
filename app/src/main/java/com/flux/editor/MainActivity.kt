@@ -27,6 +27,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.foundation.layout.*
@@ -244,6 +248,11 @@ private fun MainContent(
     val startMs = (duration * trim.start).toLong()
     val endMs = (duration * trim.endInclusive).toLong()
 
+    Box(Modifier.fillMaxSize()) {
+        if (!classic) Canvas(Modifier.fillMaxSize().blur(55.dp)) {
+            drawCircle(Color(0xFF35306B), size.width * 0.65f, Offset(size.width * 0.12f, size.height * 0.22f))
+            drawCircle(Color(0xFF163B50), size.width * 0.55f, Offset(size.width * 0.95f, size.height * 0.83f))
+        }
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -361,7 +370,7 @@ private fun MainContent(
             val shape = RoundedCornerShape(28.dp)
             NavigationBar(
                 modifier = Modifier.fillMaxWidth().clip(shape).border(1.dp, Color.White.copy(alpha = if (classic) 0f else 0.18f), shape),
-                containerColor = if (classic) Panel else Color(0xFF252A39),
+                containerColor = if (classic) Panel else Color(0xFF252A39).copy(alpha = 0.68f),
                 tonalElevation = 0.dp,
                 windowInsets = WindowInsets(0, 0, 0, 0)
             ) {
@@ -372,6 +381,7 @@ private fun MainContent(
                 NavigationBarItem(selected = page == "settings", onClick = { onPageChange("settings") }, icon = { Icon(Icons.Default.Settings, null) }, label = { Text("Опции", fontSize = 10.sp) })
             }
         }
+    }
     }
 }
 
@@ -420,8 +430,8 @@ private fun GlassPanel(classic: Boolean, content: @Composable ColumnScope.() -> 
     val base = Modifier.fillMaxWidth().then(
         if (classic) Modifier.background(Panel, shape)
         else Modifier.background(
-            Brush.linearGradient(listOf(Color(0xFF252B40), Color(0xFF111522))), shape
-        ).border(1.dp, Color.White.copy(alpha = 0.16f), shape)
+            Brush.linearGradient(listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.035f))), shape
+        ).border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = 0.38f), Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.16f))), shape)
     ).padding(18.dp)
     Column(base, verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
 }
