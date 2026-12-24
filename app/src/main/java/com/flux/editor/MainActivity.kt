@@ -66,8 +66,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
             val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-                selected = uri
                 if (uri != null) {
+                    selected = uri
                     runCatching {
                         contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
@@ -210,6 +210,7 @@ private fun WelcomeScreen(onStart: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MainContent(
     classic: Boolean,
@@ -374,6 +375,7 @@ private fun VideoPreview(uri: Uri, startMs: Long, endMs: Long) {
         }
     }
     LaunchedEffect(player, startMs, endMs) {
+        kotlinx.coroutines.delay(250)
         val clip = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs)
         if (endMs != Long.MAX_VALUE && endMs > startMs) clip.setEndPositionMs(endMs)
         player.setMediaItem(MediaItem.Builder().setUri(uri).setClippingConfiguration(clip.build()).build())
