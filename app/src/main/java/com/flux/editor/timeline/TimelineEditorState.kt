@@ -152,7 +152,7 @@ class TimelineEditorState(
         val before = snapshot()
         val beforeClips = clips
         val beforePlayhead = playheadMs
-        val result = runCatching { block() }.getOrElse { throw it }
+        block()
         if (clips == beforeClips && playheadMs == beforePlayhead) return EditResult.NOTHING_TO_DO
         undoStack.addLast(before)
         while (undoStack.size > historyLimit.coerceAtLeast(1)) undoStack.removeFirst()
