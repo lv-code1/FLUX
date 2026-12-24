@@ -210,6 +210,7 @@ private fun WelcomeScreen(onStart: () -> Unit) {
     }
 }
 
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MainContent(
@@ -223,6 +224,8 @@ private fun MainContent(
     onToggleTheme: () -> Unit
 ) {
     val exportContext = LocalContext.current
+    var filter by remember(selected) { mutableStateOf("Оригинал") }
+    val videoEffects = remember(filter) { fluxEffects(filter) }
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
     var duration by remember(selected) { mutableStateOf(0L) }
@@ -289,7 +292,7 @@ private fun MainContent(
             }
             GlassPanel(classic) {
                 Text(selected?.lastPathSegment ?: "Клип выбран")
-                if (selected != null) VideoPreview(selected, startMs, if (duration > 0) endMs else Long.MAX_VALUE)
+                if (selected != null) VideoPreview(selected, startMs, if (duration > 0) endMs else Long.MAX_VALUE, videoEffects)
                 else Text("Выбери видео для предпросмотра", color = Color.LightGray)
                 if (selected != null) {
                     Button(
@@ -301,6 +304,7 @@ private fun MainContent(
                                     exportContext,
                                     selected,
                                     startMs = startMs,
+                                    videoEffects = videoEffects,
                                     endMs = if (duration > 0) endMs else Long.MAX_VALUE,
                                     onCompleted = { file ->
                                         exporting = false
@@ -338,11 +342,16 @@ private fun MainContent(
                 }
             }
             GlassPanel(classic) {
-                Text("ЭФФЕКТЫ")
-                Text("Tracking Boxes", color = Accent)
+                Text("ЭФФЕКТЫ", fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("Оригинал", "Моно", "Негатив").forEach { name ->
+                        FilterChip(selected = filter == name, onClick = { filter = name }, label = { Text(name) }, enabled = !exporting)
+                    }
+                }
+                Text("Tracking Boxes · в разработке", color = Color.Gray)
                 Text("Lucas–Kanade · до 15 трекеров · 50 px · HELP / ME / PLEASE / ?")
                 Spacer(Modifier.height(8.dp))
-                Text("GlitchSync", color = Accent)
+                Text("GlitchSync · в разработке", color = Color.Gray)
                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
             }
             }
@@ -366,8 +375,16 @@ private fun MainContent(
     }
 }
 
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private fun fluxEffects(filter: String): List<androidx.media3.common.Effect> = when(filter) {
+    "Моно" -> listOf(androidx.media3.effect.RgbFilter.createGrayscaleFilter())
+    "Негатив" -> listOf(androidx.media3.effect.RgbFilter.createInvertedFilter())
+    else -> emptyList()
+}
+
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-private fun VideoPreview(uri: Uri, startMs: Long, endMs: Long) {
+private fun VideoPreview(uri: Uri, startMs: Long, endMs: Long, effects: List<androidx.media3.common.Effect>) {
     val context = LocalContext.current
     val player = remember(uri) {
         ExoPlayer.Builder(context).build().apply {
@@ -381,6 +398,7 @@ private fun VideoPreview(uri: Uri, startMs: Long, endMs: Long) {
         player.setMediaItem(MediaItem.Builder().setUri(uri).setClippingConfiguration(clip.build()).build())
         player.prepare()
     }
+    LaunchedEffect(player, effects) { player.setVideoEffects(effects) }
     DisposableEffect(player) {
         onDispose { player.release() }
     }
