@@ -15,6 +15,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.Transformer
 import java.io.File
 
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 object VideoExporter {
     data class ExportHandle(val transformer: Transformer, val outputFile: File)
 
@@ -24,7 +25,8 @@ object VideoExporter {
         onCompleted: (Uri) -> Unit,
         onError: (Throwable) -> Unit,
         startMs: Long = 0,
-        endMs: Long = Long.MAX_VALUE
+        endMs: Long = Long.MAX_VALUE,
+        videoEffects: List<androidx.media3.common.Effect> = emptyList()
     ): ExportHandle {
         val directory = context.getExternalFilesDir(Environment.DIRECTORY_MOVIES)
             ?: File(context.filesDir, "exports")
@@ -55,7 +57,7 @@ object VideoExporter {
         val clipping = MediaItem.ClippingConfiguration.Builder().setStartPositionMs(startMs)
         if (endMs != Long.MAX_VALUE) clipping.setEndPositionMs(endMs)
         val item = MediaItem.Builder().setUri(source).setClippingConfiguration(clipping.build()).build()
-        val edited = EditedMediaItem.Builder(item).build()
+        val edited = EditedMediaItem.Builder(item).setEffects(androidx.media3.transformer.Effects(emptyList(), videoEffects)).build()
         transformer.start(edited, output.absolutePath)
         return ExportHandle(transformer, output)
     }
