@@ -3,6 +3,11 @@ package com.flux.editor
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.platform.LocalContext
+import androidx.media3.common.MediaItem
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -43,7 +48,14 @@ class MainActivity : ComponentActivity() {
             var classic by remember { mutableStateOf(prefs.getBoolean("classic", false)) }
             var welcomed by remember { mutableStateOf(prefs.getBoolean("welcome_done", false)) }
             var selected by remember { mutableStateOf<Uri?>(null) }
+            var selectedAudio by remember { mutableStateOf<Uri?>(null) }
             var page by remember { mutableStateOf("home") }
+            val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                selectedAudio = uri
+                if (uri != null) runCatching {
+                    contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            }
             val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                 selected = uri
                 if (uri != null) {
@@ -67,9 +79,11 @@ class MainActivity : ComponentActivity() {
                         MainContent(
                             classic = classic,
                             selected = selected,
+                            selectedAudio = selectedAudio,
                             page = page,
                             onPageChange = { page = it },
                             onPickVideo = { picker.launch(arrayOf("video/*")) },
+                            onPickAudio = { audioPicker.launch(arrayOf("audio/*")) },
                             onToggleTheme = {
                                 classic = !classic
                                 prefs.edit().putBoolean("classic", classic).apply()
@@ -190,9 +204,11 @@ private fun WelcomeScreen(onStart: () -> Unit) {
 private fun MainContent(
     classic: Boolean,
     selected: Uri?,
+    selectedAudio: Uri?,
     page: String,
     onPageChange: (String) -> Unit,
     onPickVideo: () -> Unit,
+    onPickAudio: () -> Unit,
     onToggleTheme: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -223,7 +239,8 @@ private fun MainContent(
             }
             GlassPanel(classic) {
                 Text(selected?.lastPathSegment ?: "Клип выбран")
-                Text("Экран редактора — ранний каркас.", color = Color.LightGray)
+                if (selected != null) VideoPreview(selected)
+                else Text("Выбери видео для предпросмотра", color = Color.LightGray)
             }
             GlassPanel(classic) {
                 Text("TIMELINE")
@@ -231,6 +248,10 @@ private fun MainContent(
                 Text("OVERLAY ━━━━━━━━━━━")
                 Text("TEXT   ━━━━━━━━━━━━━")
                 Text("AUDIO  ━━━━━━━━━━━━━")
+                Text(selectedAudio?.lastPathSegment ?: "Аудио не добавлено", color = Color.LightGray)
+                OutlinedButton(onClick = onPickAudio, modifier = Modifier.fillMaxWidth()) {
+                    Text("Добавить музыку")
+                }
             }
             GlassPanel(classic) {
                 Text("ЭФФЕКТЫ")
@@ -242,6 +263,31 @@ private fun MainContent(
             }
         }
     }
+}
+
+@Composable
+private fun VideoPreview(uri: Uri) {
+    val context = LocalContext.current
+    val player = remember(uri) {
+        ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri(uri))
+            prepare()
+            playWhenReady = false
+        }
+    }
+    DisposableEffect(player) {
+        onDispose { player.release() }
+    }
+    AndroidView(
+        factory = { viewContext ->
+            PlayerView(viewContext).apply {
+                this.player = player
+                useController = true
+            }
+        },
+        update = { it.player = player },
+        modifier = Modifier.fillMaxWidth().height(220.dp)
+    )
 }
 
 @Composable
