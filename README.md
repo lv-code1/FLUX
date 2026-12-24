@@ -1,16 +1,21 @@
 # FLUX
-Native Android video editor prototype (Kotlin + Jetpack Compose). No WebView.
+Native Android video editor project built with Kotlin + Jetpack Compose. No WebView.
 
-## Build
-GitHub Actions is configured to build a debug APK on pushes to `main` and on manual dispatch. Open **Actions → Android Debug APK → Artifacts** to download a successful build.
+## Build and test
+GitHub Actions builds a debug APK on pushes to `main` and on manual dispatch. Only a successful run with a published `FLUX-debug-APK` artifact is an installable test build.
 
-## Implemented effect-engine modules in this revision
-- **Tracking Boxes core:** OpenCV Lucas–Kanade optical-flow point tracking, up to 15 points, 50 px box geometry, redetection every 30 frames, 1–3 second lifetimes, feature detection using quality 0.3 / min distance 8 / block size 7, labels HELP / ME / PLEASE / ?, and randomized connector geometry.
-- **GlitchSync analysis core:** offline PCM analysis per video frame, RMS loudness plus bass/high-frequency Goertzel bands, automatic combined effect decisions for frame shuffle, RGB shift, pixelation and block glitch. Produces a frame-indexed plan to preserve sync independently of playback speed.
-- Compose UI scaffold, persistent Liquid Glass / Classic theme toggle, and Android video picker.
+## Current implementation
+- First-launch animated FLUX welcome screen; completion is persisted.
+- Liquid Glass / Classic appearance preference is persisted.
+- Native video picker and Media3 ExoPlayer preview.
+- Audio file picker.
+- Media3 Transformer H.264 MP4 export, published to Movies/FLUX in the device gallery on Android 10+.
+- Timeline editing model with video/overlay/text/audio track types, clip add/remove/move/split/trim, transform properties, and undo/redo history.
+- Tracking Boxes algorithm and OpenCV overlay renderer.
+- GlitchSync offline audio analysis, MediaCodec PCM decoder, and Bitmap frame processor.
 
-## Important integration status
-These are effect-analysis/tracking modules, not yet a complete video-rendering pipeline. The app UI does not yet decode the selected clip/audio into these modules, draw Tracking Boxes onto frames, apply GlitchSync pixel operations in the Media3 export pipeline, or provide finished preview/export parity. The editor timeline, keyframes and project persistence are also still in progress. Do not treat the current APK as a finished CapCut replacement.
+## Current limitations
+The project is still under active development and must not be described as a finished CapCut replacement. The selected audio is imported but is not yet mixed into the exported video. The timeline model is not yet connected to the visual timeline controls or export composition. Tracking Boxes and GlitchSync processing cores are not yet connected end-to-end to decoded video frames, live preview, and MP4 export. Keyframe animation, multi-clip composition, transition rendering, and project persistence remain to be integrated. Every code change is checked through the Android Gradle build workflow; a successful build and device test are required before claiming a working APK.
 
 ## Device target
-minSdk 26; compile/target SDK 35. Test target includes Android 14 devices.
+minSdk 26; compile/target SDK 35. Test target includes Android 14 devices such as HONOR X7c.
