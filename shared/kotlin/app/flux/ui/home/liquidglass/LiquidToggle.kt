@@ -57,6 +57,7 @@ fun LiquidToggle(
     modifier: Modifier = Modifier,
     interactive: Boolean = true,
     enabled: Boolean = true,
+    includeSemantics: Boolean = true,
 ) {
     val latestSelected = rememberUpdatedState(selected)
     val latestOnSelect = rememberUpdatedState(onSelect)
@@ -120,16 +121,17 @@ fun LiquidToggle(
     }
 
     val trackBackdrop = rememberLayerBackdrop()
+    val controlModifier = if (includeSemantics) modifier.semantics {
+        role = Role.Switch
+        toggleableState = if (latestSelected.value()) ToggleableState.On else ToggleableState.Off
+        if (enabled) onClick {
+            latestOnSelect.value(!latestSelected.value())
+            true
+        } else disabled()
+    } else modifier
 
     Box(
-        modifier.semantics {
-            role = Role.Switch
-            toggleableState = if (latestSelected.value()) ToggleableState.On else ToggleableState.Off
-            if (enabled) onClick {
-                latestOnSelect.value(!latestSelected.value())
-                true
-            } else disabled()
-        },
+        controlModifier,
         contentAlignment = Alignment.CenterStart
     ) {
         Box(
