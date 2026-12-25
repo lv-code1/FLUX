@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.ui.theme.fluxPanelBorder
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -340,7 +342,7 @@ private fun RailEditorBody(state: EditorState, onExit: () -> Unit, addLibrary: A
 
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.SideFrame(dock: Dp?, target: String, content: @Composable () -> Unit, rail: @Composable () -> Unit) {
-    val solid = Modifier.background(Am.Panel).pointerInput(Unit) {}
+    val solid = Modifier.background(Am.Panel).fluxPanelBorder().pointerInput(Unit) {}
     val place = if (dock == null) Modifier.align(Alignment.CenterEnd).padding(end = SideRailWidth).width(SideWidth).fillMaxHeight()
         else Modifier.align(Alignment.BottomStart).imePadding().padding(start = LeftRailWidth, end = SideRailWidth).fillMaxWidth().height(dock)
     Box(place.then(solid).tutorialTarget(target)) { content() }
@@ -349,7 +351,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SideFrame(dock: Dp?, tar
 
 @Composable
 private fun SidePanels(state: EditorState, addLibrary: AddLibrary, textEdit: Boolean, textUi: TextEditUi, modifier: Modifier) {
-    BoxWithConstraints(modifier.width(SideWidth).fillMaxHeight().background(Am.Panel).pointerInput(Unit) {}.tutorialTarget("side_panel")) {
+    BoxWithConstraints(modifier.width(SideWidth).fillMaxHeight().background(Am.Panel).fluxPanelBorder().pointerInput(Unit) {}.tutorialTarget("side_panel")) {
         CompositionLocalProvider(LocalSideHeight provides maxHeight) {
             if (textEdit) TextEditor(state, textUi, embedded = true)
             else LowerPanels(state, addLibrary, top = true)
