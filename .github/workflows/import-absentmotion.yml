@@ -27,7 +27,7 @@ jobs:
 
       - name: Replace FLUX contents with AbsentMotion source
         run: |
-          rsync -a --delete --exclude='.git/' /tmp/absentmotion/ ./
+          rsync -a --delete --exclude='.git/' --exclude='.github/workflows/' /tmp/absentmotion/ ./
           git status --short
 
       - name: Commit the complete migration
