@@ -10,15 +10,16 @@
   <a href="https://absentmotion.com/"><img alt="Download for your phone" src="https://img.shields.io/badge/Download-for%20your%20phone-f07850?style=for-the-badge"></a>
   <a href="https://absentmotion.com/roadmap.html"><img alt="Roadmap" src="https://img.shields.io/badge/Roadmap-what%27s%20next-7b61ff?style=for-the-badge"></a>
   <a href="https://absentmotion.com/guide.html"><img alt="Guide and docs" src="https://img.shields.io/badge/Guide-and%20docs-2b2b33?style=for-the-badge"></a>
-  <a href="https://forms.gle/6bY8KBPMKc2iUypV6"><img alt="Report a bug" src="https://img.shields.io/badge/Report-a%20bug-2b2b33?style=for-the-badge"></a>
-  <a href="https://forms.gle/5ZohVpB2eBPvzhu4A"><img alt="Suggest a feature" src="https://img.shields.io/badge/Suggest-a%20feature-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/visualerrors"><img alt="Report a bug" src="https://img.shields.io/badge/Report-a%20bug-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/visualerrors"><img alt="Suggest a feature" src="https://img.shields.io/badge/Suggest-a%20feature-2b2b33?style=for-the-badge"></a>
   <a href="https://absentmotion.com/effects/index.html"><img alt="All effects" src="https://img.shields.io/badge/All-effects-2b2b33?style=for-the-badge"></a>
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
 </p>
 <p align="center">
-  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20AbsentMotion%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://t.me/visualerrors"><img alt="Contact" src="https://img.shields.io/badge/Telegram-%40visualerrors-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="FLUX channel" src="https://img.shields.io/badge/FLUX-%40fluxmotion1-00FFA8?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <br>
-  <sub>Found a bug or have an idea? Come tell us on Discord.</sub>
+  <sub>Contact: @visualerrors · Project channel: @fluxmotion1</sub>
 </p>
 
 FLUX is a rebranded build based on AbsentMotion, a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
@@ -265,8 +266,8 @@ There will be weekly updates at minimum, whether it's bug patches, improvement t
 
 AbsentMotion is a young project. Please know these before you rely on it:
 
-- **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) instead.
-- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/Comett1225/AbsentMotion/issues), the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) or the [feature request form](https://forms.gle/5ZohVpB2eBPvzhu4A). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
+- **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [Telegram contact](https://t.me/visualerrors) instead.
+- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/lv-code1/FLUX/issues), the [Telegram contact](https://t.me/visualerrors) or the [Telegram contact](https://t.me/visualerrors). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
 
 ## Why?
 
