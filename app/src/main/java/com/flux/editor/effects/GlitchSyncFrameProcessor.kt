@@ -60,18 +60,24 @@ object GlitchSyncFrameProcessor {
         if (GlitchSyncAnalyzer.Distortion.BLOCK_GLITCH in plan.effects) {
             val blockCount = (2 + plan.strength * 18f).toInt()
             repeat(blockCount) {
-                val blockW = random.nextInt((width / 20).coerceAtLeast(4), (width / 3).coerceAtLeast(5))
-                    .coerceAtMost(width)
-                val blockH = random.nextInt(2, (height / 12).coerceAtLeast(3)).coerceAtMost(height)
+                if (width < 2 || height < 2) return@repeat
+                val minBlockW = minOf(width, 4)
+                val maxBlockW = minOf(width, maxOf(minBlockW, width / 3))
+                val blockW = if (maxBlockW <= minBlockW) minBlockW else random.nextInt(minBlockW, maxBlockW + 1)
+                val minBlockH = minOf(height, 2)
+                val maxBlockH = minOf(height, maxOf(minBlockH, height / 12))
+                val blockH = if (maxBlockH <= minBlockH) minBlockH else random.nextInt(minBlockH, maxBlockH + 1)
                 val x = random.nextInt((width - blockW + 1).coerceAtLeast(1))
                 val y = random.nextInt((height - blockH + 1).coerceAtLeast(1))
-                val shift = random.nextInt(-width / 8, width / 8 + 1)
+                val shiftLimit = (width / 8).coerceAtLeast(1)
+                val shift = random.nextInt(-shiftLimit, shiftLimit + 1)
+                val sourcePixels = pixels.copyOf()
                 for (dy in 0 until blockH) {
-                    val sourceY = y + dy
+                    val row = (y + dy) * width
                     for (dx in 0 until blockW) {
                         val targetX = x + dx
                         val sourceX = (targetX + shift).coerceIn(0, width - 1)
-                        pixels[sourceY * width + targetX] = pixels[sourceY * width + sourceX]
+                        pixels[row + targetX] = sourcePixels[row + sourceX]
                     }
                 }
             }
