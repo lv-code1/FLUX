@@ -28,7 +28,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -369,7 +375,7 @@ private fun MainContent(
         if (page != "editor") {
             val shape = RoundedCornerShape(28.dp)
             NavigationBar(
-                modifier = Modifier.fillMaxWidth().clip(shape).border(1.dp, Color.White.copy(alpha = if (classic) 0f else 0.18f), shape),
+                modifier = Modifier.fillMaxWidth().clip(shape).then(if (classic) Modifier else Modifier.fluxLens()).border(1.dp, Color.White.copy(alpha = if (classic) 0f else 0.18f), shape),
                 containerColor = if (classic) Panel else Color(0xFF252A39).copy(alpha = 0.68f),
                 tonalElevation = 0.dp,
                 windowInsets = WindowInsets(0, 0, 0, 0)
@@ -429,9 +435,48 @@ private fun GlassPanel(classic: Boolean, content: @Composable ColumnScope.() -> 
     val shape = RoundedCornerShape(24.dp)
     val base = Modifier.fillMaxWidth().then(
         if (classic) Modifier.background(Panel, shape)
-        else Modifier.background(
+        else Modifier.clip(shape).fluxLens().background(
             Brush.linearGradient(listOf(Color.White.copy(alpha = 0.14f), Color.White.copy(alpha = 0.035f))), shape
         ).border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = 0.38f), Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.16f))), shape)
     ).padding(18.dp)
     Column(base, verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+}
+
+
+// AGSL lens samples the same procedural ambient field as the screen background,
+// with rounded-edge refraction and chromatic dispersion. No text is distorted.
+@Composable
+private fun Modifier.fluxLens(): Modifier {
+    if (android.os.Build.VERSION.SDK_INT < 33) return this
+    val view = LocalView.current
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    val shader = remember { android.graphics.RuntimeShader("""
+        uniform float2 bounds;
+        uniform float2 origin;
+        uniform float2 screen;
+        half3 field(float2 p) {
+            float a = exp(-dot(p-screen*float2(0.12,0.22),p-screen*float2(0.12,0.22))/(screen.x*screen.x*0.35));
+            float b = exp(-dot(p-screen*float2(0.95,0.83),p-screen*float2(0.95,0.83))/(screen.x*screen.x*0.28));
+            return half3(0.03,0.04,0.07)+half3(0.18,0.15,0.36)*half(a)+half3(0.05,0.19,0.25)*half(b);
+        }
+        half4 main(float2 p) {
+            float r = min(24.0,min(bounds.x,bounds.y)*0.5);
+            float2 q = abs(p-bounds*0.5)-bounds*0.5+r;
+            float d = length(max(q,0.0))+min(max(q.x,q.y),0.0)-r;
+            float edge = exp(min(d,0.0)/18.0);
+            float2 n = normalize(p-bounds*0.5+float2(0.001));
+            float2 uv = origin+p-n*edge*36.0;
+            half3 c = field(uv);
+            c.r = field(uv+n*edge*3.0).r;
+            c.b = field(uv-n*edge*3.0).b;
+            return half4(c+half3(edge*0.10),1.0);
+        }
+    """.trimIndent()) }
+    return this.onGloballyPositioned { origin = it.positionInRoot() }
+        .then(Modifier.drawBehind {
+            shader.setFloatUniform("bounds", size.width, size.height)
+            shader.setFloatUniform("origin", origin.x, origin.y)
+            shader.setFloatUniform("screen", view.width.coerceAtLeast(1).toFloat(), view.height.coerceAtLeast(1).toFloat())
+            drawRect(brush = ShaderBrush(shader))
+        })
 }
