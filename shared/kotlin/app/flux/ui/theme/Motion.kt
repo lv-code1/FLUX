@@ -72,9 +72,9 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 object Motion {
-    const val FastMs = 150
-    const val EnterMs = 210
-    const val ExitMs = 150
+    const val FastMs = 180
+    const val EnterMs = 280
+    const val ExitMs = 220
 
     val EaseOut = CubicBezierEasing(0f, 0f, 0.2f, 1f)
     val EaseIn = CubicBezierEasing(0.4f, 0f, 1f, 1f)
