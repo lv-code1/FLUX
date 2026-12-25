@@ -3528,4 +3528,15 @@
     <string name="style_options">スタイル貼り付けのオプション</string>
     <string name="style_locked">対象のレイヤーはロックされています</string>
     <string name="settings_computer_layout">キーボードやマウスを使うときのパソコン向けレイアウト</string>
+    <string name="ai_smart_timeline_title">スマートタイムライン</string>
+    <string name="ai_smart_timeline_layers">編集可能なレイヤー %1$d 個</string>
+    <string name="ai_smart_timeline_description">各レイヤーはそれぞれのトラックに残ります。0.1 のような長さ、または短い指示を入力すると、クリップを隙間なく順番に配置します。</string>
+    <string name="ai_smart_timeline_duration">長さまたは短い指示</string>
+    <string name="ai_smart_timeline_preview">レイヤー %1$d 個 · 各レイヤー %2$d フレーム · 合計 %3$s 秒</string>
+    <string name="ai_smart_timeline_locked">ロック中のレイヤー %1$d 個は変更されません。</string>
+    <string name="ai_smart_timeline_empty">このコンポジションには編集可能なレイヤーがありません。</string>
+    <string name="ai_smart_timeline_invalid">0.001〜60 秒の長さを入力してください。</string>
+    <string name="ai_smart_timeline_pause">タイムラインを配置する前に再生を一時停止してください。</string>
+    <string name="ai_smart_timeline_note">各レイヤーに合わせてキーフレームも調整されます。変更全体を一度に元に戻せます。</string>
+    <string name="ai_smart_timeline_apply">タイムラインを配置</string>
 </resources>
