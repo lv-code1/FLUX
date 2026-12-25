@@ -17,6 +17,8 @@ on:
         description: Extra compat unit test runs in diagnostic mode
         default: '3'
   push:
+    branches:
+      - flux/absentmotion-migration
     tags:
       - 'v*'
 
