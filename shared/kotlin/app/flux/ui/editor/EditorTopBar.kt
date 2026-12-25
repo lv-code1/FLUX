@@ -121,7 +121,7 @@ fun EditorTopBar(state: EditorState, onExit: () -> Unit, modifier: Modifier = Mo
             copyingEffects = false
         }
     }
-    Row(modifier.animatedBackground(color), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.clip(RoundedCornerShape(14.dp)).border(1.dp, Am.Accent.copy(alpha = 0.18f), RoundedCornerShape(14.dp)).animatedBackground(color), verticalAlignment = Alignment.CenterVertically) {
         val crumbs = layer == null && state.inGroup
         if (railEffects) {
             Spacer(cell)
