@@ -667,6 +667,13 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     item(key = "add-effect") { AddEffectTile(100f, pickFile) }
                     if (creators.isEmpty()) item(key = "added-empty", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { AddedEffectsEmpty() }
                 }
+                if (app.flux.platform.PlatformFeatures.ai && (
+                        category == "ai" && !searching ||
+                            searching && matchesSearch(query, stringResource(R.string.ai_smart_timeline_title), "smart timeline", "timeline", "layers")
+                    )
+                ) {
+                    item(key = "ai-smart-timeline") { SmartTimelineTile(state) }
+                }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
                 items(results, key = { it.shortcut ?: it.id }) { effect ->
                     EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
