@@ -158,6 +158,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import app.flux.ui.home.liquidglass.LiquidBottomTab
 import app.flux.ui.home.liquidglass.LiquidBottomTabs
+import app.flux.ui.home.liquidglass.LiquidButton
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.Motion
 import app.flux.ui.theme.Presence
@@ -1121,25 +1122,13 @@ private fun BottomBar(
             }
         }
 
-        val press = remember { MutableInteractionSource() }
-        Box(
-            Modifier
-                .align(Alignment.TopCenter)
+        LiquidButton(
+            onClick = onNew,
+            backdrop = backdrop,
+            modifier = Modifier.align(Alignment.TopCenter)
                 .size(56.dp)
-                .pressScale(press)
-                .shadow(14.dp, CircleShape, ambientColor = Am.Accent, spotColor = Am.Accent)
-                .drawBackdrop(
-                    backdrop = backdrop,
-                    shape = { CircleShape },
-                    effects = {
-                        vibrancy()
-                        blur(3.dp.toPx())
-                        lens(12.dp.toPx(), 20.dp.toPx())
-                    },
-                    onDrawSurface = { drawRect(Am.Accent.copy(alpha = 0.78f)) },
-                )
-                .clickable(interactionSource = press, indication = null, onClick = onNew),
-            contentAlignment = Alignment.Center,
+                .shadow(14.dp, CircleShape, ambientColor = Am.Accent, spotColor = Am.Accent),
+            surfaceColor = Am.Accent.copy(alpha = 0.78f),
         ) {
             Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(24.dp), tint = Am.OnAccent)
             HoldName(stringResource(R.string.home_new_project))
