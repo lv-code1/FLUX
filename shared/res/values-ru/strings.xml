@@ -3663,4 +3663,11 @@
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
     <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
+    <string name="liquid_glass_title">Выберите стиль интерфейса</string>
+    <string name="liquid_glass_desc">Этот параметр можно изменить позже в настройках оформления.</string>
+    <string name="liquid_glass_on">Liquid Glass</string>
+    <string name="liquid_glass_on_desc">Полупрозрачные панели с мягкими бликами.</string>
+    <string name="liquid_glass_off">Классический</string>
+    <string name="liquid_glass_off_desc">Сплошные поверхности без стеклянного эффекта.</string>
+    <string name="liquid_glass_setting">Эффект Liquid Glass</string>
 </resources>
