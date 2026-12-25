@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.ui.theme.fluxPanelBorder
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -115,7 +117,7 @@ internal fun BeatSheetShell(onClose: () -> Unit, footer: @Composable ColumnScope
                     .fillMaxWidth()
                     .clip(shape)
                     .background(Am.Panel)
-                    .then(if (centered) Modifier.border(1.dp, Am.OnDark.copy(alpha = 0.09f), shape) else Modifier)
+                    .fluxPanelBorder(shape)
                     .clickable(interactionSource = null, indication = null) {}
                     .padding(horizontal = 18.dp, vertical = 16.dp),
             ) {
