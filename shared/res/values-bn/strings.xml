@@ -3573,4 +3573,15 @@
     <string name="style_options">স্টাইল পেস্ট করার অপশন</string>
     <string name="style_locked">টার্গেট লেয়ারগুলো লক করা আছে</string>
     <string name="settings_computer_layout">কীবোর্ড বা মাউস সহ কম্পিউটার লেআউট</string>
+    <string name="ai_smart_timeline_title">স্মার্ট টাইমলাইন</string>
+    <string name="ai_smart_timeline_layers">সম্পাদনাযোগ্য স্তর %1$dটি</string>
+    <string name="ai_smart_timeline_description">প্রতিটি স্তর তার নিজস্ব সারিতে রাখুন। 0.1-এর মতো সময় বা ছোট নির্দেশ লিখুন, যাতে ক্লিপগুলো ফাঁক ছাড়া পরপর বসে।</string>
+    <string name="ai_smart_timeline_duration">সময়কাল বা ছোট নির্দেশ</string>
+    <string name="ai_smart_timeline_preview">মোট %1$dটি স্তর · প্রতিটি স্তরে %2$dটি ফ্রেম · মোট সময় %3$s সেকেন্ড</string>
+    <string name="ai_smart_timeline_locked">লক করা %1$dটি স্তর অপরিবর্তিত থাকবে।</string>
+    <string name="ai_smart_timeline_empty">এই কম্পোজিশনে সম্পাদনাযোগ্য স্তর নেই।</string>
+    <string name="ai_smart_timeline_invalid">0.001 থেকে 60 সেকেন্ডের মধ্যে সময় দিন।</string>
+    <string name="ai_smart_timeline_pause">টাইমলাইন সাজানোর আগে প্লেব্যাক থামান।</string>
+    <string name="ai_smart_timeline_note">প্রতিটি স্তরের সঙ্গে কীফ্রেমের সময়ও বদলাবে। পুরো কাজ একবারে আনডু করা যাবে।</string>
+    <string name="ai_smart_timeline_apply">টাইমলাইন সাজান</string>
 </resources>
