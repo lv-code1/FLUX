@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="docs/logo.png" alt="AbsentMotion" width="128" height="128">
-</p>
-
-# AbsentMotion
+# FLUX
 
 <p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
@@ -25,8 +21,10 @@
   <sub>Found a bug or have an idea? Come tell us on Discord.</sub>
 </p>
 
-AbsentMotion is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
-editor for Android phones, tablets and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
+FLUX is a rebranded build based on AbsentMotion, a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
+editor for Android phones, tablets
+
+Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion. and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
 an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
 
 <p align="center">
