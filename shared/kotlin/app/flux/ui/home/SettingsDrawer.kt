@@ -101,6 +101,7 @@ import app.flux.library.AppSettings
 import app.flux.library.PreviewQuality
 import app.flux.ui.theme.Accents
 import app.flux.ui.theme.Am
+import app.flux.ui.theme.liquidGlass
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.toArgb
 import app.flux.ui.editor.panels.ThinSwitch
@@ -235,7 +236,7 @@ internal fun quickLabel(id: String): String = when (id) {
 
 @Composable
 private fun QuickCard(content: @Composable () -> Unit) {
-    Box(Modifier.padding(horizontal = 6.dp).fillMaxWidth().clip(PanelShape).background(PanelColor)) { content() }
+    Box(Modifier.padding(horizontal = 6.dp).fillMaxWidth().liquidGlass(PanelShape, PanelColor)) { content() }
 }
 
 @Composable
@@ -292,6 +293,8 @@ internal fun CustomizationRows(settings: AppSettings) {
 @Composable
 internal fun CustomizationAppearanceRows(settings: AppSettings) {
     ThemeRow(settings)
+    Divider(16.dp)
+    SwitchRow(stringResource(R.string.liquid_glass_setting), settings.liquidGlass, enabled = true) { settings.liquidGlass = it }
     if (DESK) {
         Divider(16.dp)
         HomePictureRows(settings)
