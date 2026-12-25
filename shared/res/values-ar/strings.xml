@@ -3754,10 +3754,10 @@
     <string name="style_locked">الطبقات المستهدفة مقفلة</string>
     <string name="settings_computer_layout">تخطيط الكمبيوتر مع لوحة مفاتيح أو فأرة</string>
     <string name="ai_smart_timeline_title">الجدول الزمني الذكي</string>
-    <string name="ai_smart_timeline_layers">%1$d طبقات قابلة للتعديل</string>
+    <string name="ai_smart_timeline_layers">‏%1$d طبقات قابلة للتعديل</string>
     <string name="ai_smart_timeline_description">احتفظ بكل طبقة في مسارها. أدخل مدة مثل 0.1 أو أمراً قصيراً لترتيب المقاطع دون فجوات.</string>
     <string name="ai_smart_timeline_duration">المدة أو أمر قصير</string>
-    <string name="ai_smart_timeline_preview">%1$d طبقة · %2$d إطار لكل طبقة · المدة الإجمالية %3$s ثانية</string>
+    <string name="ai_smart_timeline_preview">‏%1$d طبقة · %2$d إطار لكل طبقة · المدة الإجمالية %3$s ثانية</string>
     <string name="ai_smart_timeline_locked">ستبقى %1$d طبقة مقفلة دون تغيير.</string>
     <string name="ai_smart_timeline_empty">لا توجد طبقات قابلة للتعديل في هذا المشروع.</string>
     <string name="ai_smart_timeline_invalid">أدخل مدة من 0.001 إلى 60 ثانية.</string>
