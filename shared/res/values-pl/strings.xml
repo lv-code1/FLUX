@@ -3663,4 +3663,15 @@
     <string name="style_options">Opcje wklejania stylu</string>
     <string name="style_locked">Warstwy docelowe są zablokowane</string>
     <string name="settings_computer_layout">Układ komputerowy z klawiaturą lub myszą</string>
+    <string name="ai_smart_timeline_title">Inteligentna oś czasu</string>
+    <string name="ai_smart_timeline_layers">%1$d edytowalne warstwy</string>
+    <string name="ai_smart_timeline_description">Każda warstwa pozostaje na swojej ścieżce. Wpisz czas, na przykład 0.1, lub krótkie polecenie, aby ustawić klipy kolejno bez przerw.</string>
+    <string name="ai_smart_timeline_duration">Czas lub krótkie polecenie</string>
+    <string name="ai_smart_timeline_preview">%1$d warstw · %2$d klatek na warstwę · łączny czas %3$s sekund</string>
+    <string name="ai_smart_timeline_locked">%1$d zablokowane warstwy pozostaną bez zmian.</string>
+    <string name="ai_smart_timeline_empty">Ta kompozycja nie zawiera edytowalnych warstw.</string>
+    <string name="ai_smart_timeline_invalid">Wpisz czas od 0,001 do 60 sekund.</string>
+    <string name="ai_smart_timeline_pause">Wstrzymaj odtwarzanie przed uporządkowaniem osi czasu.</string>
+    <string name="ai_smart_timeline_note">Klatki kluczowe zostaną dopasowane do każdej warstwy. Całą zmianę można cofnąć jednym krokiem.</string>
+    <string name="ai_smart_timeline_apply">Uporządkuj oś czasu</string>
 </resources>
