@@ -35,7 +35,7 @@ class TrackingOverlay(private val frames: List<TrackingBoxesTracker.OverlayFrame
         fun analyze(context: Context, uri: Uri, startMs: Long = 0L, endMs: Long = Long.MAX_VALUE): TrackingOverlay {
             check(OpenCVLoader.initLocal()) { "OpenCV initialization failed" }
             val retriever = MediaMetadataRetriever()
-            val tracker = TrackingBoxesTracker(redetectEveryFrames = 10, boxSizePx = 25)
+            val tracker = TrackingBoxesTracker(redetectEveryFrames = 10, boxSizePx = 50)
             val rgba = Mat()
             val gray = Mat()
             try {
