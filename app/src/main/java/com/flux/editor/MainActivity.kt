@@ -410,7 +410,7 @@ private fun MainContent(
                     Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
                 }
                 if (glitchEnabled) Text(analysisStatus, color = Accent)
-                Text("RGB-искажения подключены; остальные искажения в разработке", color = Color.Gray)
+                Text("RGB-коррекция подключена; геометрические искажения ещё не включены в экспорт", color = Color.Gray)
                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
             }
             }
