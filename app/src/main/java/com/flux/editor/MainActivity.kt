@@ -235,6 +235,7 @@ private fun MainContent(
 ) {
     val exportContext = LocalContext.current
     var filter by remember(selected) { mutableStateOf("Оригинал") }
+    var editorTool by remember { mutableStateOf("Монтаж") }
     
     var glitchEnabled by remember(selected) { mutableStateOf(false) }
     var glitchIntensity by remember(selected) { mutableFloatStateOf(0.75f) }
@@ -345,84 +346,134 @@ private fun MainContent(
                     }
                 }
             }
+
             else -> {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("МОНТАЖ", fontSize = 20.sp)
-                TextButton(onClick = { onPageChange("home") }) { Text("Назад") }
-            }
-            GlassPanel(classic) {
-                Text(selected?.lastPathSegment ?: "Клип выбран")
-                if (selected != null) VideoPreview(selected, startMs, if (duration > 0) endMs else Long.MAX_VALUE, videoEffects)
-                else Text("Выбери видео для предпросмотра", color = Color.LightGray)
-                if (selected != null) {
-                    Button(
-                        onClick = {
-                            exporting = true
-                            exportStatus = "Экспортируем MP4…"
-                            runCatching {
-                                VideoExporter.export(
-                                    exportContext,
-                                    selected,
-                                    startMs = startMs,
-                                    videoEffects = videoEffects,
-                                    endMs = if (duration > 0) endMs else Long.MAX_VALUE,
-                                    onCompleted = { file ->
-                                        exporting = false
-                                        exportStatus = "Сохранено в галерею: ${file.lastPathSegment ?: "FLUX.mp4"}"
-                                    },
-                                    onError = { error ->
-                                        exporting = false
-                                        exportStatus = "Ошибка экспорта: ${error.message ?: "неизвестная ошибка"}"
-                                    }
-                                )
-                            }.onFailure {
-                                exporting = false
-                                exportStatus = "Ошибка экспорта: ${it.message ?: "не удалось начать"}"
+                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { onPageChange("home") }) { Icon(Icons.Default.ArrowBack, "Назад") }
+                            Column {
+                                Text("FLUX STUDIO", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                Text(selected?.lastPathSegment ?: "Новый проект", color = Color.LightGray, fontSize = 10.sp, maxLines = 1)
                             }
-                        },
-                        enabled = !exporting && (duration == 0L || endMs > startMs),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(if (exporting) "Экспорт…" else "Экспорт MP4")
+                        }
+                        Button(onClick = {
+                            if (selected != null) {
+                                exporting = true
+                                exportStatus = "Экспортируем MP4…"
+                                runCatching {
+                                    VideoExporter.export(exportContext, selected, startMs = startMs, videoEffects = videoEffects,
+                                        endMs = if (duration > 0) endMs else Long.MAX_VALUE,
+                                        onCompleted = { file -> exporting = false; exportStatus = "Сохранено: " + (file.lastPathSegment ?: "FLUX.mp4") },
+                                        onError = { error -> exporting = false; exportStatus = "Ошибка: " + (error.message ?: "неизвестно") })
+                                }.onFailure { exporting = false; exportStatus = "Ошибка: " + (it.message ?: "не удалось начать") }
+                            }
+                        }, enabled = selected != null && !exporting && (duration == 0L || endMs > startMs)) {
+                            Text(if (exporting) "Экспорт…" else "Экспорт")
+                        }
                     }
-                    if (exportStatus.isNotBlank()) Text(exportStatus, color = Accent, fontSize = 12.sp)
-                }
-            }
-            GlassPanel(classic) {
-                Text("TIMELINE")
-                Text("Видео • ${duration / 1000.0} с", color = Accent)
-                if (duration > 0) {
-                    RangeSlider(value = trim, onValueChange = { if ((it.endInclusive - it.start) * duration >= 100) trim = it }, enabled = !exporting)
-                    Text("Обрезка: ${startMs / 1000.0} — ${endMs / 1000.0} с")
-                    TextButton(onClick = { trim = 0f..1f }) { Text("Сбросить обрезку") }
-                }
-                Text(selectedAudio?.lastPathSegment ?: "Аудио не добавлено", color = Color.LightGray)
-                OutlinedButton(onClick = onPickAudio, modifier = Modifier.fillMaxWidth()) {
-                    Text("Добавить музыку")
-                }
-            }
-            GlassPanel(classic) {
-                Text("ЭФФЕКТЫ", fontWeight = FontWeight.Bold)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("Оригинал", "Моно", "Негатив").forEach { name ->
-                        FilterChip(selected = filter == name, onClick = { filter = name }, label = { Text(name) }, enabled = !exporting)
+                    Box(Modifier.fillMaxWidth().height(220.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF030409))
+                        .border(1.dp, Color.White.copy(alpha = 0.1f), RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
+                        if (selected != null) VideoPreview(selected, startMs, if (duration > 0) endMs else Long.MAX_VALUE, videoEffects)
+                        else Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.Movie, null, tint = Accent, modifier = Modifier.size(36.dp))
+                            Text("Выбери видео", color = Color.LightGray)
+                            OutlinedButton(onClick = onPickVideo) { Text("Импортировать") }
+                        }
+                    }
+                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF151925))
+                        .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp)).padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("ТАЙМЛАЙН", fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp, color = Color.LightGray)
+                            Text((duration / 1000.0).toString() + " сек", color = Accent, fontSize = 11.sp)
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("V1", color = Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Box(Modifier.weight(1f).height(32.dp).clip(RoundedCornerShape(7.dp)).background(Color(0xFF383254)), contentAlignment = Alignment.CenterStart) {
+                                Text(selected?.lastPathSegment ?: "Видеодорожка", modifier = Modifier.padding(horizontal = 8.dp), color = Color.White, fontSize = 10.sp)
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("A1", color = Color(0xFF63D6C5), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Box(Modifier.weight(1f).height(26.dp).clip(RoundedCornerShape(7.dp)).background(Color(0xFF17413F)), contentAlignment = Alignment.CenterStart) {
+                                Text(selectedAudio?.lastPathSegment ?: "Аудио не добавлено", modifier = Modifier.padding(horizontal = 8.dp), color = Color.White, fontSize = 10.sp)
+                            }
+                            IconButton(onClick = onPickAudio, modifier = Modifier.size(28.dp)) { Icon(Icons.Default.Add, "Добавить аудио", tint = Color(0xFF63D6C5)) }
+                        }
+                        if (duration > 0) {
+                            RangeSlider(value = trim, onValueChange = { if ((it.endInclusive - it.start) * duration >= 100) trim = it }, enabled = !exporting)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                Text(startMs.toString() + " ms", color = Color.LightGray, fontSize = 10.sp)
+                                Text(endMs.toString() + " ms", color = Color.LightGray, fontSize = 10.sp)
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF1B2030)).padding(4.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly) {
+                        listOf("Монтаж", "Аудио", "Текст", "Слои", "Эффекты", "Фильтры").forEach { tool ->
+                            FilterChip(selected = editorTool == tool, onClick = { editorTool = tool },
+                                label = { Text(tool, fontSize = 9.sp) }, enabled = !exporting)
+                        }
+                    }
+                    Column(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF151925))
+                        .verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                        when (editorTool) {
+                            "Эффекты" -> {
+                                Text("ЭФФЕКТЫ", fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                                Text("Цвет · Glitch · Tracking", color = Color.LightGray, fontSize = 11.sp)
+                                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    listOf("Оригинал", "Моно", "Негатив").forEach { name ->
+                                        FilterChip(selected = filter == name, onClick = { filter = name }, label = { Text(name) }, enabled = !exporting)
+                                    }
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f)) { Text("Tracking Boxes"); Text("Отслеживание движения", color = Color.Gray, fontSize = 10.sp) }
+                                    Switch(checked = trackingEnabled, onCheckedChange = { trackingEnabled = it }, enabled = selected != null && !exporting)
+                                }
+                                if (trackingEnabled) Text(trackingStatus, color = Accent, fontSize = 10.sp)
+                                Divider(color = Color.White.copy(alpha = 0.08f))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f)) { Text("GlitchSync"); Text("Музыкально-синхронные искажения", color = Color.Gray, fontSize = 10.sp) }
+                                    Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
+                                }
+                                if (glitchEnabled) Text(analysisStatus, color = Accent, fontSize = 10.sp)
+                                Text("GPU-рывки, наклон и масштаб по музыкальным пикам.", color = Color.LightGray, fontSize = 10.sp)
+                            }
+                            "Фильтры" -> {
+                                Text("ЦВЕТОКОРРЕКЦИЯ", fontWeight = FontWeight.Bold)
+                                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    listOf("Оригинал", "Моно", "Негатив").forEach { name ->
+                                        FilterChip(selected = filter == name, onClick = { filter = name }, label = { Text(name) }, enabled = !exporting)
+                                    }
+                                }
+                            }
+                            "Аудио" -> {
+                                Text("АУДИОДОРОЖКА", fontWeight = FontWeight.Bold)
+                                Text(selectedAudio?.lastPathSegment ?: "Музыка не добавлена", color = Color.LightGray, fontSize = 11.sp)
+                                Button(onClick = onPickAudio, enabled = !exporting) { Icon(Icons.Default.Add, null); Text("Добавить музыку") }
+                                Text("Музыка используется для анализа GlitchSync.", color = Color.Gray, fontSize = 10.sp)
+                            }
+                            "Монтаж" -> {
+                                Text("МОНТАЖ КЛИПА", fontWeight = FontWeight.Bold)
+                                Text("Выбери диапазон на таймлайне для обрезки.", color = Color.LightGray, fontSize = 11.sp)
+                                OutlinedButton(onClick = onPickVideo, enabled = !exporting) { Text("Заменить клип") }
+                                OutlinedButton(onClick = { trim = 0f..1f }, enabled = !exporting) { Text("Сбросить обрезку") }
+                            }
+                            "Текст" -> {
+                                Text("ТЕКСТОВЫЙ СЛОЙ", fontWeight = FontWeight.Bold)
+                                Text("Добавление текста в композицию пока не подключено.", color = Color.LightGray, fontSize = 11.sp)
+                            }
+                            "Слои" -> {
+                                Text("СЛОИ", fontWeight = FontWeight.Bold)
+                                Text("V1 · Основное видео", color = Accent, fontSize = 11.sp)
+                                Text(if (selectedAudio != null) "A1 · Музыка" else "A1 · Пустая аудиодорожка", color = Color(0xFF63D6C5), fontSize = 11.sp)
+                                Text("Дополнительные видеослои и keyframes ещё не реализованы.", color = Color.Gray, fontSize = 10.sp)
+                            }
+                        }
+                        if (exportStatus.isNotBlank()) Text(exportStatus, color = Accent, fontSize = 10.sp)
                     }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Tracking Boxes", modifier = Modifier.weight(1f))
-                    Switch(checked = trackingEnabled, onCheckedChange = { trackingEnabled = it }, enabled = selected != null && !exporting)
-                }
-                if (trackingEnabled) Text(trackingStatus, color = Accent)
-                Text("Lucas–Kanade · до 15 трекеров · 50 px · HELP / ME / PLEASE / ?")
-                Spacer(Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("GlitchSync · анализ музыки", modifier = Modifier.weight(1f))
-                    Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
-                }
-                if (glitchEnabled) Text(analysisStatus, color = Accent)
-                Text("GPU: RGB-коррекция, shake, shear и zoom по музыкальным пикам. Frame shuffle и точечная пикселизация пока не реализованы.", color = Color.Gray)
-                Text("Один и тот же эффект применяется в предпросмотре и экспорте.")
-            }
             }
         }
         }
