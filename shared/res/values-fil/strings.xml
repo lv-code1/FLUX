@@ -3573,4 +3573,15 @@
     <string name="style_options">Mga opsyon sa pag-paste ng estilo</string>
     <string name="style_locked">Naka-lock ang mga target na layer</string>
     <string name="settings_computer_layout">Layout ng computer na may keyboard o mouse</string>
+    <string name="ai_smart_timeline_title">Smart Timeline</string>
+    <string name="ai_smart_timeline_layers">%1$d na mae-edit na layer</string>
+    <string name="ai_smart_timeline_description">Mananatili ang bawat layer sa sarili nitong track. Maglagay ng tagal gaya ng 0.1 o maikling utos para ihanay ang mga clip nang sunod-sunod at walang pagitan.</string>
+    <string name="ai_smart_timeline_duration">Tagal o maikling utos</string>
+    <string name="ai_smart_timeline_preview">%1$d layer · %2$d frame bawat layer · kabuuang tagal na %3$s segundo</string>
+    <string name="ai_smart_timeline_locked">Mananatiling hindi nagbabago ang %1$d naka-lock na layer.</string>
+    <string name="ai_smart_timeline_empty">Walang mae-edit na layer sa komposisyong ito.</string>
+    <string name="ai_smart_timeline_invalid">Maglagay ng tagal mula 0.001 hanggang 60 segundo.</string>
+    <string name="ai_smart_timeline_pause">I-pause ang playback bago ayusin ang timeline.</string>
+    <string name="ai_smart_timeline_note">Aayusin ang mga keyframe kasabay ng bawat layer. Maaaring i-undo ang buong pagbabago sa isang beses.</string>
+    <string name="ai_smart_timeline_apply">Ayusin ang timeline</string>
 </resources>
