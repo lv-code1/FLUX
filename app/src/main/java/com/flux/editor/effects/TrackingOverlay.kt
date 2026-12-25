@@ -14,23 +14,81 @@ import org.opencv.android.Utils
 import org.opencv.core.Mat
 import org.opencv.imgproc.Imgproc
 
+/**
+ * Precomputed Tracking Boxes overlay. Style can be changed without rerunning optical-flow analysis.
+ */
+data class TrackingStyle(
+    val color: Int = Color.WHITE,
+    val strokeWidth: Float = 2f,
+    val cornersOnly: Boolean = false,
+    val showConnectors: Boolean = true,
+    val showTelemetry: Boolean = false,
+    val showLabels: Boolean = true
+)
+
 @UnstableApi
-class TrackingOverlay(private val frames: List<TrackingBoxesTracker.OverlayFrame>, private val width: Int, private val height: Int, private val frameIntervalMs: Long) : BitmapOverlay() {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; strokeWidth = 2f; textSize = 14f }
+class TrackingOverlay(
+    private val frames: List<TrackingBoxesTracker.OverlayFrame>,
+    private val width: Int,
+    private val height: Int,
+    private val frameIntervalMs: Long,
+    initialStyle: TrackingStyle = TrackingStyle()
+) : BitmapOverlay() {
+    @Volatile private var style: TrackingStyle = initialStyle
+
+    fun updateStyle(next: TrackingStyle) {
+        style = next
+    }
+
     override fun getBitmap(presentationTimeUs: Long): Bitmap {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val frame = frames.getOrNull((presentationTimeUs.coerceAtLeast(0) / (frameIntervalMs * 1000L)).toInt()) ?: return bitmap
+        val frame = frames.getOrNull((presentationTimeUs.coerceAtLeast(0) / (frameIntervalMs * 1000L)).toInt())
+            ?: return bitmap
+        val current = style
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = current.color
+            strokeWidth = current.strokeWidth.coerceIn(1f, 8f)
+            style = Paint.Style.STROKE
+        }
         val canvas = Canvas(bitmap)
-        frame.connectors.forEach { (a,b) -> canvas.drawLine(a.x.toFloat(), a.y.toFloat(), b.x.toFloat(), b.y.toFloat(), paint) }
+        if (current.showConnectors) {
+            frame.connectors.forEach { (a, b) ->
+                canvas.drawLine(a.x.toFloat(), a.y.toFloat(), b.x.toFloat(), b.y.toFloat(), paint)
+            }
+        }
         frame.boxes.forEach { box ->
             val r = box.rect
-            paint.style = Paint.Style.STROKE
-            canvas.drawRect(r.x.toFloat(), r.y.toFloat(), (r.x+r.width).toFloat(), (r.y+r.height).toFloat(), paint)
+            if (current.cornersOnly) {
+                val x1 = r.x.toFloat()
+                val y1 = r.y.toFloat()
+                val x2 = (r.x + r.width).toFloat()
+                val y2 = (r.y + r.height).toFloat()
+                val corner = minOf(r.width, r.height) * 0.28f
+                canvas.drawLine(x1, y1, x1 + corner, y1, paint)
+                canvas.drawLine(x1, y1, x1, y1 + corner, paint)
+                canvas.drawLine(x2, y1, x2 - corner, y1, paint)
+                canvas.drawLine(x2, y1, x2, y1 + corner, paint)
+                canvas.drawLine(x1, y2, x1 + corner, y2, paint)
+                canvas.drawLine(x1, y2, x1, y2 - corner, paint)
+                canvas.drawLine(x2, y2, x2 - corner, y2, paint)
+                canvas.drawLine(x2, y2, x2, y2 - corner, paint)
+            } else {
+                canvas.drawRect(r.x.toFloat(), r.y.toFloat(), (r.x + r.width).toFloat(), (r.y + r.height).toFloat(), paint)
+            }
             paint.style = Paint.Style.FILL
-            canvas.drawText(box.label, r.x.toFloat(), (r.y-4).coerceAtLeast(14).toFloat(), paint)
+            paint.textSize = 14f
+            if (current.showLabels) {
+                canvas.drawText(box.label, r.x.toFloat(), (r.y - 4).coerceAtLeast(14).toFloat(), paint)
+            }
+            if (current.showTelemetry) {
+                canvas.drawText("#${box.id} ${r.x + r.width / 2},${r.y + r.height / 2}",
+                    r.x.toFloat(), (r.y + r.height + 16).toFloat(), paint)
+            }
+            paint.style = Paint.Style.STROKE
         }
         return bitmap
     }
+
     companion object {
         fun analyze(context: Context, uri: Uri, startMs: Long = 0L, endMs: Long = Long.MAX_VALUE): TrackingOverlay {
             check(OpenCVLoader.initLocal()) { "OpenCV initialization failed" }
@@ -46,7 +104,8 @@ class TrackingOverlay(private val frames: List<TrackingBoxesTracker.OverlayFrame
                 require(untilMs > fromMs) { "Trim range is empty" }
                 // Bound preprocessing memory and CPU on mid-range phones.
                 val frameIntervalMs = maxOf(100L, (((untilMs - fromMs + 89999L) / 90000L) * 100L))
-                val first = retriever.getFrameAtTime(0) ?: error("No video frame")
+                val first = retriever.getFrameAtTime(fromMs * 1000L, MediaMetadataRetriever.OPTION_CLOSEST)
+                    ?: error("No video frame")
                 val scale = 480f / maxOf(first.width, first.height)
                 val w = (first.width * scale).toInt().coerceAtLeast(1)
                 val h = (first.height * scale).toInt().coerceAtLeast(1)
@@ -62,7 +121,12 @@ class TrackingOverlay(private val frames: List<TrackingBoxesTracker.OverlayFrame
                     frame.recycle()
                 }
                 return TrackingOverlay(frames, w, h, frameIntervalMs)
-            } finally { tracker.close(); rgba.release(); gray.release(); retriever.release() }
+            } finally {
+                tracker.close()
+                rgba.release()
+                gray.release()
+                retriever.release()
+            }
         }
     }
 }
