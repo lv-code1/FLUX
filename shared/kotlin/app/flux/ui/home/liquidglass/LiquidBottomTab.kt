@@ -1,4 +1,3 @@
-// Adapted from Kyant0/AndroidLiquidGlass (Apache-2.0). Original source: https://github.com/Kyant0/AndroidLiquidGlass
 package app.flux.ui.home.liquidglass
 
 import androidx.compose.foundation.clickable
