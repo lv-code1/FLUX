@@ -380,7 +380,12 @@ internal fun Modifier.swipeOpens(enabled: Boolean, rtl: Boolean, anywhere: Boole
     val needed = 48.dp.toPx()
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false)
-        if (down.type == PointerType.Mouse || (!anywhere && (down.position.x < size.width / 2f) == rtl)) return@awaitEachGesture
+        // Reserve the bottom dock for its own horizontal tab-drag gesture.
+        // The drawer should open only from the physical screen edge, not from a tab swipe.
+        val drawerEdge = 24.dp.toPx()
+        val startsAtDrawerEdge = if (rtl) down.position.x >= size.width - drawerEdge else down.position.x <= drawerEdge
+        val startsInDock = down.position.y >= size.height - (BarHeight + PlusOverhang).toPx()
+        if (down.type == PointerType.Mouse || startsInDock || (!anywhere && !startsAtDrawerEdge)) return@awaitEachGesture
         var moved = 0f
         val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
             if ((over > 0f) != rtl) { change.consume(); moved = over }
