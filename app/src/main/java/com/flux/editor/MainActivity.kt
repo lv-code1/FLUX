@@ -237,15 +237,18 @@ private fun MainContent(
     var filter by remember(selected) { mutableStateOf("Оригинал") }
     
     var glitchEnabled by remember(selected) { mutableStateOf(false) }
+    var glitchIntensity by remember(selected) { mutableFloatStateOf(0.75f) }
+    var glitchSensitivity by remember(selected) { mutableFloatStateOf(1.0f) }
+    var glitchTrigger by remember(selected) { mutableFloatStateOf(1.0f) }
     var glitchAnalysis by remember(selected, selectedAudio) { mutableStateOf<com.flux.editor.effects.GlitchSyncAnalyzer.Analysis?>(null) }
     var analysisStatus by remember(selected, selectedAudio) { mutableStateOf("") }
-    LaunchedEffect(glitchEnabled, selected, selectedAudio) {
+    LaunchedEffect(glitchEnabled, selected, selectedAudio, glitchIntensity, glitchSensitivity, glitchTrigger) {
         if (glitchEnabled && selected != null) {
             analysisStatus = "Анализ музыки…"
             try {
                 glitchAnalysis = withContext(Dispatchers.IO) {
                     val pcm = com.flux.editor.effects.AudioPcmDecoder.decode(exportContext, selectedAudio ?: selected)
-                    com.flux.editor.effects.GlitchSyncAnalyzer().analyze(pcm.samples, pcm.sampleRate)
+                    com.flux.editor.effects.GlitchSyncAnalyzer(intensity = glitchIntensity, sensitivity = glitchSensitivity, triggerFrequency = glitchTrigger).analyze(pcm.samples, pcm.sampleRate)
                 }
                 analysisStatus = "Проанализировано кадров: ${glitchAnalysis?.frames?.size ?: 0}"
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
