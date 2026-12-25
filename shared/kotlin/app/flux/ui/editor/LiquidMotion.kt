@@ -73,7 +73,7 @@ internal fun LiquidPageDock(
             repeat(pageCount) { index ->
                 val selected = (if (dragging) dragPage else currentPage) == index
                 val width by animateDpAsState(
-                    targetValue = if (selected) 22.dp else 6.dp,
+                    targetValue = if (selected) (if (dragging) 30.dp else 22.dp) else 6.dp,
                     animationSpec = spring(dampingRatio = 0.62f, stiffness = 520f),
                     label = "liquid-dock-item",
                 )
@@ -83,7 +83,7 @@ internal fun LiquidPageDock(
                 ) {
                     Box(
                         Modifier
-                            .size(width, 6.dp)
+                            .size(width, if (selected && dragging) 9.dp else 6.dp)
                             .then(if (selected) Modifier.shadow(7.dp, CircleShape, ambientColor = Color(0x8800FFA8), spotColor = Color(0x8800FFA8)) else Modifier)
                             .clip(CircleShape)
                             .background(if (selected) Color(0xFF00FFA8) else Color(0x667F8990)),
