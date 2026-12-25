@@ -7,7 +7,7 @@ OUT = ROOT / "shared/assets/licenses.txt"
 
 TITLE = "FLUX: licences and notices"
 INTRO = (
-    "FLUX is based on AbsentMotion, licensed under the Apache License, Version 2.0 (the first part below). "
+    "FLUX is based on FLUX, licensed under the Apache License, Version 2.0 (the first part below). "
     "It includes and uses third-party software and icons under their own licences, which follow. "
     "This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, "
     "https://github.com/Comett1225/AbsentMotion."

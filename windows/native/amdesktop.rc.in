@@ -10,10 +10,10 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "The AbsentMotion authors"
-            VALUE "FileDescription", "AbsentMotion engine"
+            VALUE "CompanyName", "The FLUX authors"
+            VALUE "FileDescription", "FLUX engine"
             VALUE "FileVersion", "@AM_VERSION@"
-            VALUE "ProductName", "AbsentMotion"
+            VALUE "ProductName", "FLUX"
             VALUE "ProductVersion", "@AM_VERSION@"
             VALUE "OriginalFilename", "amdesktop.dll"
         END

@@ -6,42 +6,42 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().paren
 
 BRIDGES = [
     {
-        "prefix": "Java_app_absentmotion_pc_engine_DesktopNative_",
+        "prefix": "Java_app_flux_pc_engine_DesktopNative_",
         "sources": ["pc/native/desktop_jni.cpp", "pc/native/priority.cpp", "pc/native/video_ffamp.cpp", "macos/native/faces.mm", "macos/native/subjects.mm"],
-        "kotlin": "pc/src/main/kotlin/app/absentmotion/pc/engine/DesktopNative.kt",
+        "kotlin": "pc/src/main/kotlin/app/flux/pc/engine/DesktopNative.kt",
         "object": "DesktopNative",
-        "package": "app.absentmotion.pc.engine",
+        "package": "app.flux.pc.engine",
         "visibility": "",
-        "out": "ios/src/standins/kotlin/app/absentmotion/pc/engine/DesktopNative.kt",
+        "out": "ios/src/standins/kotlin/app/flux/pc/engine/DesktopNative.kt",
         "imports": ["java.nio.ByteBuffer"],
         "skip": {"render"},
     },
     {
-        "prefix": "Java_app_absentmotion_media_FfampNative_",
+        "prefix": "Java_app_flux_media_FfampNative_",
         "sources": ["pc/native/media_ffamp.cpp"],
-        "kotlin": "pc/src/standins/kotlin/app/absentmotion/media/FfampEngine.kt",
+        "kotlin": "pc/src/standins/kotlin/app/flux/media/FfampEngine.kt",
         "object": "FfampNative",
-        "package": "app.absentmotion.media",
+        "package": "app.flux.media",
         "visibility": "internal ",
-        "out": "ios/src/standins/kotlin/app/absentmotion/media/FfampNative.kt",
+        "out": "ios/src/standins/kotlin/app/flux/media/FfampNative.kt",
         "imports": [],
         "skip": set(),
     },
     {
-        "prefix": "Java_app_absentmotion_audio_NativeFx_",
+        "prefix": "Java_app_flux_audio_NativeFx_",
         "sources": ["shared/cpp/audio_fx_jni.cpp"],
-        "kotlin": "shared/kotlin/app/absentmotion/audio/FxRack.kt",
+        "kotlin": "shared/kotlin/app/flux/audio/FxRack.kt",
         "object": "NativeFxJni",
-        "package": "app.absentmotion.audio",
+        "package": "app.flux.audio",
         "visibility": "internal ",
-        "out": "ios/src/standins/kotlin/app/absentmotion/audio/NativeFxJni.kt",
+        "out": "ios/src/standins/kotlin/app/flux/audio/NativeFxJni.kt",
         "imports": [],
         "skip": set(),
     },
 ]
 
 
-def ai(name, source, kotlin, package="app.absentmotion.ai", skip=(), imports=()):
+def ai(name, source, kotlin, package="app.flux.ai", skip=(), imports=()):
     return {
         "prefix": f"Java_{package.replace('.', '_')}_{name}_",
         "sources": [source],
@@ -57,14 +57,14 @@ def ai(name, source, kotlin, package="app.absentmotion.ai", skip=(), imports=())
 
 
 BRIDGES += [
-    ai("Whisper", "shared/cpp/whisper_jni.cpp", "shared/kotlin/app/absentmotion/ai/Captions.kt", imports=["java.util.function.IntConsumer"]),
-    dict(ai("NoiseReduction", "shared/cpp/denoise_jni.cpp", "shared/kotlin/app/absentmotion/ai/NoiseReduction.kt"), sources=["shared/cpp/denoise_jni.cpp", "shared/cpp/dpdfnet_jni.cpp"]),
-    ai("AiNative", "pc/native/ai_desktop.cpp", "shared/kotlin/app/absentmotion/ai/AiNative.kt", skip={"nativeCutout"}, imports=["android.graphics.Bitmap"]),
-    ai("DeskAiNative", "pc/native/ai_desktop.cpp", "pc/src/standins/kotlin/app/absentmotion/ai/DeskAiNative.kt"),
-    ai("BackgroundRemoval", "shared/cpp/absent_bg_jni.cpp", "pc/src/standins/kotlin/app/absentmotion/ai/DeskBackgroundRemoval.kt"),
-    ai("FaceDetector", "shared/cpp/faces_jni.cpp", "shared/kotlin/app/absentmotion/media/FaceDetector.kt", "app.absentmotion.media"),
-    ai("MotionTracker", "shared/cpp/tracker_jni.cpp", "shared/kotlin/app/absentmotion/media/MotionTracker.kt", "app.absentmotion.media"),
-    ai("ObjectTracker", "shared/cpp/faces_jni.cpp", "shared/kotlin/app/absentmotion/media/ObjectTracker.kt", "app.absentmotion.media"),
+    ai("Whisper", "shared/cpp/whisper_jni.cpp", "shared/kotlin/app/flux/ai/Captions.kt", imports=["java.util.function.IntConsumer"]),
+    dict(ai("NoiseReduction", "shared/cpp/denoise_jni.cpp", "shared/kotlin/app/flux/ai/NoiseReduction.kt"), sources=["shared/cpp/denoise_jni.cpp", "shared/cpp/dpdfnet_jni.cpp"]),
+    ai("AiNative", "pc/native/ai_desktop.cpp", "shared/kotlin/app/flux/ai/AiNative.kt", skip={"nativeCutout"}, imports=["android.graphics.Bitmap"]),
+    ai("DeskAiNative", "pc/native/ai_desktop.cpp", "pc/src/standins/kotlin/app/flux/ai/DeskAiNative.kt"),
+    ai("BackgroundRemoval", "shared/cpp/absent_bg_jni.cpp", "pc/src/standins/kotlin/app/flux/ai/DeskBackgroundRemoval.kt"),
+    ai("FaceDetector", "shared/cpp/faces_jni.cpp", "shared/kotlin/app/flux/media/FaceDetector.kt", "app.flux.media"),
+    ai("MotionTracker", "shared/cpp/tracker_jni.cpp", "shared/kotlin/app/flux/media/MotionTracker.kt", "app.flux.media"),
+    ai("ObjectTracker", "shared/cpp/faces_jni.cpp", "shared/kotlin/app/flux/media/ObjectTracker.kt", "app.flux.media"),
 ]
 
 
@@ -160,8 +160,8 @@ def main():
             "",
             f"package {bridge['package']}",
             "",
-            "import app.absentmotion.ios.*",
-            "import app.absentmotion.ios.engine.*",
+            "import app.flux.ios.*",
+            "import app.flux.ios.engine.*",
             *[f"import {i}" for i in bridge["imports"]],
             "",
             f"{bridge['visibility']}object {bridge['object']} {{",

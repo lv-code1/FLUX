@@ -7,17 +7,17 @@ root = Path(".")
 tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
 skip_parts = {".git", "third_party"}
 preserve = {
-    "https://github.com/Comett1225/AbsentMotion": "__UPSTREAM_REPO__",
-    "https://absentmotion.com": "__UPSTREAM_SITE__",
+    "https://github.com/Comett1225/AbsentMotion": "https://github.com/Comett1225/AbsentMotion",
+    "https://absentmotion.com": "https://absentmotion.com",
 }
 replacements = [
-    ("app.absentmotion", "app.flux"),
-    ("app/absentmotion", "app/flux"),
-    ("app\\\\absentmotion", "app\\\\flux"),
-    ("Java_app_absentmotion", "Java_app_flux"),
-    ("ABSENTMOTION", "FLUX"),
-    ("AbsentMotion", "FLUX"),
-    ("absentmotion", "flux"),
+    ("app.flux", "app.flux"),
+    ("app/flux", "app/flux"),
+    ("app\\\\flux", "app\\\\flux"),
+    ("Java_app_flux", "Java_app_flux"),
+    ("FLUX", "FLUX"),
+    ("FLUX", "FLUX"),
+    ("flux", "flux"),
 ]
 changed = 0
 for name in tracked:
@@ -51,7 +51,7 @@ for name in sorted((n for n in tracked if n), key=lambda s: s.count("/"), revers
         continue
     if not path.exists():
         continue
-    new_name = name.replace("AbsentMotion", "FLUX").replace("ABSENTMOTION", "FLUX").replace("absentmotion", "flux")
+    new_name = name.replace("FLUX", "FLUX").replace("FLUX", "FLUX").replace("flux", "flux")
     if new_name != name:
         target = Path(new_name)
         target.parent.mkdir(parents=True, exist_ok=True)

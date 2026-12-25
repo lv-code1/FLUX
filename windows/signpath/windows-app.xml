@@ -4,9 +4,9 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file-set product-name="AbsentMotion" product-version="${version}">
-      <include path="AbsentMotion.exe" />
-      <include path="AbsentMotionSetup.exe" />
+    <pe-file-set product-name="FLUX" product-version="${version}">
+      <include path="FLUX.exe" />
+      <include path="FLUXSetup.exe" />
       <include path="app/resources/amdesktop.dll" />
       <for-each>
         <authenticode-sign />

@@ -23,7 +23,7 @@ if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Re
 }
 
 android {
-    namespace = "app.absentmotion"
+    namespace = "app.flux"
 
     packaging {
         jniLibs { useLegacyPackaging = true }
@@ -37,7 +37,7 @@ android {
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
+        applicationId = if (testCopy) "app.flux.test" else if (testerBuild) "app.flux.tester" else "app.flux"
         if (testCopy) versionNameSuffix = "-test"
         manifestPlaceholders["appLabel"] = if (testCopy) "FLUX Test" else if (testerBuild) "FLUX Tester" else "FLUX"
         minSdk = 33
