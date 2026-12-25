@@ -154,6 +154,7 @@ import app.flux.ui.editor.TextIcons
 import app.flux.ui.editor.matchesSearch
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.Motion
+import app.flux.ui.theme.liquidGlass
 import app.flux.ui.theme.Presence
 import app.flux.i18n.UiText
 import app.flux.ui.theme.animatedColor
@@ -801,7 +802,7 @@ private fun ProjectCard(
     Box(
         modifier.padding(bottom = 12.dp).fillMaxWidth().heightIn(min = 96.dp)
             .onGloballyPositioned { coords[0] = it }
-            .clip(RoundedCornerShape(12.dp)).background(Am.Card)
+            .liquidGlass(RoundedCornerShape(12.dp), Am.Card)
             .border(2.dp, animatedColor(if (selected) Am.Accent else Color.Transparent), RoundedCornerShape(12.dp))
             .combinedClickable(onLongClick = onChoose, onClick = if (selecting) onChoose else onOpen),
     ) {
