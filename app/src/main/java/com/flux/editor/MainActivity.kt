@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
             var selectedAudio by remember { mutableStateOf<Uri?>(null) }
             var page by remember { mutableStateOf("home") }
             val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-                selectedAudio = uri
+                if (uri != null) selectedAudio = uri
                 if (uri != null) runCatching {
                     contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
@@ -236,6 +236,22 @@ private fun MainContent(
     val exportContext = LocalContext.current
     var filter by remember(selected) { mutableStateOf("Оригинал") }
     val videoEffects = remember(filter) { fluxEffects(filter) }
+    var glitchEnabled by remember(selected) { mutableStateOf(false) }
+    var glitchAnalysis by remember(selected, selectedAudio) { mutableStateOf<com.flux.editor.effects.GlitchSyncAnalyzer.Analysis?>(null) }
+    var analysisStatus by remember(selected, selectedAudio) { mutableStateOf("") }
+    LaunchedEffect(glitchEnabled, selected, selectedAudio) {
+        if (glitchEnabled && selected != null) {
+            analysisStatus = "Анализ музыки…"
+            try {
+                glitchAnalysis = withContext(Dispatchers.IO) {
+                    val pcm = com.flux.editor.effects.AudioPcmDecoder.decode(exportContext, selectedAudio ?: selected)
+                    com.flux.editor.effects.GlitchSyncAnalyzer().analyze(pcm.samples, pcm.sampleRate)
+                }
+                analysisStatus = "Проанализировано кадров: ${glitchAnalysis?.frames?.size ?: 0}"
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (e: Exception) { analysisStatus = "Ошибка анализа: ${e.message}" }
+        }
+    }
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
     var duration by remember(selected) { mutableStateOf(0L) }
@@ -366,7 +382,12 @@ private fun MainContent(
                 Text("Tracking Boxes · в разработке", color = Color.Gray)
                 Text("Lucas–Kanade · до 15 трекеров · 50 px · HELP / ME / PLEASE / ?")
                 Spacer(Modifier.height(8.dp))
-                Text("GlitchSync · в разработке", color = Color.Gray)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("GlitchSync · анализ музыки", modifier = Modifier.weight(1f))
+                    Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
+                }
+                if (glitchEnabled) Text(analysisStatus, color = Accent)
+                Text("Рендер и экспорт искажений пока не подключены", color = Color.Gray)
                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
             }
             }
