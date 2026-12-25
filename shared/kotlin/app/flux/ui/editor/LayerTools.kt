@@ -320,11 +320,12 @@ fun LayerTools(state: EditorState, modifier: Modifier = Modifier, side: Boolean 
                         .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Transparent, ToolPageShade))),
                 )
             }
-            Row(Modifier.fillMaxWidth().padding(top = 14.px, bottom = 14.px), Arrangement.Center) {
-                repeat(pages.size) { i ->
-                    Box(Modifier.padding(horizontal = 4.dp).size(6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(animatedColor(if (pager.currentPage == i) Am.OnDark else Am.OnDarkDim.copy(alpha = 0.4f))))
-                }
-            }
+            LiquidPageDock(
+                pageCount = pages.size,
+                currentPage = pager.currentPage,
+                onSelect = { page -> scope.launch { pager.animateScrollToPage(page) } },
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp),
+            )
         }
     }
     AiProgressDialog(ai)
