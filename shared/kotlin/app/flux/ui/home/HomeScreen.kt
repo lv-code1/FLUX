@@ -1046,7 +1046,7 @@ private fun BottomBar(
         Surface(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(horizontal = 14.dp, bottom = navInset + 8.dp)
+                .padding(start = 14.dp, end = 14.dp, bottom = navInset + 8.dp)
                 .then(if (wide) Modifier.widthIn(max = 600.dp) else Modifier)
                 .fillMaxWidth()
                 .height(BarHeight)
