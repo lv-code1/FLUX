@@ -62,6 +62,15 @@ jobs:
         run: tools/build_skia.sh
       - name: Build the foss APK
         run: ./gradlew :app:assembleFossRelease --no-daemon
+      - name: Build installable debug APK
+        run: ./gradlew :app:assembleFossDebug --no-daemon
+      - name: Check installable debug APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose android/build/outputs/apk/foss/debug/*.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: foss-apk-installable
+          path: ${{ inputs.subdir || '.' }}/android/build/outputs/apk/foss/debug/*.apk
       - name: Check unsigned APK packaging
         run: python3 tools/apk_check.py --unsigned android/build/outputs/apk/foss/release/*.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
