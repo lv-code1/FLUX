@@ -28,6 +28,19 @@ class SmartTimelinePlannerTest {
         assertEquals(0L, plan.totalDurationMs)
     }
 
+    @Test fun shortCommandsAcceptDecimalCommaAndWords() {
+        assertEquals(100L, SmartTimelinePlanner.durationMs("each layer 0.1 seconds"))
+        assertEquals(100L, SmartTimelinePlanner.durationMs("каждый слой по 0,1 секунды"))
+        assertEquals(100L, SmartTimelinePlanner.durationMs("0.1s"))
+    }
+
+    @Test fun invalidDurationCommandsAreRejected() {
+        assertEquals(null, SmartTimelinePlanner.durationMs("align to beat"))
+        assertEquals(null, SmartTimelinePlanner.durationMs("0.1 to 0.2 seconds"))
+        assertEquals(null, SmartTimelinePlanner.durationMs("-0.1 seconds"))
+        assertEquals(null, SmartTimelinePlanner.durationMs("60.1 seconds"))
+    }
+
     @Test fun invalidInputAndDuplicateIdsAreRejected() {
         assertIllegalArgument {
             SmartTimelinePlanner.sequential(listOf(1L), fps = 0, durationMs = 100L)
