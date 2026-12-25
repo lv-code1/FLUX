@@ -18,10 +18,6 @@ internal object SmartTimelinePlanner {
             get() = if (fps <= 0) 0L else (totalFrames * 1000L + fps / 2L) / fps
     }
 
-    /**
-     * Places each layer on its existing row, one after another, with no gaps.
-     * durationMs is rounded to the nearest whole frame (minimum one frame).
-     */
     fun sequential(
         layerIds: List<Long>,
         fps: Int,
