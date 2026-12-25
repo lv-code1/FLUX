@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor.effects
 
+import app.absentmotion.ui.theme.fluxPanelBorder
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -399,7 +401,7 @@ internal fun QuickEffectsPalette(state: EditorState, onDismiss: () -> Unit) {
                 .shadow(24.dp, cardShape)
                 .clip(cardShape)
                 .background(Am.Panel)
-                .border(1.dp, Am.Line, cardShape)
+                .fluxPanelBorder(cardShape)
                 .pointerInput(Unit) { detectTapGestures { } }
                 .onPreviewKeyEvent(::handleKey),
         ) {
