@@ -1077,8 +1077,13 @@ private fun BottomBar(
         LiquidBottomTabs(
             selectedTabIndex = { selectedDockIndex },
             onTabSelected = { index ->
-                selectedDockIndex = index
-                dockIndexToPage(index)?.let(onPage)
+                val destination = dockIndexToPage(index)
+                if (destination != null) {
+                    selectedDockIndex = index
+                    onPage(destination)
+                } else {
+                    selectedDockIndex = pageToDockIndex(page)
+                }
             },
             backdrop = backdrop,
             tabsCount = 5,
