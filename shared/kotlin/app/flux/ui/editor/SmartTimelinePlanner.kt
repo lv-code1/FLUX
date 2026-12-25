@@ -4,7 +4,7 @@ import kotlin.math.roundToLong
 
 internal object SmartTimelinePlanner {
     fun durationMs(command: String): Long? {
-        val matches = Regex("""(?<![\\d.])[-+]?\\d+(?:[.,]\\d+)?(?![\\d.])""")
+        val matches = Regex("""(?<![\d.])[-+]?\d+(?:[.,]\d+)?(?![\d.])""")
             .findAll(command.trim())
             .toList()
         if (matches.size != 1) return null
