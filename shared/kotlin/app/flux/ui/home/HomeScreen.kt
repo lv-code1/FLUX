@@ -1,11 +1,5 @@
 package app.flux.ui.home
 
-import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
-import app.flux.ui.home.liquidglass.LiquidBottomTab
-import app.flux.ui.home.liquidglass.LiquidBottomTabs
-
 import androidx.compose.animation.AnimatedVisibility
 import app.flux.ui.AppDialog
 import androidx.compose.animation.Crossfade
@@ -97,6 +91,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -235,7 +230,6 @@ fun HomeScreen(
     val context = LocalContext.current
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val wide = LocalWide.current || LocalTablet.current
-    val dockBackdrop = rememberLayerBackdrop()
 
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val replayed = remember { booleanArrayOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -289,7 +283,7 @@ fun HomeScreen(
         gesturesEnabled = drawer.isOpen,
     ) {
         Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop().swipeOpens(page != 3 && !creating && !settingsOpen, rtl) { scope.launch { drawer.open() } }) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).layerBackdrop(dockBackdrop)) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar))) {
                 val picked = shown.filter { it.id in chosen }
                 if (chosen.isNotEmpty() && page == 0) SelectionBar(
                     picked.size, picked.size == 1, picked.none { it.damaged },
@@ -343,7 +337,7 @@ fun HomeScreen(
             if (HomeChrome.systemBar) {
                 LaunchedEffect(HomeChrome.page) { HomeChrome.page.takeIf { it >= 0 && it != page }?.let(goPage) }
                 LaunchedEffect(page) { HomeChrome.onPage?.invoke(page) }
-            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, dockBackdrop)
+            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide)
             HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = if (HomeChrome.systemBar) navInset + 80.dp else BarHeight + PlusOverhang + navInset + 8.dp))
             deletingMany?.let { targets ->
                 val elements = targets.all { it.isElement }
@@ -1045,33 +1039,11 @@ private fun BottomBar(
     modifier: Modifier,
     navInset: Dp,
     wide: Boolean,
-    backdrop: Backdrop,
 ) {
     val tools = app.flux.platform.PlatformFeatures.tools
-    val selectedDockIndex = when (page) {
-        0 -> 0
-        3 -> 1
-        1 -> 3
-        2 -> 4
-        else -> 0
-    }
-    val selectedIndexState = androidx.compose.runtime.rememberUpdatedState(selectedDockIndex)
-    val selectedIndexReader = remember { { selectedIndexState.value } }
-
+    val dockShape = RoundedCornerShape(32.dp)
     Box(modifier.fillMaxWidth().height(BarHeight + PlusOverhang + navInset)) {
-        LiquidBottomTabs(
-            selectedTabIndex = selectedIndexReader,
-            onTabSelected = { index ->
-                when (index) {
-                    0 -> onPage(0)
-                    1 -> onPage(3)
-                    2 -> onPage(if (selectedDockIndex < 2) 3 else 1)
-                    3 -> onPage(1)
-                    4 -> if (tools) onPage(2)
-                }
-            },
-            backdrop = backdrop,
-            tabsCount = 5,
+        Surface(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(horizontal = 14.dp, bottom = navInset + 8.dp)
@@ -1080,39 +1052,49 @@ private fun BottomBar(
                 .height(BarHeight)
                 .shadow(
                     18.dp,
-                    RoundedCornerShape(percent = 50),
-                    ambientColor = Am.Accent.copy(alpha = 0.18f),
-                    spotColor = Am.Accent.copy(alpha = 0.12f),
-                ),
+                    dockShape,
+                    ambientColor = Am.Accent.copy(alpha = 0.16f),
+                    spotColor = Am.Accent.copy(alpha = 0.10f),
+                )
+                .border(1.dp, Am.Accent.copy(alpha = 0.22f), dockShape),
+            shape = dockShape,
+            color = Am.Card.copy(alpha = 0.94f),
+            tonalElevation = 2.dp,
         ) {
-            LiquidBottomTab(onClick = { onPage(0) }) {
-                DockTabContent(
-                    stringResource(R.string.home_tab_projects),
-                    if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff,
-                )
-            }
-            LiquidBottomTab(onClick = { onPage(3) }) {
-                DockTabContent(
-                    stringResource(R.string.home_tab_community),
-                    if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab,
-                )
-            }
-            Spacer(Modifier.weight(1f).fillMaxHeight())
-            LiquidBottomTab(onClick = { onPage(1) }) {
-                DockTabContent(
-                    stringResource(R.string.home_tab_templates),
-                    if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab,
-                )
-            }
-            if (tools) {
-                LiquidBottomTab(onClick = { onPage(2) }) {
-                    DockTabContent(
-                        stringResource(R.string.home_tab_tools),
-                        if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab,
-                    )
-                }
-            } else {
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 5.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly,
+            ) {
+                DockItem(
+                    label = stringResource(R.string.home_tab_projects),
+                    icon = if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff,
+                    selected = page == 0,
+                    modifier = Modifier.weight(1f),
+                ) { onPage(0) }
+                DockItem(
+                    label = stringResource(R.string.home_tab_community),
+                    icon = if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab,
+                    selected = page == 3,
+                    modifier = Modifier.weight(1f),
+                ) { onPage(3) }
                 Spacer(Modifier.weight(1f).fillMaxHeight())
+                DockItem(
+                    label = stringResource(R.string.home_tab_templates),
+                    icon = if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab,
+                    selected = page == 1,
+                    modifier = Modifier.weight(1f),
+                ) { onPage(1) }
+                if (tools) {
+                    DockItem(
+                        label = stringResource(R.string.home_tab_tools),
+                        icon = if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab,
+                        selected = page == 2,
+                        modifier = Modifier.weight(1f),
+                    ) { onPage(2) }
+                } else {
+                    Spacer(Modifier.weight(1f).fillMaxHeight())
+                }
             }
         }
         val press = remember { MutableInteractionSource() }
@@ -1126,6 +1108,54 @@ private fun BottomBar(
             Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(24.dp), tint = Am.OnAccent)
             HoldName(stringResource(R.string.home_new_project))
         }
+    }
+}
+
+@Composable
+private fun DockItem(
+    label: String,
+    icon: ImageVector,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val scale by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (selected) 1.06f else 1f,
+        animationSpec = androidx.compose.animation.core.spring(
+            dampingRatio = 0.72f,
+            stiffness = 520f,
+        ),
+        label = "fluxDockItemScale",
+    )
+    Column(
+        modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(24.dp))
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .padding(vertical = 5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            icon,
+            contentDescription = label,
+            modifier = Modifier.size(22.dp),
+            tint = if (selected) Am.Accent else Am.Navy.copy(alpha = 0.78f),
+        )
+        Text(
+            label,
+            modifier = Modifier.padding(horizontal = 2.dp),
+            color = if (selected) Am.Accent else Am.Navy.copy(alpha = 0.82f),
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            maxLines = 1,
+            style = androidx.compose.ui.text.TextStyle(lineHeight = 14.sp),
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 11.sp),
+        )
     }
 }
 
