@@ -1,6 +1,9 @@
 package app.flux.ui.editor
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -28,7 +31,7 @@ import app.flux.ui.tutorial.tutorialTarget
 @Composable
 fun PlayBar(state: EditorState, modifier: Modifier = Modifier, transportOnly: Boolean = false) {
     var menuOpen by remember { mutableStateOf(false) }
-    Row(modifier.background(Am.TimelineBg)) {
+    Row(modifier.clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)).background(Am.TimelineBg).border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))) {
         val cell = Modifier.weight(1f).fillMaxHeight()
         if (!transportOnly) {
             BarButton(ChromeIcons.Undo, stringResource(R.string.play_undo), cell.tutorialTarget("undo"), enabled = state.canUndo) { state.undo() }
