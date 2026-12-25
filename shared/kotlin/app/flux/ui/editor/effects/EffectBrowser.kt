@@ -636,6 +636,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 categoryPage != null -> catalog.listed(categoryPage).filter { !it.isAdded }.sortedBy { it.name.lowercase() }
                 else -> catalog.listed(category).sortedWith(compareBy({ it.isAdded }, { it.name.lowercase() }))
             }
+            val smartTimelineTitle = stringResource(R.string.ai_smart_timeline_title)
             val actions = if (app.flux.platform.PlatformFeatures.ai && (searching || category == "ai")) AiAction.entries.filter { it.offered && (!audio || it == AiAction.Noise) && matchesSearch(query, stringResource(it.title), *it.aliases.toTypedArray()) } else emptyList()
             val resultGrid = grids.getOrPut(if (searching) "search:$query" else creatorPage?.let { CreatorCategoryPrefix + it } ?: category.orEmpty()) { androidx.compose.foundation.lazy.grid.LazyGridState() }
             LazyVerticalGrid(if (deskLayout || twoPane) GridCells.Adaptive(120.dp) else GridCells.Fixed(3), Modifier.fillMaxSize().then(slide).deskScrollbar(resultGrid), resultGrid, contentPadding = PaddingValues(if (deskLayout) 16.dp else 10.dp)) {
@@ -669,7 +670,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 }
                 if (app.flux.platform.PlatformFeatures.ai && (
                         category == "ai" && !searching ||
-                            searching && matchesSearch(query, stringResource(R.string.ai_smart_timeline_title), "smart timeline", "timeline", "layers")
+                            searching && matchesSearch(query, smartTimelineTitle, "smart timeline", "timeline", "layers")
                     )
                 ) {
                     item(key = "ai-smart-timeline") { SmartTimelineTile(state) }
