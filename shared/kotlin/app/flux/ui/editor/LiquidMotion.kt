@@ -30,17 +30,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 
-/**
- * Compact liquid-style page dock. Tap a capsule to switch pages, or long-press
- * and drag across the dock to scrub between pages before releasing.
- */
 @Composable
 internal fun LiquidPageDock(
     pageCount: Int,
@@ -52,7 +44,6 @@ internal fun LiquidPageDock(
     var dragging by remember(pageCount) { mutableStateOf(false) }
     var dragPage by remember(pageCount) { mutableIntStateOf(currentPage) }
     var dragStretch by remember { mutableFloatStateOf(0f) }
-    val haptics = LocalHapticFeedback.current
     val selectedFraction by animateFloatAsState(
         targetValue = (if (dragging) dragPage else currentPage).toFloat() / (pageCount - 1).coerceAtLeast(1),
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
@@ -63,11 +54,10 @@ internal fun LiquidPageDock(
             .height(34.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(Color(0xB8171B20))
-            .pointerInput(pageCount, maxWidth) {
+            .pointerInput(pageCount) {
                 detectDragGesturesAfterLongPress(
                     onDragStart = { offset ->
                         dragging = true
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         dragStretch = 1f
                         dragPage = ((offset.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
                     },
@@ -83,7 +73,6 @@ internal fun LiquidPageDock(
                         val nextPage = ((change.position.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
                         if (nextPage != dragPage) {
                             dragPage = nextPage
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         }
                     },
                 )
@@ -117,7 +106,7 @@ internal fun LiquidPageDock(
                 )
                 Box(
                     Modifier.weight(1f).height(28.dp)
-                        .semantics { role = Role.Tab; selected = selected }
+                        .semantics { contentDescription = "Page ${index + 1}" }
                         .clickable { onSelect(index) },
                     contentAlignment = Alignment.Center,
                 ) {
