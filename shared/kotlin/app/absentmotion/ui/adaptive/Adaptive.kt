@@ -115,16 +115,14 @@ fun AdaptiveSections(sections: List<@Composable ColumnScope.() -> Unit>, modifie
     }
 }
 
-private val LogoOrange = Color(0xFFFF5A36)
+private val LogoOrange = Color(0xFF0B0C10)
 
-private val LogoMark: ImageVector = ImageVector.Builder("AbsentMotionLogo", 108.dp, 108.dp, 108f, 108f).apply {
+private val LogoMark: ImageVector = ImageVector.Builder("FluxLogo", 108.dp, 108.dp, 108f, 108f).apply {
     listOf(
-        "M31.447,45.792 A24,24 0 0 1 74.785,42",
-        "M44.238,75.925 A24,24 0 0 1 30.131,56.509",
-        "M64.521,75.571 A24,24 0 0 1 54.838,77.985",
-    ).forEach { addPath(addPathNodes(it), stroke = SolidColor(Color.White), strokeLineWidth = 7f, strokeLineCap = StrokeCap.Round) }
-    addPath(addPathNodes("M69.412,68.776 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z"), fill = SolidColor(Color.White))
-    addPath(addPathNodes("M47,54 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0 z"), fill = SolidColor(Color.White))
+        "M32,78 L32,30 L76,30",
+        "M32,53 L64,53",
+    ).forEach { addPath(addPathNodes(it), stroke = SolidColor(Color(0xFF00FFA8)), strokeLineWidth = 9f, strokeLineCap = StrokeCap.Round) }
+    addPath(addPathNodes("M58,78 L78,58"), stroke = SolidColor(Color.White), strokeLineWidth = 7f, strokeLineCap = StrokeCap.Round)
 }.build()
 
 @Composable
