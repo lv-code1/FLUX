@@ -3609,4 +3609,17 @@
     <string name="style_move_transform">Move &amp; Transform</string>
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
+
+    <string name="ai_smart_timeline_title">Smart Timeline</string>
+    <string name="ai_smart_timeline_layers">%1$d editable layers</string>
+    <string name="ai_smart_timeline_description">Keep every layer on its own timeline row. Set a duration and place clips one after another without gaps.</string>
+    <string name="ai_smart_timeline_duration">Duration per layer (seconds)</string>
+    <string name="ai_smart_timeline_preview">%1$d layers · %2$d frames each · %3$s seconds total</string>
+    <string name="ai_smart_timeline_locked">%1$d locked layers will stay unchanged.</string>
+    <string name="ai_smart_timeline_empty">There are no editable layers in this composition.</string>
+    <string name="ai_smart_timeline_invalid">Enter a duration between 0.001 and 60 seconds.</string>
+    <string name="ai_smart_timeline_pause">Pause playback before arranging the timeline.</string>
+    <string name="ai_smart_timeline_note">Keyframes are retimed with each layer. The whole change can be undone once.</string>
+    <string name="ai_smart_timeline_apply">Arrange timeline</string>
+
 </resources>
