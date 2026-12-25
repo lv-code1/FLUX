@@ -363,6 +363,47 @@ data class Palette(
             PressHome = Color(0x14FFFFFF),
         )
 
+        val Flux = Dark.copy(
+            TopBar = Color(0xFF0B0C10),
+            PreviewBg = Color(0xFF0B0C10),
+            TimelineBg = Color(0xFF0B0C10),
+            Panel = Color.White.copy(alpha = 0.08f),
+            PanelInset = Color.White.copy(alpha = 0.08f),
+            Button = Color(0xFF171A20),
+            Field = Color(0xFF12151A),
+            FieldHi = Color(0xFF20262D),
+            Chosen = Color(0xFF26332F),
+            Well = Color(0xFF08090C),
+            Deepest = Color(0xFF0B0C10),
+            Line = Color.White.copy(alpha = 0.14f),
+            MenuLine = Color.White.copy(alpha = 0.12f),
+            Accent = Color(0xFF00FFA8),
+            AccentLit = Color(0xFF62FFC8),
+            AccentGlow = Color(0xFFB3FFE5),
+            AccentDeep = Color(0xFF124B3B),
+            OnAccent = Color(0xFF07100D),
+            HomeBg = Color(0xFF0B0C10),
+            Card = Color.White.copy(alpha = 0.08f),
+            SheetBg = Color(0xFF101319),
+            Navy = Color(0xFFF2F7F5),
+            HomeAccent = Color(0xFF00FFA8),
+            OnNavy = Color(0xFF0B0C10),
+            OnNavyAccent = Color(0xFF00FFA8),
+            NavyHi = Color(0xFF20262D),
+            NavyLine = Color(0xFF2B3430),
+            HomeInk = Color(0xFFF2F7F5),
+            HomeMid = Color(0xFFB4C0BA),
+            HomeDim = Color(0xFF8A9690),
+            HomeFaint = Color(0xFF5C6862),
+            HomeLine = Color.White.copy(alpha = 0.14f),
+            HomePanel = Color.White.copy(alpha = 0.08f),
+            HomeDrawer = Color(0xFF101319),
+            SwitchOff = Color(0xFF3A4540),
+            Thumb = Color(0xFF00FFA8),
+            MenuScrim = Color(0xCC0B0C10),
+            PressHome = Color.White.copy(alpha = 0.08f),
+        )
+
         val Daylight = Palette(
             TopBar = Color(0xFFFFFFFF),
             PreviewBg = Color(0xFFDDE0E6),
@@ -481,7 +522,7 @@ data class Palette(
             PressHome = Color(0x12000000),
         )
 
-        val BuiltIn: List<Pair<String, Palette>> = listOf("AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
+        val BuiltIn: List<Pair<String, Palette>> = listOf("FLUX" to Flux, "AbsentMotion" to AbsentMotion, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
 
         val BuiltInDevices: Map<String, Map<String, Map<String, Color>>> = mapOf(
             "LightGreen" to mapOf("tablet" to mapOf("Panel" to Color(0xFF202332), "PanelInset" to Color(0xFF262A3C))),
@@ -490,7 +531,7 @@ data class Palette(
 }
 
 object Am {
-    var palette: Palette by globalState { mutableStateOf(Palette.AbsentMotion) }
+    var palette: Palette by globalState { mutableStateOf(Palette.Flux) }
 
     val editorIsLight: Boolean get() = palette.TopBar.luminance() > 0.5f
     val homeIsLight: Boolean get() = palette.HomeBg.luminance() > 0.5f
