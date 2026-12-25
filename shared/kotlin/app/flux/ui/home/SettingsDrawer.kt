@@ -104,12 +104,15 @@ import app.flux.ui.theme.Am
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.toArgb
 import app.flux.ui.editor.panels.ThinSwitch
+import app.flux.ui.home.liquidglass.LiquidSlider
+import app.flux.ui.home.liquidglass.LiquidToggle
 import app.flux.R
 import app.flux.i18n.currentLanguage
 import app.flux.ui.onboarding.LanguageDialog
 import androidx.compose.ui.res.stringResource
 
 internal val LocalSettingsBubble = androidx.compose.runtime.compositionLocalOf { false }
+internal val LocalSettingsControlBackdrop = androidx.compose.runtime.staticCompositionLocalOf<com.kyant.backdrop.Backdrop?> { null }
 internal val PanelColor get() = Am.HomePanel
 internal val OpenColor get() = androidx.compose.ui.graphics.lerp(Am.HomePanel, Am.HomeInk, 0.06f)
 private val PanelShape = RoundedCornerShape(7.dp)
@@ -869,6 +872,7 @@ internal fun ActionRow(label: String, value: String? = null, chevron: Boolean = 
 @Composable
 internal fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     val bubble = LocalSettingsBubble.current
+    val backdrop = LocalSettingsControlBackdrop.current
     Row(
         Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).alpha(if (enabled) 1f else 0.35f).deskPress()
             .toggleable(value = checked, enabled = enabled, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange)
@@ -876,7 +880,18 @@ internal fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChan
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else if (DESK) 14.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else if (DESK) FontWeight.Normal else FontWeight.Bold)
-        ThinSwitch(checked, Modifier.clearAndSetSemantics {}, enabled = enabled, offTrack = Am.SwitchOff, onTrack = Am.HomeAccent.copy(alpha = 0.5f), onThumb = Am.HomeAccent, onChange = onChange)
+        if (backdrop != null && !DESK) {
+            LiquidToggle(
+                selected = { checked },
+                onSelect = onChange,
+                backdrop = backdrop,
+                modifier = Modifier.clearAndSetSemantics {},
+                interactive = false,
+                enabled = enabled,
+            )
+        } else {
+            ThinSwitch(checked, Modifier.clearAndSetSemantics {}, enabled = enabled, offTrack = Am.SwitchOff, onTrack = Am.HomeAccent.copy(alpha = 0.5f), onThumb = Am.HomeAccent, onChange = onChange)
+        }
     }
 }
 
@@ -886,36 +901,64 @@ internal fun RefSwitch(checked: Boolean, enabled: Boolean, onChange: (Boolean) -
 
 @Composable
 private fun DurationRow(settings: AppSettings) {
-    var open by remember { mutableStateOf(false) }
     val bubble = LocalSettingsBubble.current
-    val shape = RoundedCornerShape(10.dp)
-    Row(Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).padding(horizontal = if (bubble) 18.dp else 15.dp, vertical = if (bubble) 8.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(R.string.new_layer_length), Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else if (DESK) 14.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else if (DESK) FontWeight.Normal else FontWeight.Bold)
-        Box(Modifier.size(90.dp, if (DESK) 34.dp else 37.dp)) {
-            Row(
-                Modifier.fillMaxSize().clip(shape).background(Am.Card).deskPress(10.dp).clickable { open = true }.padding(start = 10.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("${settings.defaultLayerDuration}s", Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp)
-                Icon(HomeIcons.ChevronDown, null, Modifier.size(24.dp), tint = Am.Navy)
+    val backdrop = LocalSettingsControlBackdrop.current
+    if (backdrop != null && !DESK) {
+        val durations = AppSettings.LAYER_DURATIONS
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = if (bubble) 18.dp else 15.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.new_layer_length), Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else FontWeight.Bold)
+                Text("${settings.defaultLayerDuration}s", color = Am.Accent, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
-            RefMenu(open, { open = false }, Am.Navy, shape, Modifier.width(90.dp), maxHeight = 327.dp) {
-                AppSettings.LAYER_DURATIONS.forEachIndexed { i, seconds ->
-                    val chosen = seconds == settings.defaultLayerDuration
-                    Box(
-                        Modifier.fillMaxWidth().heightIn(min = 40.dp).background(if (chosen) ChosenRow else Color.Transparent)
-                            .clickable { settings.defaultLayerDuration = seconds; open = false }.padding(start = 14.dp),
-                        contentAlignment = Alignment.CenterStart,
-                    ) {
-                        Text("${seconds}s", color = Am.OnNavy, fontSize = 16.sp)
+            LiquidSlider(
+                value = { durations.indexOf(settings.defaultLayerDuration).coerceAtLeast(0).toFloat() },
+                onValueChange = { value ->
+                    settings.defaultLayerDuration = durations[(value + 0.5f).toInt().coerceIn(0, durations.lastIndex)]
+                },
+                valueRange = 0f..durations.lastIndex.toFloat(),
+                visibilityThreshold = 0.01f,
+                backdrop = backdrop,
+                modifier = Modifier.fillMaxWidth().height(36.dp),
+            )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("${durations.first()}s", color = Am.HomeDim, fontSize = 11.sp)
+                Spacer(Modifier.weight(1f))
+                Text("${durations.last()}s", color = Am.HomeDim, fontSize = 11.sp)
+            }
+        }
+    } else {
+        var open by remember { mutableStateOf(false) }
+        val shape = RoundedCornerShape(10.dp)
+        Row(Modifier.fillMaxWidth().heightIn(min = if (bubble) 52.dp else 44.dp).padding(horizontal = if (bubble) 18.dp else 15.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.new_layer_length), Modifier.weight(1f), color = Am.HomeInk, fontSize = if (bubble) 15.sp else if (DESK) 14.sp else 12.sp, fontWeight = if (bubble) FontWeight.Medium else FontWeight.Bold)
+            Box(Modifier.size(90.dp, if (DESK) 34.dp else 37.dp)) {
+                Row(
+                    Modifier.fillMaxSize().clip(shape).background(Am.Card).deskPress(10.dp).clickable { open = true }.padding(start = 10.dp, end = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("${settings.defaultLayerDuration}s", Modifier.weight(1f), color = Am.Navy, fontSize = 16.sp)
+                    Icon(HomeIcons.ChevronDown, null, Modifier.size(24.dp), tint = Am.Navy)
+                }
+                RefMenu(open, { open = false }, Am.Navy, shape, Modifier.width(90.dp), maxHeight = 327.dp) {
+                    AppSettings.LAYER_DURATIONS.forEachIndexed { i, seconds ->
+                        val chosen = seconds == settings.defaultLayerDuration
+                        Box(
+                            Modifier.fillMaxWidth().heightIn(min = 40.dp).background(if (chosen) ChosenRow else Color.Transparent)
+                                .clickable { settings.defaultLayerDuration = seconds; open = false }.padding(start = 14.dp),
+                            contentAlignment = Alignment.CenterStart,
+                        ) {
+                            Text("${seconds}s", color = Am.OnNavy, fontSize = 16.sp)
+                        }
+                        if (i < AppSettings.LAYER_DURATIONS.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(ListLineColor))
                     }
-                    if (i < AppSettings.LAYER_DURATIONS.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(ListLineColor))
                 }
             }
         }
     }
 }
-
 @Composable
 private fun ThemeRow(settings: AppSettings) {
     val context = LocalContext.current
