@@ -648,7 +648,7 @@ inspected for a `META-INF/NOTICE` file.
 - Licence: Apache-2.0.
 - Copyright: Kyant and contributors; see upstream.
 - URL: https://github.com/Kyant0/AndroidLiquidGlass
-- Used in: the shared FLUX bottom navigation dock for refractive liquid-glass rendering, spring-driven tab movement and touch deformation.
+- Used in: the FLUX bottom navigation dock, Create button and glass controls in Settings, including spring-driven tab movement, press/drag deformation, refractive buttons, sliders and toggles.
 
 ### CameraX and the AndroidX libraries it needs
 
