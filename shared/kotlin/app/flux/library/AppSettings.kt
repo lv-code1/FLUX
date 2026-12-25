@@ -47,6 +47,8 @@ class AppSettings(private val context: Context) {
     private var ffampState by mutableStateOf(app.flux.media.ffampChosen(prefs))
 
     private var themeState by mutableStateOf(Themes.firstChoice(prefs.getString("theme", null), prefs.getInt("onboarding", 0), prefs.getBoolean("lookChosen", false)))
+    private var liquidGlassState by mutableStateOf(prefs.getBoolean(LIQUID_GLASS, true))
+    private var liquidGlassChosenState by mutableStateOf(prefs.getBoolean(LIQUID_GLASS_CHOSEN, false))
     private var systemDarkState by mutableStateOf(app.flux.platform.systemDark(context))
     private var customThemeState by mutableStateOf(Themes.custom(context)?.let { it.name ?: "" })
     private var accentState by mutableStateOf(prefs.getString("accent", null)?.toLongOrNull(16)?.toInt())
@@ -60,6 +62,7 @@ class AppSettings(private val context: Context) {
     init {
         if (!prefs.contains("theme")) prefs.edit().putString("theme", themeState).apply()
         show(look())
+        app.flux.ui.theme.LiquidGlass.enabled = liquidGlassState
         val scrims = prefs.getBoolean("scrimCloses", true)
         androidx.compose.runtime.snapshots.Snapshot.global { app.flux.ui.theme.Scrims.closes = scrims }
         val computer = prefs.getBoolean("computerLayout", true)
@@ -513,6 +516,22 @@ class AppSettings(private val context: Context) {
         get() = prefs.getLong("communityConnectedAt", 0L)
         set(value) { prefs.edit().putLong("communityConnectedAt", value).apply() }
 
+    var liquidGlass: Boolean
+        get() = liquidGlassState
+        set(value) {
+            liquidGlassState = value
+            liquidGlassChosenState = true
+            prefs.edit().putBoolean(LIQUID_GLASS, value).putBoolean(LIQUID_GLASS_CHOSEN, true).apply()
+            app.flux.ui.theme.LiquidGlass.enabled = value
+        }
+
+    var liquidGlassChosen: Boolean
+        get() = liquidGlassChosenState
+        set(value) {
+            liquidGlassChosenState = value
+            prefs.edit().putBoolean(LIQUID_GLASS_CHOSEN, value).apply()
+        }
+
     var theme: String
         get() = themeState
         set(value) {
@@ -657,6 +676,8 @@ class AppSettings(private val context: Context) {
 
     companion object {
         const val LIGHTER_PREVIEW = "lighterPreview"
+        const val LIQUID_GLASS = "liquidGlass"
+        const val LIQUID_GLASS_CHOSEN = "liquidGlassChosen"
         fun lighterPreview(context: Context): Boolean = context.getSharedPreferences("settings", Context.MODE_PRIVATE).let { prefs ->
             if (prefs.contains(LIGHTER_PREVIEW)) prefs.getBoolean(LIGHTER_PREVIEW, false) else app.flux.platform.weakComputer()
         }
