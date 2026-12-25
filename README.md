@@ -1,21 +1,30 @@
 # FLUX
-Native Android video editor project built with Kotlin + Jetpack Compose. No WebView.
 
-## Build and test
-GitHub Actions builds a debug APK on pushes to `main` and on manual dispatch. Only a successful run with a published `FLUX-debug-APK` artifact is an installable test build.
+# Архитектура (Clean + MVI)
+app/            MainActivity, DI
+core/design/    тема, LiquidGlass
+core/gl/        общие GL-утилиты
+domain/         Project, Layer, Keyframe, EffectParams, use cases (чистый Kotlin)
+data/           хранение проектов, доступ к медиа
+media/preview/  ExoPlayer
+media/export/   Transformer
+media/audio/    AudioAnalyzer
+effects/glitch/ GlitchSync (GlEffect + GLSL)
+effects/tracking/ трекер и отрисовка
+feature/editor/ EditorScreen, ViewModel, state, intents
 
-## Current implementation
-- First-launch animated FLUX welcome screen; completion is persisted.
-- Liquid Glass / Classic appearance preference is persisted.
-- Native video picker and Media3 ExoPlayer preview.
-- Audio file picker.
-- Media3 Transformer H.264 MP4 export, published to Movies/FLUX in the device gallery on Android 10+.
-- Timeline editing model with video/overlay/text/audio track types, clip add/remove/move/split/trim, transform properties, and undo/redo history.
-- Tracking Boxes algorithm and OpenCV overlay renderer.
-- GlitchSync offline audio analysis, MediaCodec PCM decoder, and Bitmap frame processor.
+Поток: Intent -> ViewModel -> StateFlow<State> -> Compose.
+Звук и трекинг анализируются один раз заранее, поэтому превью и экспорт берут одни и те же данные по времени.
 
-## Current limitations
-The project is still under active development and must not be described as a finished CapCut replacement. The selected audio is imported but is not yet mixed into the exported video. The timeline model is not yet connected to the visual timeline controls or export composition. Tracking Boxes and GlitchSync processing cores are not yet connected end-to-end to decoded video frames, live preview, and MP4 export. Keyframe animation, multi-clip composition, transition rendering, and project persistence remain to be integrated. Every code change is checked through the Android Gradle build workflow; a successful build and device test are required before claiming a working APK.
+## Зависимости
+androidx.media3: media3-exoplayer, media3-effect, media3-transformer, media3-common (одна версия)
+io.github.kyant0:backdrop:1.0.6 (Apache 2.0; нужен Compose 1.10+)
+androidx.compose.material:material-icons-extended
+org.opencv:opencv:4.10.0 (перед использованием OpenCVLoader.initLocal())
 
-## Device target
-minSdk 26; compile/target SDK 35. Test target includes Android 14 devices such as HONOR X7c.
+## Подключение
+preview: player.setVideoEffects(listOf(GlitchEffect(timeline) { state.value.glitch }))
+export: EditedMediaItem.Builder(item).setEffects(Effects(emptyList(), listOf(effect)))
+Проверьте на устройстве смещение presentationTimeUs в превью относительно позиции плеера.
+
+Оберните экраны в MaterialTheme(colorScheme = darkColorScheme()).
