@@ -25,6 +25,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.blur
@@ -306,7 +307,7 @@ private fun MainContent(
             drawCircle(Color(0xFF163B50), size.width * 0.55f, Offset(size.width * 0.95f, size.height * 0.83f))
         }
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.weight(1f).then(if (page == "editor") Modifier else Modifier.verticalScroll(rememberScrollState())).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Text("FLUX", fontSize = 30.sp, color = Color.White, fontWeight = FontWeight.Bold)
             Text(if (classic) "CLASSIC" else "LIQUID GLASS", color = Accent, fontSize = 11.sp)
@@ -409,11 +410,9 @@ private fun MainContent(
                             }
                         }
                     }
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF1B2030)).padding(4.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).clip(RoundedCornerShape(16.dp)).background(Color(0xFF1B2030)).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         listOf("Монтаж", "Аудио", "Текст", "Слои", "Эффекты", "Фильтры").forEach { tool ->
-                            FilterChip(selected = editorTool == tool, onClick = { editorTool = tool },
-                                label = { Text(tool, fontSize = 9.sp) }, enabled = !exporting)
+                            FilterChip(selected = editorTool == tool, onClick = { editorTool = tool }, label = { Text(tool, fontSize = 10.sp) }, enabled = !exporting)
                         }
                     }
                     Column(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFF151925))
