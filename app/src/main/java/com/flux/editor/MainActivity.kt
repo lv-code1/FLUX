@@ -275,6 +275,9 @@ private fun MainContent(
     val startMs = (duration * trim.start).toLong()
     val endMs = (duration * trim.endInclusive).toLong()
     var trackingEnabled by remember(selected) { mutableStateOf(false) }
+    var trackingCorners by remember(selected) { mutableStateOf(false) }
+    var trackingConnectors by remember(selected) { mutableStateOf(true) }
+    var trackingTelemetry by remember(selected) { mutableStateOf(false) }
     var trackingOverlay by remember(selected, startMs, endMs) { mutableStateOf<com.flux.editor.effects.TrackingOverlay?>(null) }
     var trackingStatus by remember(selected) { mutableStateOf("") }
     LaunchedEffect(trackingEnabled, selected, startMs, endMs) {
@@ -290,6 +293,16 @@ private fun MainContent(
         }
     }
 
+
+    LaunchedEffect(trackingOverlay, trackingCorners, trackingConnectors, trackingTelemetry) {
+        trackingOverlay?.updateStyle(
+            com.flux.editor.effects.TrackingStyle(
+                cornersOnly = trackingCorners,
+                showConnectors = trackingConnectors,
+                showTelemetry = trackingTelemetry
+            )
+        )
+    }
 
     val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
         fluxEffects(filter) +
@@ -430,7 +443,21 @@ private fun MainContent(
                                     Column(Modifier.weight(1f)) { Text("Tracking Boxes"); Text("Отслеживание движения", color = Color.Gray, fontSize = 10.sp) }
                                     Switch(checked = trackingEnabled, onCheckedChange = { trackingEnabled = it }, enabled = selected != null && !exporting)
                                 }
-                                if (trackingEnabled) Text(trackingStatus, color = Accent, fontSize = 10.sp)
+                                if (trackingEnabled) {
+                                    Text(trackingStatus, color = Accent, fontSize = 10.sp)
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Угловые рамки", Modifier.weight(1f), fontSize = 11.sp)
+                                        Switch(checked = trackingCorners, onCheckedChange = { trackingCorners = it }, enabled = !exporting)
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Связи между объектами", Modifier.weight(1f), fontSize = 11.sp)
+                                        Switch(checked = trackingConnectors, onCheckedChange = { trackingConnectors = it }, enabled = !exporting)
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Телеметрия координат", Modifier.weight(1f), fontSize = 11.sp)
+                                        Switch(checked = trackingTelemetry, onCheckedChange = { trackingTelemetry = it }, enabled = !exporting)
+                                    }
+                                }
                                 Divider(color = Color.White.copy(alpha = 0.08f))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) { Text("GlitchSync"); Text("Музыкально-синхронные искажения", color = Color.Gray, fontSize = 10.sp) }
