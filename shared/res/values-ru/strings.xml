@@ -3663,4 +3663,17 @@
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
     <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
+
+    <string name="ai_smart_timeline_title">Умный таймлайн</string>
+    <string name="ai_smart_timeline_layers">Доступно слоёв: %1$d</string>
+    <string name="ai_smart_timeline_description">Каждый слой останется на своей дорожке. Задайте длительность и расположите клипы подряд, без промежутков.</string>
+    <string name="ai_smart_timeline_duration">Длительность каждого слоя (секунды)</string>
+    <string name="ai_smart_timeline_preview">%1$d слоёв · %2$d кадров на слой · общая длительность %3$s с</string>
+    <string name="ai_smart_timeline_locked">%1$d заблокированных слоёв останутся без изменений.</string>
+    <string name="ai_smart_timeline_empty">В этой композиции нет доступных для изменения слоёв.</string>
+    <string name="ai_smart_timeline_invalid">Введите длительность от 0,001 до 60 секунд.</string>
+    <string name="ai_smart_timeline_pause">Перед расстановкой остановите воспроизведение.</string>
+    <string name="ai_smart_timeline_note">Ключевые кадры подстроятся под новую длительность. Всё действие можно отменить одним нажатием.</string>
+    <string name="ai_smart_timeline_apply">Расставить таймлайн</string>
+
 </resources>
