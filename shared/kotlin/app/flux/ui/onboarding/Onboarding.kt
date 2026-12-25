@@ -2,6 +2,14 @@ package app.flux.ui.onboarding
 
 import app.flux.engine.EngineThread
 import app.flux.export.sizeLabel
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -75,6 +83,7 @@ import app.flux.ui.home.RefSwitch
 import app.flux.ui.home.TitleBar
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.enterFade
+import app.flux.ui.theme.liquidGlass
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -84,13 +93,17 @@ import androidx.compose.foundation.layout.aspectRatio
 const val ONBOARDING_LANGUAGE_CHOSEN = 1
 const val ONBOARDING_DONE = 2
 
-enum class OnboardingStep { Language, Look, Check }
+enum class OnboardingStep { Language, Look, LiquidGlass, Check }
 
 data class FirstRun(val step: OnboardingStep) {
     companion object {
-        fun start(stored: Int, lookChosen: Boolean = true): OnboardingStep? = when {
-            stored >= ONBOARDING_DONE -> null
-            stored >= ONBOARDING_LANGUAGE_CHOSEN -> if (lookChosen) OnboardingStep.Check else OnboardingStep.Look
+        fun start(stored: Int, lookChosen: Boolean = true, liquidGlassChosen: Boolean = true): OnboardingStep? = when {
+            stored >= ONBOARDING_DONE -> if (liquidGlassChosen) null else OnboardingStep.LiquidGlass
+            stored >= ONBOARDING_LANGUAGE_CHOSEN -> when {
+                !lookChosen -> OnboardingStep.Look
+                !liquidGlassChosen -> OnboardingStep.LiquidGlass
+                else -> OnboardingStep.Check
+            }
             else -> OnboardingStep.Language
         }
 
@@ -100,8 +113,13 @@ data class FirstRun(val step: OnboardingStep) {
                 "check" -> ONBOARDING_LANGUAGE_CHOSEN
                 else -> 0
             }
-            if (forced == "done") settings.lookChosen = true
-            val step = start(settings.onboarding, settings.lookChosen) ?: (if (settings.lookChosen) return null else OnboardingStep.Look)
+            if (forced == "done") {
+                settings.lookChosen = true
+                settings.liquidGlassChosen = true
+            }
+            if (forced == "check") settings.liquidGlassChosen = true
+            val step = start(settings.onboarding, settings.lookChosen, settings.liquidGlassChosen)
+                ?: (if (settings.lookChosen) return null else OnboardingStep.Look)
             return FirstRun(step)
         }
     }
@@ -111,8 +129,12 @@ data class FirstRun(val step: OnboardingStep) {
 fun Onboarding(settings: AppSettings, first: FirstRun, engine: () -> EngineThread, includeCheck: Boolean = true, onDone: () -> Unit) {
     val context = LocalContext.current
     var step by rememberSaveable { mutableStateOf(if (!includeCheck && first.step == OnboardingStep.Check) OnboardingStep.Look else first.step) }
-    BackHandler(step == OnboardingStep.Check || step == OnboardingStep.Look && settings.onboarding < ONBOARDING_DONE) {
-        step = if (step == OnboardingStep.Check) OnboardingStep.Look else OnboardingStep.Language
+    BackHandler(step == OnboardingStep.Check || step == OnboardingStep.LiquidGlass || step == OnboardingStep.Look && settings.onboarding < ONBOARDING_DONE) {
+        step = when (step) {
+            OnboardingStep.Check -> OnboardingStep.LiquidGlass
+            OnboardingStep.LiquidGlass -> OnboardingStep.Look
+            else -> OnboardingStep.Language
+        }
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Am.HomeBg).systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
         val wide = maxWidth > maxHeight && maxWidth >= WideFrom
@@ -120,30 +142,111 @@ fun Onboarding(settings: AppSettings, first: FirstRun, engine: () -> EngineThrea
         val height = maxHeight
         Box(Modifier.width(width).fillMaxSize()) {
             CompositionLocalProvider(LocalAdaptiveSpace provides if (wide) AdaptiveSpace(width, height) else null) {
-                when (step) {
-                    OnboardingStep.Language -> LanguageStep { language ->
-                        settings.onboarding = ONBOARDING_LANGUAGE_CHOSEN
-                        step = if (settings.lookChosen && includeCheck) OnboardingStep.Check else OnboardingStep.Look
-                        applyLanguage(context, language)
-                    }
-                    OnboardingStep.Look -> LookStep(settings) {
-                        when {
-                            settings.onboarding >= ONBOARDING_DONE -> onDone()
-                            !includeCheck -> {
-                                settings.onboarding = ONBOARDING_DONE
-                                onDone()
+                AnimatedContent(
+                    targetState = step,
+                    transitionSpec = {
+                        (slideInHorizontally(tween(340, easing = FastOutSlowInEasing)) { it / 10 } + fadeIn(tween(280))) togetherWith
+                            (slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 10 } + fadeOut(tween(220)))
+                    },
+                    label = "onboarding",
+                ) { currentStep ->
+                    when (currentStep) {
+                        OnboardingStep.Language -> LanguageStep { language ->
+                            settings.onboarding = ONBOARDING_LANGUAGE_CHOSEN
+                            step = when {
+                                !settings.lookChosen -> OnboardingStep.Look
+                                !settings.liquidGlassChosen -> OnboardingStep.LiquidGlass
+                                includeCheck -> OnboardingStep.Check
+                                else -> OnboardingStep.Look
                             }
-                            else -> step = OnboardingStep.Check
+                            applyLanguage(context, language)
                         }
-                    }
-                    OnboardingStep.Check -> CheckStep(settings, engine) {
-                        settings.chooseUpdates(settings.checkUpdates)
-                        settings.onboarding = ONBOARDING_DONE
-                        onDone()
+                        OnboardingStep.Look -> LookStep(settings) {
+                            when {
+                                !settings.liquidGlassChosen -> step = OnboardingStep.LiquidGlass
+                                settings.onboarding >= ONBOARDING_DONE -> onDone()
+                                !includeCheck -> {
+                                    settings.onboarding = ONBOARDING_DONE
+                                    onDone()
+                                }
+                                else -> step = OnboardingStep.Check
+                            }
+                        }
+                        OnboardingStep.LiquidGlass -> LiquidGlassStep(settings) {
+                            settings.liquidGlassChosen = true
+                            when {
+                                settings.onboarding >= ONBOARDING_DONE -> onDone()
+                                !includeCheck -> {
+                                    settings.onboarding = ONBOARDING_DONE
+                                    onDone()
+                                }
+                                else -> step = OnboardingStep.Check
+                            }
+                        }
+                        OnboardingStep.Check -> CheckStep(settings, engine) {
+                            settings.chooseUpdates(settings.checkUpdates)
+                            settings.onboarding = ONBOARDING_DONE
+                            settings.liquidGlassChosen = true
+                            onDone()
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+
+@Composable
+fun LiquidGlassStep(settings: AppSettings, onContinue: () -> Unit) {
+    Column(Modifier.fillMaxSize().enterFade()) {
+        Heading(stringResource(R.string.liquid_glass_title))
+        Column(
+            Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        ) {
+            LiquidGlassChoice(
+                settings, enabled = true,
+                title = stringResource(R.string.liquid_glass_on),
+                description = stringResource(R.string.liquid_glass_on_desc),
+            )
+            LiquidGlassChoice(
+                settings, enabled = false,
+                title = stringResource(R.string.liquid_glass_off),
+                description = stringResource(R.string.liquid_glass_off_desc),
+            )
+        }
+        Footer {
+            Text(
+                stringResource(R.string.liquid_glass_desc),
+                Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                color = Am.HomeMid, fontSize = 13.sp, textAlign = TextAlign.Center,
+            )
+            FilledButton(stringResource(R.string.action_continue), enabled = true) {
+                settings.liquidGlassChosen = true
+                onContinue()
+            }
+        }
+    }
+}
+
+@Composable
+private fun LiquidGlassChoice(settings: AppSettings, enabled: Boolean, title: String, description: String) {
+    val selected = settings.liquidGlass == enabled
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier.fillMaxWidth()
+            .liquidGlass(shape, Am.Card, enabled = enabled)
+            .border(2.dp, if (selected) Am.HomeAccent else Am.HomeLine, shape)
+            .selectable(selected, role = Role.RadioButton) { settings.liquidGlass = enabled }
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = Am.HomeInk, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(description, Modifier.padding(top = 4.dp), color = Am.HomeMid, fontSize = 13.sp, lineHeight = 18.sp)
+        }
+        if (selected) Icon(PanelIcons.Check, null, Modifier.size(22.dp), tint = Am.HomeAccent)
     }
 }
 
