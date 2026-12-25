@@ -252,8 +252,21 @@ private fun MainContent(
             catch (e: Exception) { analysisStatus = "Ошибка анализа: ${e.message}" }
         }
     }
-    val videoEffects = remember(filter, glitchEnabled, glitchAnalysis) {
-        fluxEffects(filter) + if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()
+    var trackingEnabled by remember(selected) { mutableStateOf(false) }
+    var trackingOverlay by remember(selected) { mutableStateOf<com.flux.editor.effects.TrackingOverlay?>(null) }
+    var trackingStatus by remember(selected) { mutableStateOf("") }
+    LaunchedEffect(trackingEnabled, selected) {
+        if (trackingEnabled && selected != null && trackingOverlay == null) {
+            trackingStatus = "Анализ движения…"
+            try {
+                trackingOverlay = withContext(Dispatchers.IO) { com.flux.editor.effects.TrackingOverlay.analyze(exportContext, selected) }
+                trackingStatus = "Анализ завершён"
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (e: Exception) { trackingStatus = "Ошибка: ${e.message}" }
+        }
+    }
+    val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
+        fluxEffects(filter) + (if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()) + (if (trackingEnabled && trackingOverlay != null) listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!))) else emptyList())
     }
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
@@ -382,7 +395,11 @@ private fun MainContent(
                         FilterChip(selected = filter == name, onClick = { filter = name }, label = { Text(name) }, enabled = !exporting)
                     }
                 }
-                Text("Tracking Boxes · в разработке", color = Color.Gray)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Tracking Boxes", modifier = Modifier.weight(1f))
+                    Switch(checked = trackingEnabled, onCheckedChange = { trackingEnabled = it }, enabled = selected != null && !exporting)
+                }
+                if (trackingEnabled) Text(trackingStatus, color = Accent)
                 Text("Lucas–Kanade · до 15 трекеров · 50 px · HELP / ME / PLEASE / ?")
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
