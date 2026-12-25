@@ -1,6 +1,7 @@
 // Adapted from Kyant0/AndroidLiquidGlass (Apache-2.0). Original source: https://github.com/Kyant0/AndroidLiquidGlass
 package app.flux.ui.home.liquidglass
 
+import app.flux.ui.theme.Am
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.spring
@@ -67,12 +68,8 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.() -> Unit
 ) {
     val isLightTheme = !isSystemInDarkTheme()
-    val accentColor =
-        if (isLightTheme) Color(0xFF0088FF)
-        else Color(0xFF0091FF)
-    val containerColor =
-        if (isLightTheme) Color(0xFFFAFAFA).copy(0.4f)
-        else Color(0xFF121212).copy(0.4f)
+    val accentColor = Am.Accent
+    val containerColor = Am.Card.copy(alpha = if (isLightTheme) 0.46f else 0.38f)
 
     val tabsBackdrop = rememberLayerBackdrop()
 
