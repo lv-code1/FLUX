@@ -436,8 +436,16 @@ private fun MainContent(
                                     Column(Modifier.weight(1f)) { Text("GlitchSync"); Text("Музыкально-синхронные искажения", color = Color.Gray, fontSize = 10.sp) }
                                     Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
                                 }
-                                if (glitchEnabled) Text(analysisStatus, color = Accent, fontSize = 10.sp)
-                                Text("GPU-рывки, наклон и масштаб по музыкальным пикам.", color = Color.LightGray, fontSize = 10.sp)
+                                if (glitchEnabled) {
+                                    Text(analysisStatus, color = Accent, fontSize = 10.sp)
+                                    Text("Интенсивность · ${(glitchIntensity * 100).toInt()}%", color = Color.LightGray, fontSize = 10.sp)
+                                    Slider(value = glitchIntensity, onValueChange = { glitchIntensity = it }, valueRange = 0f..1f, enabled = !exporting)
+                                    Text("Чувствительность · ${(glitchSensitivity * 100).toInt()}%", color = Color.LightGray, fontSize = 10.sp)
+                                    Slider(value = glitchSensitivity, onValueChange = { glitchSensitivity = it }, valueRange = 0.1f..2f, enabled = !exporting)
+                                    Text("Порог частоты · ${"%.1f".format(glitchTrigger)}", color = Color.LightGray, fontSize = 10.sp)
+                                    Slider(value = glitchTrigger, onValueChange = { glitchTrigger = it }, valueRange = 0.2f..2f, enabled = !exporting)
+                                }
+                                Text("Сейчас применяются геометрические рывки, наклон и масштаб по музыкальным пикам. Перестановка кадров и локальная пикселизация ещё не подключены.", color = Color.LightGray, fontSize = 10.sp)
                             }
                             "Фильтры" -> {
                                 Text("ЦВЕТОКОРРЕКЦИЯ", fontWeight = FontWeight.Bold)
