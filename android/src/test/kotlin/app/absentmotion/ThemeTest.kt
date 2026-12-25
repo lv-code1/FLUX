@@ -97,11 +97,20 @@ class ThemeTest {
     }
 
     @Test fun builtInPalettesAreListedAndDiffer() {
-        assertEquals(listOf("AbsentMotion", "Dark", "Daylight", "LightGreen"), Palette.BuiltIn.map { it.first })
+        assertEquals(listOf("FLUX", "AbsentMotion", "Dark", "Daylight", "LightGreen"), Palette.BuiltIn.map { it.first })
         assertTrue(Palette.Dark.HomeBg.luminance() < 0.5f)
         assertNotEquals(Palette.AbsentMotion, Palette.Daylight)
         assertTrue(Palette.Daylight.TopBar.luminance() > 0.5f)
         assertTrue(Palette.AbsentMotion.TopBar.luminance() < 0.5f)
+    }
+
+    private fun composite(foreground: Color, background: Color): Color {
+        val a = foreground.alpha
+        return Color(
+            foreground.red * a + background.red * (1f - a),
+            foreground.green * a + background.green * (1f - a),
+            foreground.blue * a + background.blue * (1f - a),
+        )
     }
 
     private fun contrast(a: Color, b: Color): Float {
@@ -112,7 +121,16 @@ class ThemeTest {
 
     @Test fun builtInPalettesAreReadable() {
         for ((name, p) in Palette.BuiltIn) {
-            val editorSurfaces = listOf(p.TopBar, p.PreviewBg, p.TimelineBg, p.Panel, p.PanelInset, p.Button, p.Field, p.Well)
+            val editorSurfaces = listOf(
+                composite(p.TopBar, p.TopBar),
+                composite(p.PreviewBg, p.PreviewBg),
+                composite(p.TimelineBg, p.TimelineBg),
+                composite(p.Panel, p.TopBar),
+                composite(p.PanelInset, p.TopBar),
+                composite(p.Button, p.Button),
+                composite(p.Field, p.Field),
+                composite(p.Well, p.Well),
+            )
             for (surface in editorSurfaces) {
                 for ((label, text) in listOf("OnDark" to p.OnDark, "OnDarkDim" to p.OnDarkDim, "Caption" to p.Caption, "Accent" to p.Accent, "AccentGlow" to p.AccentGlow, "Warning" to p.Warning, "Cool" to p.Cool))
                     assertTrue("$name: $label on $surface is ${contrast(text, surface)}", contrast(text, surface) >= 4.5f)
@@ -121,7 +139,14 @@ class ThemeTest {
             }
             for (surface in listOf(p.FieldHi, p.Chosen, p.KeyDigit, p.KeySymbol, p.Deepest, p.AccentDeep, p.CoolDeep))
                 assertTrue("$name: OnDark on $surface", contrast(p.OnDark, surface) >= 4.5f)
-            for (surface in listOf(p.HomeBg, p.Card, p.SheetBg, p.HomePanel, p.HomeDrawer)) {
+            val homeSurfaces = listOf(
+                composite(p.HomeBg, p.HomeBg),
+                composite(p.Card, p.HomeBg),
+                composite(p.SheetBg, p.SheetBg),
+                composite(p.HomePanel, p.HomeBg),
+                composite(p.HomeDrawer, p.HomeDrawer),
+            )
+            for (surface in homeSurfaces) {
                 for ((label, text) in listOf("Navy" to p.Navy, "HomeInk" to p.HomeInk, "HomeMid" to p.HomeMid, "HomeDim" to p.HomeDim))
                     assertTrue("$name: $label on $surface is ${contrast(text, surface)}", contrast(text, surface) >= 4.5f)
                 assertTrue("$name: HomeAccent on $surface", contrast(p.HomeAccent, surface) >= 3f)
