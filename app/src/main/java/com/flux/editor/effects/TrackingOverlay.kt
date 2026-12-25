@@ -40,7 +40,12 @@ class TrackingOverlay(private val frames: List<TrackingBoxesTracker.OverlayFrame
             val gray = Mat()
             try {
                 retriever.setDataSource(context, uri)
-                val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong()\n                val fromMs = startMs.coerceIn(0L, duration)\n                val untilMs = (if (endMs == Long.MAX_VALUE) duration else endMs).coerceIn(fromMs, duration)\n                require(untilMs > fromMs) { "Trim range is empty" }\n                // Bound preprocessing memory and CPU on mid-range phones.\n                val frameIntervalMs = maxOf(100L, (((untilMs - fromMs + 89999L) / 90000L) * 100L))
+                val duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong()
+                val fromMs = startMs.coerceIn(0L, duration)
+                val untilMs = (if (endMs == Long.MAX_VALUE) duration else endMs).coerceIn(fromMs, duration)
+                require(untilMs > fromMs) { "Trim range is empty" }
+                // Bound preprocessing memory and CPU on mid-range phones.
+                val frameIntervalMs = maxOf(100L, (((untilMs - fromMs + 89999L) / 90000L) * 100L))
                 val first = retriever.getFrameAtTime(0) ?: error("No video frame")
                 val scale = 480f / maxOf(first.width, first.height)
                 val w = (first.width * scale).toInt().coerceAtLeast(1)
