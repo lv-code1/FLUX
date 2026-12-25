@@ -294,7 +294,7 @@ private fun MainContent(
     val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
         fluxEffects(filter) +
             (if (glitchEnabled && glitchAnalysis != null) listOf(
-                com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!),
+                com.flux.editor.effects.GlitchSyncGlEffect(glitchAnalysis!!),
                 com.flux.editor.effects.GlitchSyncTransform(glitchAnalysis!!)
             ) else emptyList()) +
             (if (trackingEnabled && trackingOverlay != null)
