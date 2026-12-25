@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 
 /**
@@ -47,6 +49,7 @@ internal fun LiquidPageDock(
     var dragging by remember(pageCount) { mutableStateOf(false) }
     var dragPage by remember(pageCount) { mutableIntStateOf(currentPage) }
     var dragStretch by remember { mutableFloatStateOf(0f) }
+    val haptics = LocalHapticFeedback.current
     val selectedFraction by animateFloatAsState(
         targetValue = (if (dragging) dragPage else currentPage).toFloat() / (pageCount - 1).coerceAtLeast(1),
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
@@ -61,6 +64,7 @@ internal fun LiquidPageDock(
                 detectDragGesturesAfterLongPress(
                     onDragStart = { offset ->
                         dragging = true
+                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         dragStretch = 1f
                         dragPage = ((offset.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
                     },
@@ -73,7 +77,11 @@ internal fun LiquidPageDock(
                     onDrag = { change, dragAmount ->
                         change.consume()
                         dragStretch = (dragStretch + kotlin.math.abs(dragAmount.x) / 18f).coerceIn(0f, 1.8f)
-                        dragPage = ((change.position.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
+                        val nextPage = ((change.position.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
+                        if (nextPage != dragPage) {
+                            dragPage = nextPage
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
                     },
                 )
             },
