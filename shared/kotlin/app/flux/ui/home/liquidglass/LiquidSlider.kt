@@ -91,7 +91,7 @@ fun LiquidSlider(
         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
         val animationScope = rememberCoroutineScope()
         var didDrag by remember { mutableStateOf(false) }
-        val dampedDragAnimation = remember(animationScope, valueRange, visibilityThreshold) {
+        val dampedDragAnimation = remember(animationScope, valueRange, visibilityThreshold, trackWidth) {
             DampedDragAnimation(
                 animationScope = animationScope,
                 initialValue = value(),
@@ -128,7 +128,7 @@ fun LiquidSlider(
                 Modifier
                     .clip(RoundedCornerShape(50))
                     .background(trackColor)
-                    .pointerInput(animationScope, enabled, valueRange) {
+                    .pointerInput(animationScope, enabled, valueRange, trackWidth) {
                         if (!enabled) return@pointerInput
                         detectTapGestures { position ->
                             val delta = (valueRange.endInclusive - valueRange.start) * (position.x / trackWidth)
