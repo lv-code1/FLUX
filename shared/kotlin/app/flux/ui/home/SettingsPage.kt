@@ -71,6 +71,7 @@ import app.flux.platform.LocalContext
 import app.flux.ui.adaptive.AppLogo
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.presence
+import app.flux.ui.theme.liquidGlass
 import kotlinx.coroutines.delay
 
 private val iconPaths = mapOf(
@@ -95,8 +96,11 @@ private val iconPaths = mapOf(
 private val icons = HashMap<String, ImageVector>()
 
 private fun icon(name: String): ImageVector = icons.getOrPut(name) {
+    val fallbackPath = iconPaths.getValue("info")
+    val path = runCatching { addPathNodes(iconPaths[name] ?: fallbackPath) }
+        .getOrElse { addPathNodes(fallbackPath) }
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name == "chev" || name == "back").addPath(
-        pathData = addPathNodes(iconPaths.getValue(name)), fill = null, stroke = SolidColor(Color.White),
+        pathData = path, fill = null, stroke = SolidColor(Color.White),
         strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
     ).build()
 }
@@ -139,13 +143,13 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         }
     }
     app.flux.ui.editor.panels.NativeOverlayLayer {
-        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxSize().presence(scaleFrom = 0.985f, rise = 8.dp, slideX = 0.10f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
             androidx.compose.runtime.CompositionLocalProvider(LocalSettingsBubble provides true) {
                 Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     AnimatedContent(open, transitionSpec = {
                         val forward = targetState != null
-                        (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
-                            (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
+                        (slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { if (forward) it / 8 else -it / 8 } + fadeIn(tween(300, 30))) togetherWith
+                            (slideOutHorizontally(tween(320, easing = FastOutSlowInEasing)) { if (forward) -it / 8 else it / 8 } + fadeOut(tween(220)))
                     }, label = "settings") { page ->
                         if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
                         else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
@@ -216,8 +220,7 @@ private fun summary(section: SettingsSection): String =
 @Composable
 private fun SettingsBubble(content: @Composable () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card)
-            .border(1.dp, Am.HomeLine.copy(alpha = 0.45f), RoundedCornerShape(22.dp)),
+        Modifier.fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), Am.Card),
     ) { content() }
 }
 
@@ -260,7 +263,7 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
     val context = LocalContext.current
     val version = app.flux.platform.appVersion().trim()
     val notes = remember { WhatsNewNotes.currentName(context) != null }
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), Am.Card).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppLogo(56.dp)
             Spacer(Modifier.width(14.dp))
@@ -290,8 +293,7 @@ private fun CardButton(label: String, modifier: Modifier, primary: Boolean, busy
 @Composable
 private fun WideTile(section: SettingsSection, swatches: Boolean = false, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Am.Card)
-            .border(1.dp, Am.HomeLine.copy(alpha = 0.45f), RoundedCornerShape(22.dp)).pressable(onClick).padding(horizontal = 16.dp, vertical = 16.dp),
+        Modifier.fillMaxWidth().liquidGlass(RoundedCornerShape(22.dp), Am.Card).pressable(onClick).padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Badge(section.icon, section.tint, 40)
