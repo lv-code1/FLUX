@@ -642,6 +642,14 @@ inspected for a `META-INF/NOTICE` file.
 - URL: https://developer.android.com/jetpack/androidx
 - Used in: the app's user interface.
 
+### Backdrop (Liquid Glass)
+
+- Version: 2.0.1 (`io.github.kyant0:backdrop`), with Android and desktop platform artifacts.
+- Licence: Apache-2.0 (text in appendix A.21).
+- Copyright: see upstream.
+- URL: https://github.com/Kyant0/AndroidLiquidGlass
+- Used in: the home screen's Liquid Glass dock and its controls on Android and desktop.
+
 ### CameraX and the AndroidX libraries it needs
 
 - Version: CameraX 1.6.2 (`androidx.camera:camera-camera2` and `camera-view`, which bring `camera-core`, `camera-camera2-pipe`,

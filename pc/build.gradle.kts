@@ -71,6 +71,7 @@ dependencies {
     implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)
+    implementation("io.github.kyant0:backdrop:2.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.9.0")
     implementation("org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.9.6")
     implementation("org.json:json:20250517")

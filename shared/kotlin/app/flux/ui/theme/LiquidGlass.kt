@@ -26,10 +26,6 @@ fun rememberLiquidGlassBackdrop(): LayerBackdrop = rememberLayerBackdrop()
 
 fun Modifier.captureLiquidGlass(backdrop: LayerBackdrop): Modifier = layerBackdrop(backdrop)
 
-/**
- * Draws the real Backdrop liquid-glass effect (blur, vibrancy, lens refraction
- * and highlight) over the content recorded by [backdrop].
- */
 fun Modifier.liquidGlassPanel(
     backdrop: Backdrop,
     shape: Shape,
@@ -46,7 +42,6 @@ fun Modifier.liquidGlassPanel(
     onDrawSurface = { drawRect(surfaceColor) },
 )
 
-/** A clickable glass control using the same Backdrop treatment as the dock. */
 @Composable
 fun LiquidGlassButton(
     backdrop: Backdrop,

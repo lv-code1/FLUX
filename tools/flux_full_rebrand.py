@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""One-shot FLUX source/package rebrand. Keeps upstream attribution URLs intact."""
 from pathlib import Path
 import subprocess
 
@@ -44,7 +43,6 @@ for name in tracked:
         path.write_text(text, encoding="utf-8", newline="")
         changed += 1
 
-# Rename tracked paths bottom-up so parent directories move only after their children.
 for name in sorted((n for n in tracked if n), key=lambda s: s.count("/"), reverse=True):
     path = Path(name)
     if any(part in skip_parts for part in path.parts) or (".github" in path.parts and "workflows" in path.parts):
