@@ -1,7 +1,7 @@
 FLUX: LICENCES AND NOTICES
 ==========================
 
-FLUX is based on FLUX, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
+FLUX is based on AbsentMotion, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
 
 APACHE LICENSE 2.0
 ==================
@@ -211,12 +211,12 @@ APACHE LICENSE 2.0
 PROJECT NOTICE
 ==============
 
-AbsentMotion
-Copyright 2026 The AbsentMotion authors
+FLUX
+Copyright 2026 The FLUX authors
 
 Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion
 
-Anyone who redistributes AbsentMotion or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
+Anyone who redistributes FLUX or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
 
 THIRD-PARTY NOTICES
 ===================
