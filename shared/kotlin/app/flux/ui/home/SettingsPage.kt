@@ -98,8 +98,11 @@ private val iconPaths = mapOf(
 private val icons = HashMap<String, ImageVector>()
 
 private fun icon(name: String): ImageVector = icons.getOrPut(name) {
+    val fallbackPath = iconPaths.getValue("info")
+    val path = runCatching { addPathNodes(iconPaths[name] ?: fallbackPath) }
+        .getOrElse { addPathNodes(fallbackPath) }
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name == "chev" || name == "back").addPath(
-        pathData = addPathNodes(iconPaths.getValue(name)), fill = null, stroke = SolidColor(Color.White),
+        pathData = path, fill = null, stroke = SolidColor(Color.White),
         strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
     ).build()
 }
@@ -143,13 +146,13 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         }
     }
     app.flux.ui.editor.panels.NativeOverlayLayer {
-        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding().layerBackdrop(controlBackdrop), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.fillMaxSize().presence(scaleFrom = 0.985f, rise = 8.dp, slideX = 0.10f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding().layerBackdrop(controlBackdrop), contentAlignment = Alignment.TopCenter) {
             androidx.compose.runtime.CompositionLocalProvider(LocalSettingsControlBackdrop provides controlBackdrop, LocalSettingsBubble provides true) {
                 Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     AnimatedContent(open, transitionSpec = {
                         val forward = targetState != null
-                        (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
-                            (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
+                        (slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { if (forward) it / 8 else -it / 8 } + fadeIn(tween(300, 30))) togetherWith
+                            (slideOutHorizontally(tween(320, easing = FastOutSlowInEasing)) { if (forward) -it / 8 else it / 8 } + fadeOut(tween(220)))
                     }, label = "settings") { page ->
                         if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
                         else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
