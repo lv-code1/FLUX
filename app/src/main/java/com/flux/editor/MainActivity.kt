@@ -235,7 +235,7 @@ private fun MainContent(
 ) {
     val exportContext = LocalContext.current
     var filter by remember(selected) { mutableStateOf("Оригинал") }
-    val videoEffects = remember(filter) { fluxEffects(filter) }
+    
     var glitchEnabled by remember(selected) { mutableStateOf(false) }
     var glitchAnalysis by remember(selected, selectedAudio) { mutableStateOf<com.flux.editor.effects.GlitchSyncAnalyzer.Analysis?>(null) }
     var analysisStatus by remember(selected, selectedAudio) { mutableStateOf("") }
@@ -251,6 +251,9 @@ private fun MainContent(
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
             catch (e: Exception) { analysisStatus = "Ошибка анализа: ${e.message}" }
         }
+    }
+    val videoEffects = remember(filter, glitchEnabled, glitchAnalysis) {
+        fluxEffects(filter) + if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()
     }
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
@@ -387,7 +390,7 @@ private fun MainContent(
                     Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
                 }
                 if (glitchEnabled) Text(analysisStatus, color = Accent)
-                Text("Рендер и экспорт искажений пока не подключены", color = Color.Gray)
+                Text("RGB-искажения подключены; остальные искажения в разработке", color = Color.Gray)
                 Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
             }
             }
