@@ -3573,4 +3573,15 @@
     <string name="style_options">Opties voor stijl plakken</string>
     <string name="style_locked">Doellagen zijn vergrendeld</string>
     <string name="settings_computer_layout">Computerindeling met toetsenbord of muis</string>
+    <string name="ai_smart_timeline_title">Slimme tijdlijn</string>
+    <string name="ai_smart_timeline_layers">%1$d bewerkbare lagen</string>
+    <string name="ai_smart_timeline_description">Elke laag blijft op de eigen track. Voer een duur in, zoals 0.1, of een korte opdracht om clips zonder tussenruimte achter elkaar te plaatsen.</string>
+    <string name="ai_smart_timeline_duration">Duur of korte opdracht</string>
+    <string name="ai_smart_timeline_preview">%1$d lagen · %2$d frames per laag · totale duur %3$s seconden</string>
+    <string name="ai_smart_timeline_locked">%1$d vergrendelde lagen blijven ongewijzigd.</string>
+    <string name="ai_smart_timeline_empty">Deze compositie bevat geen bewerkbare lagen.</string>
+    <string name="ai_smart_timeline_invalid">Voer een duur in tussen 0,001 en 60 seconden.</string>
+    <string name="ai_smart_timeline_pause">Pauzeer het afspelen voordat je de tijdlijn ordent.</string>
+    <string name="ai_smart_timeline_note">Keyframes worden samen met elke laag aangepast. Je kunt de hele wijziging in één keer ongedaan maken.</string>
+    <string name="ai_smart_timeline_apply">Tijdlijn ordenen</string>
 </resources>
