@@ -252,19 +252,6 @@ private fun MainContent(
             catch (e: Exception) { analysisStatus = "Ошибка анализа: ${e.message}" }
         }
     }
-    var trackingEnabled by remember(selected) { mutableStateOf(false) }
-    var trackingOverlay by remember(selected) { mutableStateOf<com.flux.editor.effects.TrackingOverlay?>(null) }
-    var trackingStatus by remember(selected) { mutableStateOf("") }
-    LaunchedEffect(trackingEnabled, selected) {
-        if (trackingEnabled && selected != null && trackingOverlay == null) {
-            trackingStatus = "Анализ движения…"
-            try {
-                trackingOverlay = withContext(Dispatchers.IO) { com.flux.editor.effects.TrackingOverlay.analyze(exportContext, selected) }
-                trackingStatus = "Анализ завершён"
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { trackingStatus = "Ошибка: ${e.message}" }
-        }
-    }
     val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
         fluxEffects(filter) + (if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()) + (if (trackingEnabled && trackingOverlay != null) listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!))) else emptyList())
     }
@@ -284,7 +271,20 @@ private fun MainContent(
         }
     }
     val startMs = (duration * trim.start).toLong()
-    val endMs = (duration * trim.endInclusive).toLong()
+    val endMs = (duration * trim.endInclusive).toLong()\n    var trackingEnabled by remember(selected) { mutableStateOf(false) }
+    var trackingOverlay by remember(selected, startMs, endMs) { mutableStateOf<com.flux.editor.effects.TrackingOverlay?>(null) }
+    var trackingStatus by remember(selected) { mutableStateOf("") }
+    LaunchedEffect(trackingEnabled, selected, startMs, endMs) {
+        if (trackingEnabled && selected != null && trackingOverlay == null) {
+            trackingStatus = "Подготовка трекинга…"\n            kotlinx.coroutines.delay(350)\n            trackingStatus = "Анализ движения…"
+            try {
+                trackingOverlay = withContext(Dispatchers.IO) { com.flux.editor.effects.TrackingOverlay.analyze(exportContext, selected, startMs, endMs) }
+                trackingStatus = "Анализ завершён"
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (e: Exception) { trackingStatus = "Ошибка: ${e.message}" }
+        }
+    }
+
 
     Box(Modifier.fillMaxSize()) {
         if (!classic) Canvas(Modifier.fillMaxSize().blur(55.dp)) {
