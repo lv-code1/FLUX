@@ -72,6 +72,7 @@ import app.flux.platform.BackHandler
 import app.flux.platform.LocalContext
 import app.flux.ui.adaptive.AppLogo
 import app.flux.ui.theme.Am
+import app.flux.ui.home.liquidglass.LiquidButton
 import app.flux.ui.theme.presence
 import kotlinx.coroutines.delay
 
@@ -281,12 +282,35 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
 
 @Composable
 private fun CardButton(label: String, modifier: Modifier, primary: Boolean, busy: Boolean = false, onClick: () -> Unit) {
-    Box(modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(23.dp)).background(if (primary) Am.Navy else Am.HomePanel).pressable(onClick).padding(horizontal = 10.dp, vertical = 6.dp),
-        contentAlignment = Alignment.Center) {
-        val ink = if (primary) Am.OnNavy else Am.HomeInk
-        Text(label, Modifier.alpha(if (busy) 0f else 1f), color = ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+    val ink = if (primary) Am.OnNavy else Am.HomeInk
+    val backdrop = LocalSettingsControlBackdrop.current
+    if (backdrop != null) {
+        LiquidButton(
+            onClick = onClick,
+            backdrop = backdrop,
+            modifier = modifier.heightIn(min = 46.dp),
+            surfaceColor = if (primary) Am.Navy else Am.HomePanel,
+        ) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                Text(
+                    label,
+                    Modifier.alpha(if (busy) 0f else 1f),
+                    color = ink,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+            }
+        }
+    } else {
+        Box(modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(23.dp)).background(if (primary) Am.Navy else Am.HomePanel).pressable(onClick).padding(horizontal = 10.dp, vertical = 6.dp),
+            contentAlignment = Alignment.Center) {
+            Text(label, Modifier.alpha(if (busy) 0f else 1f), color = ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+        }
     }
 }
 
