@@ -3573,4 +3573,15 @@
     <string name="style_options">Optionen für Stil einfügen</string>
     <string name="style_locked">Zielebenen sind gesperrt</string>
     <string name="settings_computer_layout">Computer-Layout mit Tastatur oder Maus</string>
+    <string name="ai_smart_timeline_title">Intelligente Timeline</string>
+    <string name="ai_smart_timeline_layers">%1$d bearbeitbare Ebenen</string>
+    <string name="ai_smart_timeline_description">Jede Ebene bleibt in ihrer eigenen Spur. Gib eine Dauer wie 0.1 oder einen kurzen Befehl ein, um Clips ohne Lücken nacheinander anzuordnen.</string>
+    <string name="ai_smart_timeline_duration">Dauer oder kurzer Befehl</string>
+    <string name="ai_smart_timeline_preview">%1$d Ebenen · %2$d Frames pro Ebene · Gesamtdauer %3$s Sekunden</string>
+    <string name="ai_smart_timeline_locked">%1$d gesperrte Ebenen bleiben unverändert.</string>
+    <string name="ai_smart_timeline_empty">In dieser Komposition gibt es keine bearbeitbaren Ebenen.</string>
+    <string name="ai_smart_timeline_invalid">Gib eine Dauer zwischen 0,001 und 60 Sekunden ein.</string>
+    <string name="ai_smart_timeline_pause">Halte die Wiedergabe an, bevor du die Timeline anordnest.</string>
+    <string name="ai_smart_timeline_note">Keyframes werden mit jeder Ebene neu angepasst. Der gesamte Vorgang lässt sich mit einem Schritt rückgängig machen.</string>
+    <string name="ai_smart_timeline_apply">Timeline anordnen</string>
 </resources>
