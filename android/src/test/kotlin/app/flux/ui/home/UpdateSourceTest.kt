@@ -8,11 +8,12 @@ import org.junit.Test
 import java.net.URI
 
 class UpdateSourceTest {
-    private val asset = "$HOME_PAGE/releases/download/v4.1.3/FLUX-4.1.3-foss.apk"
+    private val asset = "https://github.com/lv-code1/FLUX/releases/download/v4.1.3/FLUX-4.1.3-foss.apk"
 
     @Test fun onlyTheReleaseListAndReleaseFilesOfThisRepositoryMayStartARequest() {
         assertTrue(GitHubSource.allows(URI(GitHubSource.releases), first = true))
         assertTrue(GitHubSource.allows(URI(asset), first = true))
+        assertFalse(GitHubSource.allows(URI("$HOME_PAGE/releases/download/v4.1.3/FLUX-4.1.3-foss.apk"), first = true))
         assertFalse(GitHubSource.allows(URI(asset.replace("https://", "http://")), first = true))
         assertFalse(GitHubSource.allows(URI("https://github.com/someone/FLUX/releases/download/v4.1.3/a.apk"), first = true))
         assertFalse(GitHubSource.allows(URI(asset.replace("https://github.com/", "https://github.com:8443/")), first = true))
@@ -28,7 +29,7 @@ class UpdateSourceTest {
         val cdn = "https://release-assets.githubusercontent.com/github-production-release-asset/1/abc?sp=r&sig=x%2By"
         assertEquals(URI(cdn), redirectTarget(from, cdn, GitHubSource))
         assertTrue(redirectTarget(from, "https://objects.githubusercontent.com/github-production-release-asset-2e65be/1/abc", GitHubSource) != null)
-        assertEquals(URI("$HOME_PAGE/releases/download/v4.1.3/other.apk"), redirectTarget(from, "other.apk", GitHubSource))
+        assertEquals(URI("https://github.com/lv-code1/FLUX/releases/download/v4.1.3/other.apk"), redirectTarget(from, "other.apk", GitHubSource))
         assertEquals(URI("https://api.github.com/repositories/42/releases"), redirectTarget(URI(GitHubSource.releases), "/repositories/42/releases", GitHubSource))
     }
 
