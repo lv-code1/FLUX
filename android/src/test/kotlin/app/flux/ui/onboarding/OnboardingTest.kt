@@ -21,9 +21,20 @@ class OnboardingTest {
         assertEquals(OnboardingStep.Look, FirstRun.start(ONBOARDING_LANGUAGE_CHOSEN, lookChosen = false))
     }
 
-    @Test fun finishedOnboardingNeverShowsAgain() {
+    @Test fun finishedOnboardingNeverShowsAgainAfterTheGlassChoice() {
         assertNull(FirstRun.start(ONBOARDING_DONE))
         assertNull(FirstRun.start(ONBOARDING_DONE + 1))
+    }
+
+    @Test fun existingInstallGetsOneTimeGlassChoiceAfterUpdating() {
+        assertEquals(OnboardingStep.LiquidGlass, FirstRun.start(ONBOARDING_DONE, liquidGlassChosen = false))
+        assertNull(FirstRun.start(ONBOARDING_DONE, liquidGlassChosen = true))
+    }
+
+    @Test fun glassChoiceAppearsAfterTheLookScreenAndBeforeThePhoneCheck() {
+        assertEquals(OnboardingStep.Look, FirstRun.start(ONBOARDING_LANGUAGE_CHOSEN, lookChosen = false, liquidGlassChosen = false))
+        assertEquals(OnboardingStep.LiquidGlass, FirstRun.start(ONBOARDING_LANGUAGE_CHOSEN, lookChosen = true, liquidGlassChosen = false))
+        assertEquals(OnboardingStep.Check, FirstRun.start(ONBOARDING_LANGUAGE_CHOSEN, lookChosen = true, liquidGlassChosen = true))
     }
 
     @Test fun exportSizesUseShortNames() {
