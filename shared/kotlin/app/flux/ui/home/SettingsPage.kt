@@ -42,6 +42,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -130,6 +132,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
     var whatsNew by remember { mutableStateOf(false) }
     var tools by remember { mutableStateOf(false) }
     val mainScroll = rememberScrollState()
+    val controlBackdrop = rememberLayerBackdrop()
     BackHandler { if (open != null) open = null else onClose() }
     fun choose(section: SettingsSection) {
         when (section) {
@@ -139,8 +142,8 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         }
     }
     app.flux.ui.editor.panels.NativeOverlayLayer {
-        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
-            androidx.compose.runtime.CompositionLocalProvider(LocalSettingsBubble provides true) {
+        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding().layerBackdrop(controlBackdrop), contentAlignment = Alignment.TopCenter) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalSettingsControlBackdrop provides controlBackdrop, LocalSettingsBubble provides true) {
                 Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     AnimatedContent(open, transitionSpec = {
                         val forward = targetState != null
