@@ -1160,23 +1160,6 @@ private fun DockItem(
 }
 
 @Composable
-private fun DockTabContent(label: String, icon: ImageVector) {
-    Icon(icon, null, Modifier.size(23.dp), tint = Am.Navy)
-    Text(
-        label,
-        Modifier.padding(horizontal = 2.dp),
-        color = Am.Navy,
-        fontWeight = FontWeight.SemiBold,
-        maxLines = 1,
-        style = androidx.compose.ui.text.TextStyle(
-            lineHeight = 14.sp,
-            fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily,
-        ),
-        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 11.sp),
-    )
-}
-
-@Composable
 internal fun RefMenu(
     expanded: Boolean,
     onDismiss: () -> Unit,
