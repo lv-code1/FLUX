@@ -1,12 +1,5 @@
 package app.flux.ui.editor
 
-/**
- * Pure planning stage for Smart Timeline.
- *
- * FLUX stores each layer as its own timeline row. laneIndex therefore records
- * the existing row order; it is not a synthetic XML "track" attribute.
- * All time values are frame-based so the editor never creates sub-frame clips.
- */
 internal object SmartTimelinePlanner {
     data class Placement(
         val layerId: Long,
