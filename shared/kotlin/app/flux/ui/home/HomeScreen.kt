@@ -1094,17 +1094,17 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
                 }.padding(top = 12.dp),
         ) {
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && page == 0, backdrop, liquidGlass, lit = page == 0) { onPage(0) }
+                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && page == 0, backdrop, liquidGlass, selected = page == 0) { onPage(0) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && page == 3, backdrop, liquidGlass, lit = page == 3) { onPage(3) }
+                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && page == 3, backdrop, liquidGlass, selected = page == 3) { onPage(3) }
             }
             Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && page == 1, backdrop, liquidGlass, lit = page == 1) { onPage(1) }
+                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && page == 1, backdrop, liquidGlass, selected = page == 1) { onPage(1) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && page == 2, backdrop, liquidGlass, lit = page == 2) { onPage(2) }
+                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && page == 2, backdrop, liquidGlass, selected = page == 2) { onPage(2) }
             }
         }
         val press = remember { MutableInteractionSource() }
@@ -1129,14 +1129,14 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
 }
 
 @Composable
-private fun BarItem(label: String, icon: ImageVector, lit: Boolean, backdrop: Backdrop, liquidGlass: Boolean, onClick: () -> Unit) {
+private fun BarItem(label: String, icon: ImageVector, lit: Boolean, backdrop: Backdrop, liquidGlass: Boolean, selected: Boolean, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val glow by androidx.compose.animation.core.animateFloatAsState(if (pressed || lit) 1f else 0f, androidx.compose.animation.core.tween(140), label = "bar")
     val ink = Am.Navy
     Column(
         Modifier.widthIn(min = 78.dp).heightIn(min = 48.dp)
-            .then(if (liquidGlass && lit) Modifier.liquidGlassPanel(backdrop, RoundedCornerShape(16.dp), Am.Accent.copy(alpha = 0.14f)) else Modifier)
+            .then(if (liquidGlass && selected) Modifier.liquidGlassPanel(backdrop, RoundedCornerShape(16.dp), Am.Accent.copy(alpha = 0.14f)) else Modifier)
             .drawBehind {
             if (glow > 0f) {
                 val w = 64.dp.toPx()
