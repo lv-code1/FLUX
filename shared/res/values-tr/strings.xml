@@ -3573,4 +3573,15 @@
     <string name="style_options">Stili Yapıştırma Seçenekleri</string>
     <string name="style_locked">Hedef katmanlar kilitli</string>
     <string name="settings_computer_layout">Klavye veya fare ile bilgisayar düzeni</string>
+    <string name="ai_smart_timeline_title">Akıllı Zaman Çizelgesi</string>
+    <string name="ai_smart_timeline_layers">Düzenlenebilir %1$d katman</string>
+    <string name="ai_smart_timeline_description">Her katman kendi satırında kalır. Klipleri boşluk bırakmadan art arda yerleştirmek için 0.1 gibi bir süre veya kısa bir komut girin.</string>
+    <string name="ai_smart_timeline_duration">Süre veya kısa komut</string>
+    <string name="ai_smart_timeline_preview">%1$d katman · katman başına %2$d kare · toplam süre %3$s saniye</string>
+    <string name="ai_smart_timeline_locked">Kilitli %1$d katman değişmeden kalır.</string>
+    <string name="ai_smart_timeline_empty">Bu kompozisyonda düzenlenebilir katman yok.</string>
+    <string name="ai_smart_timeline_invalid">0.001 ile 60 saniye arasında bir süre girin.</string>
+    <string name="ai_smart_timeline_pause">Zaman çizelgesini düzenlemeden önce oynatmayı duraklatın.</string>
+    <string name="ai_smart_timeline_note">Anahtar kareler her katmanla birlikte yeniden zamanlanır. Tüm işlem tek seferde geri alınabilir.</string>
+    <string name="ai_smart_timeline_apply">Zaman çizelgesini düzenle</string>
 </resources>
