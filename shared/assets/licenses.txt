@@ -211,12 +211,12 @@ APACHE LICENSE 2.0
 PROJECT NOTICE
 ==============
 
-FLUX
-Copyright 2026 The FLUX authors
+AbsentMotion
+Copyright 2026 The AbsentMotion authors
 
-Based on FLUX by the FLUX authors, https://github.com/Comett1225/AbsentMotion
+Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion
 
-Anyone who redistributes FLUX or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
+Anyone who redistributes AbsentMotion or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
 
 THIRD-PARTY NOTICES
 ===================
