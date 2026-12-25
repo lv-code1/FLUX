@@ -28,13 +28,6 @@ editor for Android phones, tablets
 Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion. and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
 an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="The editor: a photo with a title on the timeline, keyframes shown as diamonds" width="280">
-  &nbsp;&nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Effect parameters on a layer" width="280">
-</p>
-<p align="center"><sub>Photo: Ruby Mountain reflected in Diablo Lake, public domain (CC0), Wikimedia Commons.</sub></p>
-
 ## What it does
 
 <details>
