@@ -4640,16 +4640,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-BACKDROP — COMPOSE MULTIPLATFORM LIQUID GLASS
-=============================================
-
-Backdrop is developed by Kyant0 and contributors.
-Source: https://github.com/Kyant0/AndroidLiquidGlass
-Version used by FLUX: 2.0.2
-Artifact: io.github.kyant0:backdrop-android
-Licence: Apache License, Version 2.0
-
-Backdrop is distributed under the Apache License, Version 2.0.
-The licence text is available at:
-https://www.apache.org/licenses/LICENSE-2.0
