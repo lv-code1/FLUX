@@ -384,7 +384,7 @@ internal fun Modifier.swipeOpens(enabled: Boolean, rtl: Boolean, anywhere: Boole
         // The drawer should open only from the physical screen edge, not from a tab swipe.
         val drawerEdge = 24.dp.toPx()
         val startsAtDrawerEdge = if (rtl) down.position.x >= size.width - drawerEdge else down.position.x <= drawerEdge
-        val startsInDock = down.position.y >= size.height - (BarHeight + PlusOverhang).toPx()
+        val startsInDock = down.position.y >= size.height - (BarHeight + PlusOverhang + 24.dp).toPx()
         if (down.type == PointerType.Mouse || startsInDock || (!anywhere && !startsAtDrawerEdge)) return@awaitEachGesture
         var moved = 0f
         val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->

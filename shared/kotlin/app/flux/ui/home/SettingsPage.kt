@@ -73,7 +73,6 @@ import app.flux.platform.LocalContext
 import app.flux.ui.adaptive.AppLogo
 import app.flux.ui.theme.Am
 import app.flux.ui.home.liquidglass.LiquidButton
-import app.flux.ui.theme.presence
 import kotlinx.coroutines.delay
 
 private val iconPaths = mapOf(
