@@ -3573,4 +3573,15 @@
     <string name="style_options">گزینه‌های چسباندن استایل</string>
     <string name="style_locked">لایه‌های مقصد قفل هستند</string>
     <string name="settings_computer_layout">چیدمان کامپیوتر با کیبورد یا ماوس</string>
+    <string name="ai_smart_timeline_title">خط زمانی هوشمند</string>
+    <string name="ai_smart_timeline_layers">%1$d لایه قابل ویرایش</string>
+    <string name="ai_smart_timeline_description">هر لایه در ردیف خودش می‌ماند. مدتی مانند 0.1 یا یک فرمان کوتاه وارد کنید تا کلیپ‌ها بدون فاصله پشت سر هم قرار بگیرند.</string>
+    <string name="ai_smart_timeline_duration">مدت یا فرمان کوتاه</string>
+    <string name="ai_smart_timeline_preview">%1$d لایه · %2$d فریم برای هر لایه · مدت کل %3$s ثانیه</string>
+    <string name="ai_smart_timeline_locked">%1$d لایه قفل‌شده بدون تغییر می‌ماند.</string>
+    <string name="ai_smart_timeline_empty">در این ترکیب لایه قابل ویرایشی وجود ندارد.</string>
+    <string name="ai_smart_timeline_invalid">مدتی بین 0.001 تا 60 ثانیه وارد کنید.</string>
+    <string name="ai_smart_timeline_pause">پیش از مرتب‌سازی خط زمانی، پخش را متوقف کنید.</string>
+    <string name="ai_smart_timeline_note">فریم‌های کلیدی همراه هر لایه تنظیم می‌شوند. کل تغییر با یک بار بازگردانی لغو می‌شود.</string>
+    <string name="ai_smart_timeline_apply">مرتب‌سازی خط زمانی</string>
 </resources>
