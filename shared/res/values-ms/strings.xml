@@ -3528,4 +3528,15 @@
     <string name="style_options">Pilihan Tampal Gaya</string>
     <string name="style_locked">Lapisan sasaran dikunci</string>
     <string name="settings_computer_layout">Susun atur komputer dengan papan kekunci atau tetikus</string>
+    <string name="ai_smart_timeline_title">Garis Masa Pintar</string>
+    <string name="ai_smart_timeline_layers">%1$d lapisan boleh diedit</string>
+    <string name="ai_smart_timeline_description">Setiap lapisan kekal pada trek sendiri. Masukkan tempoh seperti 0.1 atau arahan ringkas untuk menyusun klip berturutan tanpa ruang kosong.</string>
+    <string name="ai_smart_timeline_duration">Tempoh atau arahan ringkas</string>
+    <string name="ai_smart_timeline_preview">%1$d lapisan · %2$d bingkai setiap lapisan · jumlah tempoh %3$s saat</string>
+    <string name="ai_smart_timeline_locked">%1$d lapisan berkunci akan kekal tanpa perubahan.</string>
+    <string name="ai_smart_timeline_empty">Tiada lapisan boleh diedit dalam komposisi ini.</string>
+    <string name="ai_smart_timeline_invalid">Masukkan tempoh antara 0.001 hingga 60 saat.</string>
+    <string name="ai_smart_timeline_pause">Jeda main balik sebelum menyusun garis masa.</string>
+    <string name="ai_smart_timeline_note">Bingkai utama akan dilaraskan bersama setiap lapisan. Seluruh perubahan boleh dibuat asal sekali gus.</string>
+    <string name="ai_smart_timeline_apply">Susun garis masa</string>
 </resources>
