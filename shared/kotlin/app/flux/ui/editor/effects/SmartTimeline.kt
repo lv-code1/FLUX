@@ -163,7 +163,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                 enabled = canApply,
             ) {
                 if (!canApply) return@DialogPill
-                val activePlan = plan ?: return@DialogPill
+                val activePlan = requireNotNull(plan)
                 val placements = activePlan.placements.associateBy { it.layerId }
                 state.edit { current ->
                     current.updateAll(placements.keys) { layer ->
