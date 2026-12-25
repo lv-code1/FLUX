@@ -3666,8 +3666,8 @@
 
     <string name="ai_smart_timeline_title">Умный таймлайн</string>
     <string name="ai_smart_timeline_layers">Доступно слоёв: %1$d</string>
-    <string name="ai_smart_timeline_description">Каждый слой останется на своей дорожке. Задайте длительность и расположите клипы подряд, без промежутков.</string>
-    <string name="ai_smart_timeline_duration">Длительность каждого слоя (секунды)</string>
+    <string name="ai_smart_timeline_description">Каждый слой останется на своей дорожке. Укажи длительность, например 0,1, или короткую команду «каждый слой по 0,1 с», чтобы расставить клипы подряд без промежутков.</string>
+    <string name="ai_smart_timeline_duration">Длительность или короткая команда</string>
     <string name="ai_smart_timeline_preview">%1$d слоёв · %2$d кадров на слой · общая длительность %3$s с</string>
     <string name="ai_smart_timeline_locked">%1$d заблокированных слоёв останутся без изменений.</string>
     <string name="ai_smart_timeline_empty">В этой композиции нет доступных для изменения слоёв.</string>
