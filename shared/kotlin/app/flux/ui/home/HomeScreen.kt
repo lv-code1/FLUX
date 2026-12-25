@@ -1122,7 +1122,11 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
 private fun BarItem(label: String, icon: ImageVector, lit: Boolean, onClick: () -> Unit) {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val glow by androidx.compose.animation.core.animateFloatAsState(if (pressed || lit) 1f else 0f, androidx.compose.animation.core.tween(140), label = "bar")
+    val glow by androidx.compose.animation.core.animateFloatAsState(
+        if (pressed || lit) 1f else 0f,
+        androidx.compose.animation.core.spring(dampingRatio = 0.58f, stiffness = 620f),
+        label = "flux-dock-spring",
+    )
     val ink = Am.Navy
     Column(
         Modifier.widthIn(min = 70.dp).heightIn(min = 48.dp).drawBehind {
