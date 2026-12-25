@@ -31,6 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 
@@ -113,7 +116,9 @@ internal fun LiquidPageDock(
                     label = "liquid-dock-item",
                 )
                 Box(
-                    Modifier.weight(1f).height(28.dp).clickable { onSelect(index) },
+                    Modifier.weight(1f).height(28.dp)
+                        .semantics { role = Role.Tab; selected = selected }
+                        .clickable { onSelect(index) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(
