@@ -4641,15 +4641,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-HAZE — COMPOSE BLUR AND GLASS EFFECTS
-=====================================
+BACKDROP — COMPOSE MULTIPLATFORM LIQUID GLASS
+=============================================
 
-Haze is developed by Christopher Banes and contributors.
-Source: https://github.com/chrisbanes/haze
-Version used by FLUX: 2.2.0
+Backdrop is developed by Kyant0 and contributors.
+Source: https://github.com/Kyant0/AndroidLiquidGlass
+Version used by FLUX: 2.0.2
+Artifact: io.github.kyant0:backdrop-android
 Licence: Apache License, Version 2.0
-Copyright 2024-2026 Christopher Banes and the Haze project contributors.
 
-Haze is distributed under the Apache License, Version 2.0.
+Backdrop is distributed under the Apache License, Version 2.0.
 The licence text is available at:
 https://www.apache.org/licenses/LICENSE-2.0
