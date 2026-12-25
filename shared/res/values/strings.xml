@@ -3609,4 +3609,11 @@
     <string name="style_move_transform">Move &amp; Transform</string>
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
+    <string name="liquid_glass_title">Choose your interface style</string>
+    <string name="liquid_glass_desc">You can change this anytime in Customization settings.</string>
+    <string name="liquid_glass_on">Liquid Glass</string>
+    <string name="liquid_glass_on_desc">Translucent panels with soft highlights.</string>
+    <string name="liquid_glass_off">Classic</string>
+    <string name="liquid_glass_off_desc">Solid surfaces and a simpler look.</string>
+    <string name="liquid_glass_setting">Liquid Glass effect</string>
 </resources>
