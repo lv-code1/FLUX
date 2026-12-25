@@ -3612,8 +3612,8 @@
 
     <string name="ai_smart_timeline_title">Smart Timeline</string>
     <string name="ai_smart_timeline_layers">%1$d editable layers</string>
-    <string name="ai_smart_timeline_description">Keep every layer on its own timeline row. Set a duration and place clips one after another without gaps.</string>
-    <string name="ai_smart_timeline_duration">Duration per layer (seconds)</string>
+    <string name="ai_smart_timeline_description">Keep every layer on its own row. Enter a duration such as 0.1, or a short command like "each layer 0.1 s", to place clips one after another without gaps.</string>
+    <string name="ai_smart_timeline_duration">Duration or short command</string>
     <string name="ai_smart_timeline_preview">%1$d layers · %2$d frames each · %3$s seconds total</string>
     <string name="ai_smart_timeline_locked">%1$d locked layers will stay unchanged.</string>
     <string name="ai_smart_timeline_empty">There are no editable layers in this composition.</string>
