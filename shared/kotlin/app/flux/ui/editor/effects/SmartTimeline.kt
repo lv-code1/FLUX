@@ -30,7 +30,6 @@ import app.flux.ui.home.DialogPill
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.TilePress
 import app.flux.ui.theme.pressScale
-import kotlin.math.roundToLong
 import java.util.Locale
 
 @Composable
@@ -83,7 +82,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
     val lockedCount = scene.layers.size - editableLayers.size
-    val durationMs = parseDurationMs(durationText)
+    val durationMs = SmartTimelinePlanner.durationMs(durationText)
     val plan = remember(editableLayers, scene.fps, durationMs) {
         if (durationMs == null || editableLayers.isEmpty()) null
         else runCatching {
@@ -109,13 +108,12 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                 OutlinedTextField(
                     value = durationText,
                     onValueChange = { next ->
-                        val clean = next.filter { it.isDigit() || it == '.' || it == ',' }
-                        if (clean.count { it == '.' || it == ',' } <= 1 && clean.length <= 7) durationText = clean
+                        if (next.length <= 100) durationText = next
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.ai_smart_timeline_duration)) },
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 )
                 when {
                     editableLayers.isEmpty() -> Text(
@@ -190,12 +188,6 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         },
         containerColor = Am.Field,
     )
-}
-
-private fun parseDurationMs(text: String): Long? {
-    val seconds = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
-    if (!seconds.isFinite() || seconds <= 0.0 || seconds > 60.0) return null
-    return (seconds * 1000.0).roundToLong().coerceAtLeast(1L)
 }
 
 private fun formatSeconds(milliseconds: Long): String =
