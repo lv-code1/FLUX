@@ -38,7 +38,12 @@ object AudioPcmDecoder {
             codec.configure(inputFormat, null, null, 0)
             codec.start()
 
-            val samples = ArrayList<Float>(inputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE) * 60)
+            var samples = FloatArray(inputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE).coerceAtLeast(1) * 10)
+            var sampleCount = 0
+            fun append(value: Float) {
+                if (sampleCount == samples.size) samples = samples.copyOf(samples.size + samples.size / 2)
+                samples[sampleCount++] = value
+            }
             val info = MediaCodec.BufferInfo()
             var inputDone = false
             var outputDone = false
@@ -84,7 +89,7 @@ object AudioPcmDecoder {
                                     while (buffer.remaining() >= 4 * frameSamples) {
                                         var mono = 0f
                                         repeat(frameSamples) { mono += buffer.float }
-                                        samples.add((mono / frameSamples).coerceIn(-1f, 1f))
+                                        append((mono / frameSamples).coerceIn(-1f, 1f))
                                     }
                                 }
                                 else -> {
@@ -92,7 +97,7 @@ object AudioPcmDecoder {
                                     while (buffer.remaining() >= 2 * frameSamples) {
                                         var mono = 0f
                                         repeat(frameSamples) { mono += buffer.short / 32768f }
-                                        samples.add((mono / frameSamples).coerceIn(-1f, 1f))
+                                        append((mono / frameSamples).coerceIn(-1f, 1f))
                                     }
                                 }
                             }
@@ -102,7 +107,7 @@ object AudioPcmDecoder {
                     }
                 }
             }
-            return PcmAudio(samples.toFloatArray(), sampleRate)
+            return PcmAudio(samples.copyOf(sampleCount), sampleRate)
         } finally {
             runCatching { codec?.stop() }
             codec?.release()
