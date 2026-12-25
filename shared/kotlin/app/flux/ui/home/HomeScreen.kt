@@ -1,11 +1,10 @@
 package app.flux.ui.home
 
-import dev.chrisbanes.haze.HazeInput
-import dev.chrisbanes.haze.HazePerformanceMode
-import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
-import dev.chrisbanes.haze.glass.GlassStyle
-import dev.chrisbanes.haze.glass.hazeGlass
+import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import app.flux.ui.home.liquidglass.LiquidBottomTab
+import app.flux.ui.home.liquidglass.LiquidBottomTabs
 
 import androidx.compose.animation.AnimatedVisibility
 import app.flux.ui.AppDialog
@@ -240,7 +239,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val wide = LocalWide.current || LocalTablet.current
-    val dockHazeState = rememberHazeState()
+    val dockBackdrop = rememberLayerBackdrop()
 
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val replayed = remember { booleanArrayOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -294,7 +293,7 @@ fun HomeScreen(
         gesturesEnabled = drawer.isOpen,
     ) {
         Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop().swipeOpens(page != 3 && !creating && !settingsOpen, rtl) { scope.launch { drawer.open() } }) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).hazeSource(dockHazeState)) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).layerBackdrop(dockBackdrop)) {
                 val picked = shown.filter { it.id in chosen }
                 if (chosen.isNotEmpty() && page == 0) SelectionBar(
                     picked.size, picked.size == 1, picked.none { it.damaged },
@@ -348,7 +347,7 @@ fun HomeScreen(
             if (HomeChrome.systemBar) {
                 LaunchedEffect(HomeChrome.page) { HomeChrome.page.takeIf { it >= 0 && it != page }?.let(goPage) }
                 LaunchedEffect(page) { HomeChrome.onPage?.invoke(page) }
-            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration, HazeInput.Sources(dockHazeState))
+            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, dockBackdrop)
             HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = if (HomeChrome.systemBar) navInset + 80.dp else BarHeight + PlusOverhang + navInset + 8.dp))
             deletingMany?.let { targets ->
                 val elements = targets.all { it.isElement }
@@ -1043,90 +1042,89 @@ internal object BarSlide {
 }
 
 @Composable
-private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modifier: Modifier, navInset: Dp, wide: Boolean, vibrate: Boolean, hazeInput: HazeInput) {
-    val haptics = LocalHapticFeedback.current
-    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
-    val gap = with(LocalDensity.current) { 56.dp.toPx() }
+private fun BottomBar(
+    onNew: () -> Unit,
+    page: Int,
+    onPage: (Int) -> Unit,
+    modifier: Modifier,
+    navInset: Dp,
+    wide: Boolean,
+    backdrop: Backdrop,
+) {
     val tools = app.flux.platform.PlatformFeatures.tools
-    var held by remember { mutableStateOf(false) }
-    val current by androidx.compose.runtime.rememberUpdatedState(page)
-    val go by androidx.compose.runtime.rememberUpdatedState(onPage)
-    val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
+    val selectedDockIndex = when (page) {
+        0 -> 0
+        3 -> 1
+        1 -> 3
+        2 -> 4
+        else -> 0
+    }
+    val selectedIndexState = androidx.compose.runtime.rememberUpdatedState(selectedDockIndex)
+    val selectedIndexReader = remember { { selectedIndexState.value } }
+
     Box(modifier.fillMaxWidth().height(BarHeight + PlusOverhang + navInset)) {
-        Box(
-            Modifier.align(Alignment.BottomCenter)
+        LiquidBottomTabs(
+            selectedTabIndex = selectedIndexReader,
+            onTabSelected = { index ->
+                when (index) {
+                    0 -> onPage(0)
+                    1 -> onPage(3)
+                    2 -> onPage(if (selectedDockIndex < 2) 3 else 1)
+                    3 -> onPage(1)
+                    4 -> if (tools) onPage(2)
+                }
+            },
+            backdrop = backdrop,
+            tabsCount = 5,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
                 .padding(horizontal = 14.dp, bottom = navInset + 8.dp)
-                .fillMaxWidth().height(BarHeight)
-                .shadow(18.dp, RoundedCornerShape(26.dp), ambientColor = Am.Accent.copy(alpha = 0.16f), spotColor = Am.Accent.copy(alpha = 0.12f))
-                .hazeGlass(
-                    input = hazeInput,
-                    style = remember {
-                        GlassStyle.regular then GlassStyle {
-                            shape(RoundedCornerShape(26.dp))
-                            tint(Am.Card.copy(alpha = 0.68f))
-                        }
-                    },
-                    performanceMode = HazePerformanceMode.Performance,
-                )
-                .clip(RoundedCornerShape(26.dp))
-                .border(1.dp, Am.Accent.copy(alpha = 0.24f), RoundedCornerShape(26.dp))
-        )
-        Row(
-            Modifier.align(Alignment.BottomCenter).padding(horizontal = 14.dp, bottom = navInset + 8.dp)
-                .then(if (wide) Modifier.widthIn(max = 600.dp) else Modifier).fillMaxWidth().height(BarHeight)
-                .pointerInput(rtl, gap, tools) {
-                    awaitEachGesture {
-                        val initial = androidx.compose.ui.input.pointer.PointerEventPass.Initial
-                        val down = awaitFirstDown(requireUnconsumed = false, pass = initial)
-                        val early = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                            var done = false
-                            while (!done) {
-                                val change = awaitPointerEvent(initial).changes.firstOrNull { it.id == down.id }
-                                done = change == null || !change.pressed || (change.position - down.position).getDistance() > viewConfiguration.touchSlop
-                            }
-                        }
-                        if (early != null) return@awaitEachGesture
-                        var at = current
-                        fun slide(x: Float): Boolean {
-                            val next = BarSlide.tab(x, size.width.toFloat(), gap, tools, rtl) ?: return false
-                            if (next == at) return false
-                            at = next
-                            go(next)
-                            return true
-                        }
-                        held = true
-                        if (buzz) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        slide(down.position.x)
-                        try {
-                            while (true) {
-                                val change = awaitPointerEvent(initial).changes.firstOrNull { it.id == down.id } ?: break
-                                change.consume()
-                                if (!change.pressed) break
-                                if (slide(change.position.x) && buzz) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            }
-                        } finally { held = false }
-                    }
-                }.padding(top = 12.dp),
+                .then(if (wide) Modifier.widthIn(max = 600.dp) else Modifier)
+                .fillMaxWidth()
+                .height(BarHeight)
+                .shadow(
+                    18.dp,
+                    RoundedCornerShape(percent = 50),
+                    ambientColor = Am.Accent.copy(alpha = 0.18f),
+                    spotColor = Am.Accent.copy(alpha = 0.12f),
+                ),
         ) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, page == 0) { onPage(0) }
+            LiquidBottomTab(onClick = { onPage(0) }) {
+                DockTabContent(
+                    stringResource(R.string.home_tab_projects),
+                    if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff,
+                )
             }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, page == 3) { onPage(3) }
+            LiquidBottomTab(onClick = { onPage(3) }) {
+                DockTabContent(
+                    stringResource(R.string.home_tab_community),
+                    if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab,
+                )
             }
-            Spacer(Modifier.width(56.dp))
-            Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, page == 1) { onPage(1) }
+            Spacer(Modifier.weight(1f).fillMaxHeight())
+            LiquidBottomTab(onClick = { onPage(1) }) {
+                DockTabContent(
+                    stringResource(R.string.home_tab_templates),
+                    if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab,
+                )
             }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, page == 2) { onPage(2) }
+            if (tools) {
+                LiquidBottomTab(onClick = { onPage(2) }) {
+                    DockTabContent(
+                        stringResource(R.string.home_tab_tools),
+                        if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab,
+                    )
+                }
+            } else {
+                Spacer(Modifier.weight(1f).fillMaxHeight())
             }
         }
         val press = remember { MutableInteractionSource() }
         Box(
             Modifier.align(Alignment.TopCenter).size(56.dp).pressScale(press)
                 .shadow(14.dp, CircleShape, ambientColor = Am.Accent, spotColor = Am.Accent)
-                .background(Am.Accent, CircleShape).clickable(interactionSource = press, indication = null, onClick = onNew),
+                .background(Am.Accent, CircleShape)
+                .clickable(interactionSource = press, indication = null, onClick = onNew),
             contentAlignment = Alignment.Center,
         ) {
             Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(24.dp), tint = Am.OnAccent)
@@ -1136,30 +1134,20 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
 }
 
 @Composable
-private fun BarItem(label: String, icon: ImageVector, lit: Boolean, onClick: () -> Unit) {
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val glow by androidx.compose.animation.core.animateFloatAsState(
-        if (pressed || lit) 1f else 0f,
-        androidx.compose.animation.core.spring(dampingRatio = 0.58f, stiffness = 620f),
-        label = "flux-dock-spring",
+private fun DockTabContent(label: String, icon: ImageVector) {
+    Icon(icon, null, Modifier.size(23.dp), tint = Am.Navy)
+    Text(
+        label,
+        Modifier.padding(horizontal = 2.dp),
+        color = Am.Navy,
+        fontWeight = FontWeight.SemiBold,
+        maxLines = 1,
+        style = androidx.compose.ui.text.TextStyle(
+            lineHeight = 14.sp,
+            fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily,
+        ),
+        autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp, 11.sp),
     )
-    val ink = Am.Navy
-    Column(
-        Modifier.widthIn(min = 70.dp).heightIn(min = 48.dp).drawBehind {
-            if (glow > 0f) {
-                val w = 54.dp.toPx()
-                val h = 34.dp.toPx()
-                drawRoundRect(Am.Accent, Offset((size.width - w) / 2f, 12.dp.toPx() - h / 2f), Size(w, h), CornerRadius(h / 2f), alpha = 0.18f + 0.12f * glow)
-            }
-        }.clickable(interactionSource = source, indication = null, onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(icon, null, Modifier.size(24.dp).graphicsLayer { val s = 1f - 0.1f * glow; scaleX = s; scaleY = s }, tint = Am.Navy)
-        Spacer(Modifier.height(8.dp))
-        Text(label, Modifier.padding(horizontal = 2.dp), color = Am.Navy, fontWeight = FontWeight.Medium, maxLines = 1, style = androidx.compose.ui.text.TextStyle(lineHeight = 16.sp, fontFamily = androidx.compose.material3.LocalTextStyle.current.fontFamily),
-            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(9.sp, 12.sp))
-    }
 }
 
 @Composable
