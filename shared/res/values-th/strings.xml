@@ -3528,4 +3528,15 @@
     <string name="style_options">ตัวเลือกการวางสไตล์</string>
     <string name="style_locked">เลเยอร์เป้าหมายถูกล็อก</string>
     <string name="settings_computer_layout">เลย์เอาต์คอมพิวเตอร์เมื่อใช้คีย์บอร์ดหรือเมาส์</string>
+    <string name="ai_smart_timeline_title">ไทม์ไลน์อัจฉริยะ</string>
+    <string name="ai_smart_timeline_layers">เลเยอร์ที่แก้ไขได้ %1$d เลเยอร์</string>
+    <string name="ai_smart_timeline_description">แต่ละเลเยอร์จะอยู่ในแทร็กเดิม ป้อนระยะเวลา เช่น 0.1 หรือคำสั่งสั้นๆ เพื่อจัดคลิปต่อกันโดยไม่มีช่องว่าง</string>
+    <string name="ai_smart_timeline_duration">ระยะเวลาหรือคำสั่งสั้นๆ</string>
+    <string name="ai_smart_timeline_preview">%1$d เลเยอร์ · %2$d เฟรมต่อเลเยอร์ · รวม %3$s วินาที</string>
+    <string name="ai_smart_timeline_locked">เลเยอร์ที่ล็อกไว้ %1$d เลเยอร์จะไม่เปลี่ยนแปลง</string>
+    <string name="ai_smart_timeline_empty">ไม่มีเลเยอร์ที่แก้ไขได้ในองค์ประกอบนี้</string>
+    <string name="ai_smart_timeline_invalid">ป้อนระยะเวลาระหว่าง 0.001 ถึง 60 วินาที</string>
+    <string name="ai_smart_timeline_pause">หยุดเล่นชั่วคราวก่อนจัดไทม์ไลน์</string>
+    <string name="ai_smart_timeline_note">คีย์เฟรมจะปรับตามแต่ละเลเยอร์ สามารถเลิกทำการเปลี่ยนแปลงทั้งหมดได้ในครั้งเดียว</string>
+    <string name="ai_smart_timeline_apply">จัดไทม์ไลน์</string>
 </resources>
