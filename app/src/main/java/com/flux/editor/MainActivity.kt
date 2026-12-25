@@ -290,7 +290,14 @@ private fun MainContent(
 
 
     val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
-        fluxEffects(filter) + (if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()) + (if (trackingEnabled && trackingOverlay != null) listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!))) else emptyList())
+        fluxEffects(filter) +
+            (if (glitchEnabled && glitchAnalysis != null) listOf(
+                com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!),
+                com.flux.editor.effects.GlitchSyncTransform(glitchAnalysis!!)
+            ) else emptyList()) +
+            (if (trackingEnabled && trackingOverlay != null)
+                listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!)))
+            else emptyList())
     }
     Box(Modifier.fillMaxSize()) {
         if (!classic) Canvas(Modifier.fillMaxSize().blur(55.dp)) {
@@ -413,8 +420,8 @@ private fun MainContent(
                     Switch(checked = glitchEnabled, onCheckedChange = { glitchEnabled = it }, enabled = selected != null && !exporting)
                 }
                 if (glitchEnabled) Text(analysisStatus, color = Accent)
-                Text("RGB-коррекция подключена; геометрические искажения ещё не включены в экспорт", color = Color.Gray)
-                Text("Автоанализ музыки · frame shuffle · RGB · pixelate · blocks")
+                Text("GPU: RGB-коррекция, shake, shear и zoom по музыкальным пикам. Frame shuffle и точечная пикселизация пока не реализованы.", color = Color.Gray)
+                Text("Один и тот же эффект применяется в предпросмотре и экспорте.")
             }
             }
         }
