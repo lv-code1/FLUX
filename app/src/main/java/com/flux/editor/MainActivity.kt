@@ -304,6 +304,17 @@ private fun MainContent(
         )
     }
 
+    val auroraTransition = rememberInfiniteTransition(label = "flux-aurora")
+    val auroraShift by auroraTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(18000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "aurora-shift"
+    )
+
     val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
         fluxEffects(filter) +
             (if (glitchEnabled && glitchAnalysis != null) listOf(
@@ -316,8 +327,22 @@ private fun MainContent(
     }
     Box(Modifier.fillMaxSize()) {
         if (!classic) Canvas(Modifier.fillMaxSize().blur(55.dp)) {
-            drawCircle(Color(0xFF35306B), size.width * 0.65f, Offset(size.width * 0.12f, size.height * 0.22f))
-            drawCircle(Color(0xFF163B50), size.width * 0.55f, Offset(size.width * 0.95f, size.height * 0.83f))
+            val shift = auroraShift
+            val blueCenter = Offset(size.width * (0.10f + 0.18f * shift), size.height * 0.20f)
+            val mintCenter = Offset(size.width * (0.92f - 0.16f * shift), size.height * 0.78f)
+            val violetCenter = Offset(size.width * (0.48f + 0.12f * shift), size.height * 0.48f)
+            drawCircle(
+                Brush.radialGradient(listOf(Color(0xFF6254D8).copy(alpha = 0.58f), Color.Transparent), blueCenter, size.width * 0.72f),
+                size.width * 0.72f, blueCenter
+            )
+            drawCircle(
+                Brush.radialGradient(listOf(Color(0xFF16A89A).copy(alpha = 0.42f), Color.Transparent), mintCenter, size.width * 0.62f),
+                size.width * 0.62f, mintCenter
+            )
+            drawCircle(
+                Brush.radialGradient(listOf(Color(0xFFB05DDB).copy(alpha = 0.28f), Color.Transparent), violetCenter, size.width * 0.48f),
+                size.width * 0.48f, violetCenter
+            )
         }
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
         Column(Modifier.weight(1f).then(if (page == "editor") Modifier else Modifier.verticalScroll(rememberScrollState())).padding(8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
