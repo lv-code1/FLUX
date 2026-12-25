@@ -73,13 +73,12 @@ class TrackingBoxesTracker(
                 track.label
             )
         }
-        val connectors = mutableListOf<Pair<Point, Point>>()
-        if (boxes.size > 1) {
-            val shuffled = boxes.shuffled(random)
-            for (i in 0 until shuffled.size - 1 step 2) {
-                val a = shuffled[i].rect
-                val b = shuffled[i + 1].rect
-                connectors += Point(a.x + a.width / 2.0, a.y + a.height / 2.0) to
+        // Stable pairings: links no longer jump randomly between unrelated boxes each frame.
+        val connectors = boxes.sortedBy { it.id }.chunked(2).mapNotNull { pair ->
+            if (pair.size != 2) null else {
+                val a = pair[0].rect
+                val b = pair[1].rect
+                Point(a.x + a.width / 2.0, a.y + a.height / 2.0) to
                     Point(b.x + b.width / 2.0, b.y + b.height / 2.0)
             }
         }
