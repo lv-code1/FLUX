@@ -1129,8 +1129,10 @@ private fun BottomBar(
                 .shadow(14.dp, CircleShape, ambientColor = Am.Accent, spotColor = Am.Accent),
             surfaceColor = Am.Accent.copy(alpha = 0.78f),
         ) {
-            Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(24.dp), tint = Am.OnAccent)
-            HoldName(stringResource(R.string.home_new_project))
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Icon(HomeIcons.Plus, stringResource(R.string.home_new_project), Modifier.size(24.dp), tint = Am.OnAccent)
+                HoldName(stringResource(R.string.home_new_project))
+            }
         }
     }
 }
