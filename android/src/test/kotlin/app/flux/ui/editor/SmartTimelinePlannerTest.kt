@@ -1,7 +1,7 @@
 package app.flux.ui.editor
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFailsWith
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SmartTimelinePlannerTest {
@@ -29,11 +29,21 @@ class SmartTimelinePlannerTest {
     }
 
     @Test fun invalidInputAndDuplicateIdsAreRejected() {
-        assertFailsWith<IllegalArgumentException> {
+        assertIllegalArgument {
             SmartTimelinePlanner.sequential(listOf(1L), fps = 0, durationMs = 100L)
         }
-        assertFailsWith<IllegalArgumentException> {
+        assertIllegalArgument {
             SmartTimelinePlanner.sequential(listOf(1L, 1L), fps = 30, durationMs = 100L)
         }
+    }
+
+    private fun assertIllegalArgument(block: () -> Unit) {
+        var thrown = false
+        try {
+            block()
+        } catch (_: IllegalArgumentException) {
+            thrown = true
+        }
+        assertTrue("Expected IllegalArgumentException", thrown)
     }
 }
