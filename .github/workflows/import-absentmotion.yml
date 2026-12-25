@@ -1,6 +1,9 @@
 name: Import AbsentMotion into FLUX
 
 on:
+  push:
+    branches:
+      - flux/absentmotion-migration
   workflow_dispatch:
 
 permissions:
