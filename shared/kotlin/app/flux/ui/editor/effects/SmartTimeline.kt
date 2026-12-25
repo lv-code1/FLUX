@@ -162,7 +162,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         confirmButton = {
             DialogPill(
                 stringResource(R.string.ai_smart_timeline_apply),
-                Modifier.alpha(if (canApply) 1f else 0.45f),
+                enabled = canApply,
             ) {
                 if (!canApply) return@DialogPill
                 val activePlan = plan ?: return@DialogPill
