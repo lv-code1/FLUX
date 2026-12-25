@@ -252,9 +252,6 @@ private fun MainContent(
             catch (e: Exception) { analysisStatus = "Ошибка анализа: ${e.message}" }
         }
     }
-    val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
-        fluxEffects(filter) + (if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()) + (if (trackingEnabled && trackingOverlay != null) listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!))) else emptyList())
-    }
     var exportStatus by remember { mutableStateOf("") }
     var exporting by remember { mutableStateOf(false) }
     var duration by remember(selected) { mutableStateOf(0L) }
@@ -271,12 +268,15 @@ private fun MainContent(
         }
     }
     val startMs = (duration * trim.start).toLong()
-    val endMs = (duration * trim.endInclusive).toLong()\n    var trackingEnabled by remember(selected) { mutableStateOf(false) }
+    val endMs = (duration * trim.endInclusive).toLong()
+    var trackingEnabled by remember(selected) { mutableStateOf(false) }
     var trackingOverlay by remember(selected, startMs, endMs) { mutableStateOf<com.flux.editor.effects.TrackingOverlay?>(null) }
     var trackingStatus by remember(selected) { mutableStateOf("") }
     LaunchedEffect(trackingEnabled, selected, startMs, endMs) {
         if (trackingEnabled && selected != null && trackingOverlay == null) {
-            trackingStatus = "Подготовка трекинга…"\n            kotlinx.coroutines.delay(350)\n            trackingStatus = "Анализ движения…"
+            trackingStatus = "Подготовка трекинга…"
+            kotlinx.coroutines.delay(350)
+            trackingStatus = "Анализ движения…"
             try {
                 trackingOverlay = withContext(Dispatchers.IO) { com.flux.editor.effects.TrackingOverlay.analyze(exportContext, selected, startMs, endMs) }
                 trackingStatus = "Анализ завершён"
@@ -286,6 +286,9 @@ private fun MainContent(
     }
 
 
+    val videoEffects = remember(filter, glitchEnabled, glitchAnalysis, trackingEnabled, trackingOverlay) {
+        fluxEffects(filter) + (if (glitchEnabled && glitchAnalysis != null) listOf(com.flux.editor.effects.GlitchColorEffect(glitchAnalysis!!)) else emptyList()) + (if (trackingEnabled && trackingOverlay != null) listOf(androidx.media3.effect.OverlayEffect(listOf(trackingOverlay!!))) else emptyList())
+    }
     Box(Modifier.fillMaxSize()) {
         if (!classic) Canvas(Modifier.fillMaxSize().blur(55.dp)) {
             drawCircle(Color(0xFF35306B), size.width * 0.65f, Offset(size.width * 0.12f, size.height * 0.22f))
