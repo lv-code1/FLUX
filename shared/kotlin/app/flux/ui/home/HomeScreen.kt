@@ -1,5 +1,12 @@
 package app.flux.ui.home
 
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazePerformanceMode
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
+import dev.chrisbanes.haze.glass.GlassStyle
+import dev.chrisbanes.haze.glass.hazeGlass
+
 import androidx.compose.animation.AnimatedVisibility
 import app.flux.ui.AppDialog
 import androidx.compose.animation.Crossfade
@@ -233,6 +240,7 @@ fun HomeScreen(
     val context = LocalContext.current
     val navInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val wide = LocalWide.current || LocalTablet.current
+    val dockHazeState = rememberHazeState()
 
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val replayed = remember { booleanArrayOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -286,7 +294,7 @@ fun HomeScreen(
         gesturesEnabled = drawer.isOpen,
     ) {
         Box(Modifier.fillMaxSize().background(Am.HomeBg).toolBackdrop().swipeOpens(page != 3 && !creating && !settingsOpen, rtl) { scope.launch { drawer.open() } }) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar))) {
+            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)).hazeSource(dockHazeState)) {
                 val picked = shown.filter { it.id in chosen }
                 if (chosen.isNotEmpty() && page == 0) SelectionBar(
                     picked.size, picked.size == 1, picked.none { it.damaged },
@@ -340,7 +348,7 @@ fun HomeScreen(
             if (HomeChrome.systemBar) {
                 LaunchedEffect(HomeChrome.page) { HomeChrome.page.takeIf { it >= 0 && it != page }?.let(goPage) }
                 LaunchedEffect(page) { HomeChrome.onPage?.invoke(page) }
-            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration)
+            } else BottomBar(onNew = newProject, page, goPage, Modifier.align(Alignment.BottomCenter), navInset, wide, settings.vibration, HazeInput.Sources(dockHazeState))
             HomeImportPillHost(pills, Modifier.align(Alignment.BottomCenter).padding(bottom = if (HomeChrome.systemBar) navInset + 80.dp else BarHeight + PlusOverhang + navInset + 8.dp))
             deletingMany?.let { targets ->
                 val elements = targets.all { it.isElement }
@@ -1035,7 +1043,7 @@ internal object BarSlide {
 }
 
 @Composable
-private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modifier: Modifier, navInset: Dp, wide: Boolean, vibrate: Boolean) {
+private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modifier: Modifier, navInset: Dp, wide: Boolean, vibrate: Boolean, hazeInput: HazeInput) {
     val haptics = LocalHapticFeedback.current
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
     val gap = with(LocalDensity.current) { 56.dp.toPx() }
@@ -1050,8 +1058,17 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
                 .padding(horizontal = 14.dp, bottom = navInset + 8.dp)
                 .fillMaxWidth().height(BarHeight)
                 .shadow(18.dp, RoundedCornerShape(26.dp), ambientColor = Am.Accent.copy(alpha = 0.16f), spotColor = Am.Accent.copy(alpha = 0.12f))
+                .hazeGlass(
+                    input = hazeInput,
+                    style = remember {
+                        GlassStyle.regular then GlassStyle {
+                            shape(RoundedCornerShape(26.dp))
+                            tint(Am.Card.copy(alpha = 0.68f))
+                        }
+                    },
+                    performanceMode = HazePerformanceMode.Performance,
+                )
                 .clip(RoundedCornerShape(26.dp))
-                .background(Am.Card)
                 .border(1.dp, Am.Accent.copy(alpha = 0.24f), RoundedCornerShape(26.dp))
         )
         Row(
