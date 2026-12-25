@@ -149,6 +149,10 @@ import app.flux.ui.editor.SearchField
 import app.flux.ui.editor.scrollShade
 import app.flux.ui.editor.TextIcons
 import app.flux.ui.editor.matchesSearch
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -1125,7 +1129,16 @@ private fun BottomBar(
                 .size(56.dp)
                 .pressScale(press)
                 .shadow(14.dp, CircleShape, ambientColor = Am.Accent, spotColor = Am.Accent)
-                .background(Am.Accent, CircleShape)
+                .drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { CircleShape },
+                    effects = {
+                        vibrancy()
+                        blur(3.dp.toPx())
+                        lens(12.dp.toPx(), 20.dp.toPx())
+                    },
+                    onDrawSurface = { drawRect(Am.Accent.copy(alpha = 0.78f)) },
+                )
                 .clickable(interactionSource = press, indication = null, onClick = onNew),
             contentAlignment = Alignment.Center,
         ) {
