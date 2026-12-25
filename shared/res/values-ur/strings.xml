@@ -3577,7 +3577,7 @@
     <string name="ai_smart_timeline_layers">قابل ترمیم پرتیں %1$d</string>
     <string name="ai_smart_timeline_description">ہر پرت اپنی ہی ٹریک پر رہے گی۔ 0.1 جیسی مدت یا مختصر ہدایت درج کریں تاکہ کلپس بغیر وقفے کے یکے بعد دیگرے لگ جائیں۔</string>
     <string name="ai_smart_timeline_duration">مدت یا مختصر ہدایت</string>
-    <string name="ai_smart_timeline_preview">%1$d پرتیں · ہر پرت کے لیے %2$d فریم · کل مدت %3$s سیکنڈ</string>
+    <string name="ai_smart_timeline_preview">‏%1$d پرتیں · ہر پرت کے لیے %2$d فریم · کل مدت %3$s سیکنڈ</string>
     <string name="ai_smart_timeline_locked">%1$d مقفل پرتیں تبدیل نہیں ہوں گی۔</string>
     <string name="ai_smart_timeline_empty">اس کمپوزیشن میں کوئی قابل ترمیم پرت نہیں ہے۔</string>
     <string name="ai_smart_timeline_invalid">0.001 سے 60 سیکنڈ کے درمیان مدت درج کریں۔</string>
