@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.ui.theme.fluxPanelBorder
+
 import android.widget.Toast
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -405,7 +407,7 @@ internal fun MotionSheet(title: String, onClose: () -> Unit, content: @Composabl
                     Modifier.fillMaxWidth()
                         .clip(SheetShape)
                         .background(Am.Panel)
-                        .then(if (deskLayout) Modifier.border(1.dp, Am.Line, SheetShape) else Modifier)
+                        .fluxPanelBorder(SheetShape)
                         .clickable(interactionSource = null, indication = null) {}
                         .padding(horizontal = 16.dp),
                 ) {
