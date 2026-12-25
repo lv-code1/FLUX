@@ -149,10 +149,6 @@ import app.flux.ui.editor.SearchField
 import app.flux.ui.editor.scrollShade
 import app.flux.ui.editor.TextIcons
 import app.flux.ui.editor.matchesSearch
-import com.kyant.backdrop.drawBackdrop
-import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
