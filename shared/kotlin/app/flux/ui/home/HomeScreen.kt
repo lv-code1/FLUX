@@ -1102,7 +1102,6 @@ private fun BottomBar(
                     selectedDockIndex == 1,
                 )
             }
-            // The middle slot is reserved for the floating Create action.
             LiquidBottomTab(onClick = {}) {}
             LiquidBottomTab(onClick = { selectedDockIndex = 3 }) {
                 LiquidDockTabContent(
