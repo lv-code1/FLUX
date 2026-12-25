@@ -334,6 +334,7 @@
     <string name="settings_section_support">Support</string>
     <string name="settings_advanced_open">Advanced settings</string>
     <string name="settings_summary_customization">Theme, color and font</string>
+    <string name="liquid_glass">Liquid Glass</string>
     <string name="settings_summary_editor">Layer length, vibration and emoji</string>
     <string name="settings_summary_playback">Preview quality and proxies</string>
     <string name="settings_summary_projects">Import, export folders and mobile data</string>

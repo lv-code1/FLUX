@@ -84,6 +84,11 @@ class AppSettings(private val context: Context) {
 
     val themeAccent: androidx.compose.ui.graphics.Color get() = Themes.palette(context, themeState, systemDarkState).HomeAccent
 
+    private var liquidGlassState by mutableStateOf(prefs.getBoolean("liquidGlass", true))
+    var liquidGlass: Boolean
+        get() = liquidGlassState
+        set(value) { liquidGlassState = value; prefs.edit().putBoolean("liquidGlass", value).apply() }
+
     var uiFont: String?
         get() = uiFontState
         set(value) { uiFontState = value; prefs.edit().putString("uiFont", value).apply() }

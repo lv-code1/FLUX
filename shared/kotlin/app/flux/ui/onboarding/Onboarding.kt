@@ -158,6 +158,10 @@ fun LookStep(settings: AppSettings, onContinue: () -> Unit) {
                 LookCard(settings, "FLUX", app.flux.ui.theme.Palette.FLUX, R.string.theme_light, Modifier.weight(1f))
                 LookCard(settings, "Dark", app.flux.ui.theme.Palette.Dark, R.string.theme_dark, Modifier.weight(1f))
             }
+            Row(Modifier.widthIn(max = cardWidth).fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.liquid_glass), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                RefSwitch(settings.liquidGlass, enabled = true) { settings.liquidGlass = it }
+            }
         }
         Footer {
             Text(

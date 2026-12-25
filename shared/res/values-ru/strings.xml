@@ -336,6 +336,7 @@
     <string name="settings_section_support">Поддержка</string>
     <string name="settings_advanced_open">Дополнительные настройки</string>
     <string name="settings_summary_customization">Тема, цвет и шрифт</string>
+    <string name="liquid_glass">Жидкое стекло</string>
     <string name="settings_summary_editor">Длина слоя, вибрация, эмодзи</string>
     <string name="settings_summary_playback">Качество предпросмотра и прокси</string>
     <string name="settings_summary_projects">Импорт, папки экспорта, моб. данные</string>

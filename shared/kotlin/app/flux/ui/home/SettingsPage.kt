@@ -94,11 +94,14 @@ private val iconPaths = mapOf(
 
 private val icons = HashMap<String, ImageVector>()
 
-private fun icon(name: String): ImageVector = icons.getOrPut(name) {
-    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name == "chev" || name == "back").addPath(
-        pathData = addPathNodes(iconPaths.getValue(name)), fill = null, stroke = SolidColor(Color.White),
-        strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
-    ).build()
+private fun icon(name: String): ImageVector {
+    val safeName = name.takeIf(iconPaths::containsKey) ?: "info"
+    return icons.getOrPut(safeName) {
+        ImageVector.Builder(safeName, 24.dp, 24.dp, 24f, 24f, autoMirror = safeName == "chev" || safeName == "back").addPath(
+            pathData = addPathNodes(iconPaths.getValue(safeName)), fill = null, stroke = SolidColor(Color.White),
+            strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
+        ).build()
+    }
 }
 
 internal enum class SettingsSection(@StringRes val title: Int, @StringRes val summary: Int, val icon: String, val tint: Color) {
@@ -373,7 +376,17 @@ private fun Page(
             }
             when (section) {
                 SettingsSection.Customization -> {
-                    Appear(1) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { CustomizationAppearanceRows(settings) } } }
+                    Appear(1) {
+                        SettingsBubble {
+                            Column(Modifier.padding(vertical = 4.dp)) {
+                                CustomizationAppearanceRows(settings)
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(stringResource(R.string.liquid_glass), Modifier.weight(1f), color = Am.HomeInk, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+                                    RefSwitch(settings.liquidGlass, enabled = true) { settings.liquidGlass = it }
+                                }
+                            }
+                        }
+                    }
                     Appear(2) { SettingsBubble { Column(Modifier.padding(vertical = 4.dp)) { CustomizationBehaviorRows(settings) } } }
                 }
                 SettingsSection.Editor -> {

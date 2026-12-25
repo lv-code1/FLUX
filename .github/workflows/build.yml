@@ -20,6 +20,7 @@ on:
     branches:
       - main
       - flux/absentmotion-migration
+      - flux/liquid-glass-backdrop
     tags:
       - 'v*'
 
