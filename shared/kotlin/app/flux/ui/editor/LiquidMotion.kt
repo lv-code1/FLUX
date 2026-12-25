@@ -70,9 +70,9 @@ internal fun LiquidPageDock(
                         onSelect(dragPage)
                     },
                     onDragCancel = { dragging = false; dragStretch = 0f },
-                    onDrag = { change, _ ->
+                    onDrag = { change, dragAmount ->
                         change.consume()
-                        dragStretch = (dragStretch + kotlin.math.abs(change.positionChange().x) / 18f).coerceIn(0f, 1.8f)
+                        dragStretch = (dragStretch + kotlin.math.abs(dragAmount.x) / 18f).coerceIn(0f, 1.8f)
                         dragPage = ((change.position.x / size.width) * pageCount).toInt().coerceIn(0, pageCount - 1)
                     },
                 )
