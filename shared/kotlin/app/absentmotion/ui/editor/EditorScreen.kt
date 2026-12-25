@@ -1,5 +1,7 @@
 package app.absentmotion.ui.editor
 
+import app.absentmotion.ui.theme.fluxPanelBorder
+
 import kotlinx.coroutines.flow.drop
 import app.absentmotion.ui.AppDialog
 import kotlinx.coroutines.flow.collectLatest
@@ -402,7 +404,7 @@ internal fun LowerPanels(state: EditorState, addLibrary: AddLibrary, top: Boolea
                     app.absentmotion.ui.editor.panels.EasingPanel(state, Modifier.fillMaxSize())
                 }
             } else {
-                Box(lower.height(PanelHeight).background(Am.Panel).tutorialTarget("panel")) { (state.drawing as? app.absentmotion.editor.PointMode)?.let { PointPanel(state, it) } }
+                Box(lower.height(PanelHeight).background(Am.Panel).fluxPanelBorder().tutorialTarget("panel")) { (state.drawing as? app.absentmotion.editor.PointMode)?.let { PointPanel(state, it) } }
             }
             state.addOpen -> AddPopup(state, lower.height(AddPopupHeight).tutorialTarget("add_panel"), addLibrary)
             MultiSelect.active -> MultiBar(state, lower.height(48.dp))
