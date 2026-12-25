@@ -63,12 +63,12 @@ object Themes {
 
     fun resolve(id: String, systemDark: Boolean): String = if (id != SYSTEM) id else if (systemDark) "Dark" else DEFAULT
 
-    fun firstChoice(saved: String?, onboarding: Int, lookChosen: Boolean): String = saved ?: if (onboarding == 0 && !lookChosen) SYSTEM else DEFAULT
+    fun firstChoice(saved: String?, onboarding: Int, lookChosen: Boolean): String = saved ?: "FLUX"
 
     fun palette(context: Context, id: String, systemDark: Boolean = false): Palette = palette(context, resolve(id, systemDark))
 
     private fun palette(context: Context, id: String): Palette =
-        if (id == CUSTOM) custom(context)?.paletteFor(device) ?: Palette.AbsentMotion
+        if (id == CUSTOM) custom(context)?.paletteFor(device) ?: Palette.Flux
         else Palette.BuiltIn.firstOrNull { it.first == id }?.let { (name, base) -> Palette.BuiltInDevices[name]?.get(device)?.let { Palette.from(it, base) } ?: base } ?: Palette.AbsentMotion
 
     fun import(context: Context, text: String): Theme {
