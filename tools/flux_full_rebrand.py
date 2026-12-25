@@ -24,7 +24,7 @@ for name in tracked:
     if not name:
         continue
     path = Path(name)
-    if any(part in skip_parts for part in path.parts) or path.name in {"LICENSE", "NOTICE", "README.md"}:
+    if any(part in skip_parts for part in path.parts) or (".github" in path.parts and "workflows" in path.parts) or path.name in {"LICENSE", "NOTICE", "README.md"}:
         continue
     try:
         data = path.read_bytes()
@@ -47,6 +47,8 @@ for name in tracked:
 # Rename tracked paths bottom-up so parent directories move only after their children.
 for name in sorted((n for n in tracked if n), key=lambda s: s.count("/"), reverse=True):
     path = Path(name)
+    if any(part in skip_parts for part in path.parts) or (".github" in path.parts and "workflows" in path.parts):
+        continue
     if not path.exists():
         continue
     new_name = name.replace("AbsentMotion", "FLUX").replace("ABSENTMOTION", "FLUX").replace("absentmotion", "flux")
