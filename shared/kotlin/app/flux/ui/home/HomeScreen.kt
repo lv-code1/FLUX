@@ -1045,9 +1045,18 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
     val go by androidx.compose.runtime.rememberUpdatedState(onPage)
     val buzz by androidx.compose.runtime.rememberUpdatedState(vibrate)
     Box(modifier.fillMaxWidth().height(BarHeight + PlusOverhang + navInset)) {
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(BarHeight + navInset).shadow(8.dp).background(Am.Card))
+        Box(
+            Modifier.align(Alignment.BottomCenter)
+                .padding(horizontal = 14.dp, bottom = navInset + 8.dp)
+                .fillMaxWidth().height(BarHeight)
+                .shadow(18.dp, RoundedCornerShape(26.dp), ambientColor = Am.Accent.copy(alpha = 0.16f), spotColor = Am.Accent.copy(alpha = 0.12f))
+                .clip(RoundedCornerShape(26.dp))
+                .background(Am.Card)
+                .border(1.dp, Am.Accent.copy(alpha = 0.24f), RoundedCornerShape(26.dp))
+        )
         Row(
-            Modifier.align(Alignment.BottomCenter).then(if (wide) Modifier.widthIn(max = 600.dp) else Modifier).fillMaxWidth().height(BarHeight + navInset)
+            Modifier.align(Alignment.BottomCenter).padding(horizontal = 14.dp, bottom = navInset + 8.dp)
+                .then(if (wide) Modifier.widthIn(max = 600.dp) else Modifier).fillMaxWidth().height(BarHeight)
                 .pointerInput(rtl, gap, tools) {
                     awaitEachGesture {
                         val initial = androidx.compose.ui.input.pointer.PointerEventPass.Initial
@@ -1083,17 +1092,17 @@ private fun BottomBar(onNew: () -> Unit, page: Int, onPage: (Int) -> Unit, modif
                 }.padding(top = 12.dp),
         ) {
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, held && page == 0) { onPage(0) }
+                BarItem(stringResource(R.string.home_tab_projects), if (page == 0) HomeIcons.ProjectsTab else HomeIcons.ProjectsTabOff, page == 0) { onPage(0) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, held && page == 3) { onPage(3) }
+                BarItem(stringResource(R.string.home_tab_community), if (page == 3) HomeIcons.CommunityTabOn else HomeIcons.CommunityTab, page == 3) { onPage(3) }
             }
             Spacer(Modifier.width(56.dp))
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, held && page == 1) { onPage(1) }
+                BarItem(stringResource(R.string.home_tab_templates), if (page == 1) HomeIcons.TemplatesTabOn else HomeIcons.TemplatesTab, page == 1) { onPage(1) }
             }
             Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
-                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, held && page == 2) { onPage(2) }
+                if (tools) BarItem(stringResource(R.string.home_tab_tools), if (page == 2) HomeIcons.ToolsTabOn else HomeIcons.ToolsTab, page == 2) { onPage(2) }
             }
         }
         val press = remember { MutableInteractionSource() }
@@ -1116,11 +1125,11 @@ private fun BarItem(label: String, icon: ImageVector, lit: Boolean, onClick: () 
     val glow by androidx.compose.animation.core.animateFloatAsState(if (pressed || lit) 1f else 0f, androidx.compose.animation.core.tween(140), label = "bar")
     val ink = Am.Navy
     Column(
-        Modifier.widthIn(min = 78.dp).heightIn(min = 48.dp).drawBehind {
+        Modifier.widthIn(min = 70.dp).heightIn(min = 48.dp).drawBehind {
             if (glow > 0f) {
-                val w = 64.dp.toPx()
-                val h = 32.dp.toPx()
-                drawRoundRect(ink, Offset((size.width - w) / 2f, 12.dp.toPx() - h / 2f), Size(w, h), CornerRadius(h / 2f), alpha = 0.1f * glow)
+                val w = 54.dp.toPx()
+                val h = 34.dp.toPx()
+                drawRoundRect(Am.Accent, Offset((size.width - w) / 2f, 12.dp.toPx() - h / 2f), Size(w, h), CornerRadius(h / 2f), alpha = 0.18f + 0.12f * glow)
             }
         }.clickable(interactionSource = source, indication = null, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
