@@ -18,6 +18,7 @@ on:
         default: '3'
   push:
     branches:
+      - main
       - flux/absentmotion-migration
     tags:
       - 'v*'
