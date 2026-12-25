@@ -885,9 +885,10 @@ internal fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChan
                 selected = { checked },
                 onSelect = onChange,
                 backdrop = backdrop,
-                modifier = Modifier.clearAndSetSemantics {},
+                modifier = Modifier,
                 interactive = false,
                 enabled = enabled,
+                includeSemantics = false,
             )
         } else {
             ThinSwitch(checked, Modifier.clearAndSetSemantics {}, enabled = enabled, offTrack = Am.SwitchOff, onTrack = Am.HomeAccent.copy(alpha = 0.5f), onThumb = Am.HomeAccent, onChange = onChange)
