@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
-/** FLUX glass-panel outline: a subtle 1 dp white-to-mint gradient. */
 fun Modifier.fluxPanelBorder(shape: Shape = RectangleShape): Modifier =
     border(
         width = 1.dp,
