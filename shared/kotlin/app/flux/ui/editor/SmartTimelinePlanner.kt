@@ -1,6 +1,18 @@
 package app.flux.ui.editor
 
+import kotlin.math.roundToLong
+
 internal object SmartTimelinePlanner {
+    fun durationMs(command: String): Long? {
+        val matches = Regex("""(?<![\\d.])[-+]?\\d+(?:[.,]\\d+)?(?![\\d.])""")
+            .findAll(command.trim())
+            .toList()
+        if (matches.size != 1) return null
+        val seconds = matches.single().value.replace(',', '.').toDoubleOrNull() ?: return null
+        if (!seconds.isFinite() || seconds <= 0.0 || seconds > 60.0) return null
+        return (seconds * 1000.0).roundToLong().coerceAtLeast(1L)
+    }
+
     data class Placement(
         val layerId: Long,
         val laneIndex: Int,
