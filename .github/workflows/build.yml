@@ -21,6 +21,7 @@ on:
       - main
       - flux/absentmotion-migration
       - flux/dynamic-motion-phase2
+      - flux/ai-design-studio
     tags:
       - 'v*'
 
