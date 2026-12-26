@@ -3610,9 +3610,9 @@
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
 
-    <string name="ai_smart_timeline_title">Smart Timeline</string>
+    <string name="ai_smart_timeline_title">AI Edit</string>
     <string name="ai_smart_timeline_layers">%1$d editable layers</string>
-    <string name="ai_smart_timeline_description">Keep every layer on its own row. Enter a duration such as 0.1, or a short command like &quot;each layer 0.1 s&quot;, to place clips one after another without gaps.</string>
+    <string name="ai_smart_timeline_description">Describe a fast edit, vlog, reel or cinematic pace, or enter a duration such as 0.5 s. Clips stay editable and locked layers are preserved.</string>
     <string name="ai_smart_timeline_duration">Duration or short command</string>
     <string name="ai_smart_timeline_preview">%1$d layers · %2$d frames each · %3$s seconds total</string>
     <string name="ai_smart_timeline_locked">%1$d locked layers will stay unchanged.</string>
@@ -3620,6 +3620,16 @@
     <string name="ai_smart_timeline_invalid">Enter a duration between 0.001 and 60 seconds.</string>
     <string name="ai_smart_timeline_pause">Pause playback before arranging the timeline.</string>
     <string name="ai_smart_timeline_note">Keyframes are retimed with each layer. The whole change can be undone once.</string>
-    <string name="ai_smart_timeline_apply">Arrange timeline</string>
+    <string name="ai_smart_timeline_apply">Apply edit plan</string>
+
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Describe a shake, glitch, neon glow, VHS look or color grade. FLUX builds a compatible effect on this device and checks it before import.</string>
+    <string name="ai_offline_designer_prompt">Example: strong camera shake like an edit, RGB split with soft glitch, neon glow, vintage VHS scanlines…</string>
+    <string name="ai_offline_designer_examples">Understands shake, glitch, chromatic split, glow, VHS and cinematic color prompts.</string>
+    <string name="ai_offline_designer_privacy">Works offline. No OpenAI key, account, subscription or prompt upload.</string>
+    <string name="ai_offline_designer_generating">Building and validating the effect…</string>
+    <string name="ai_offline_designer_generate">Create effect</string>
+    <string name="ai_offline_designer_failed">Could not create this effect.</string>
+    <string name="ai_offline_designer_hint">Create effects offline</string>
 
 </resources>

@@ -3664,9 +3664,9 @@
     <string name="style_locked">Целевые слои заблокированы</string>
     <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
 
-    <string name="ai_smart_timeline_title">Умный таймлайн</string>
+    <string name="ai_smart_timeline_title">AI Edit · монтаж</string>
     <string name="ai_smart_timeline_layers">Доступно слоёв: %1$d</string>
-    <string name="ai_smart_timeline_description">Каждый слой останется на своей дорожке. Укажи длительность, например 0,1, или короткую команду «каждый слой по 0,1 с», чтобы расставить клипы подряд без промежутков.</string>
+    <string name="ai_smart_timeline_description">Опиши быстрый эдит, влог, рилс или кинематографичный темп либо укажи длительность, например 0,5 с. Клипы останутся редактируемыми, заблокированные слои не изменятся.</string>
     <string name="ai_smart_timeline_duration">Длительность или короткая команда</string>
     <string name="ai_smart_timeline_preview">%1$d слоёв · %2$d кадров на слой · общая длительность %3$s с</string>
     <string name="ai_smart_timeline_locked">%1$d заблокированных слоёв останутся без изменений.</string>
@@ -3674,6 +3674,16 @@
     <string name="ai_smart_timeline_invalid">Введите длительность от 0,001 до 60 секунд.</string>
     <string name="ai_smart_timeline_pause">Перед расстановкой остановите воспроизведение.</string>
     <string name="ai_smart_timeline_note">Ключевые кадры подстроятся под новую длительность. Всё действие можно отменить одним нажатием.</string>
-    <string name="ai_smart_timeline_apply">Расставить таймлайн</string>
+    <string name="ai_smart_timeline_apply">Применить план монтажа</string>
+
+    <string name="ai_offline_designer_title">AI Effects · офлайн</string>
+    <string name="ai_offline_designer_description">Опиши шейк, глитч, неоновое свечение, VHS или цветокоррекцию. FLUX создаст совместимый эффект на устройстве и проверит его перед импортом.</string>
+    <string name="ai_offline_designer_prompt">Например: сильный шейк камеры как в эдите, RGB-разделение с мягким глитчем, неоновое свечение, VHS-плёнка…</string>
+    <string name="ai_offline_designer_examples">Понимает запросы про шейк, глитч, хроматическое разделение, свечение, VHS и киноцвет.</string>
+    <string name="ai_offline_designer_privacy">Работает без интернета. Не нужны OpenAI API, аккаунт, подписка или отправка запросов.</string>
+    <string name="ai_offline_designer_generating">Создаю и проверяю эффект…</string>
+    <string name="ai_offline_designer_generate">Создать эффект</string>
+    <string name="ai_offline_designer_failed">Не удалось создать эффект.</string>
+    <string name="ai_offline_designer_hint">Создание эффектов офлайн</string>
 
 </resources>

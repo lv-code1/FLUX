@@ -670,9 +670,14 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 }
                 if (app.flux.platform.PlatformFeatures.ai && (
                         category == "ai" && !searching ||
-                            searching && matchesSearch(query, smartTimelineTitle, "smart timeline", "timeline", "layers")
+                            searching && matchesSearch(query, smartTimelineTitle, "smart timeline", "timeline", "layers", "ai edit", "ai designer")
                     )
                 ) {
+                    if (category == "ai" && !searching) {
+                        LocalAddedEffectImport.current?.let { importer ->
+                            item(key = "ai-offline-designer") { AiDesignerOfflineTile(importer) }
+                        }
+                    }
                     item(key = "ai-smart-timeline") { SmartTimelineTile(state) }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }

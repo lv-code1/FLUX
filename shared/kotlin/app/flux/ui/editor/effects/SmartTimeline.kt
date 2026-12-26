@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 import app.flux.R
 import app.flux.editor.EditorState
 import app.flux.ui.AppDialog
-import app.flux.ui.editor.SmartTimelinePlanner
+import app.flux.ui.editor.AiEditPlanner
 import app.flux.ui.home.DialogPill
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.TilePress
@@ -78,11 +78,11 @@ internal fun SmartTimelineTile(state: EditorState) {
 
 @Composable
 private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
-    var durationText by remember { mutableStateOf("0.1") }
+    var durationText by remember { mutableStateOf("") }
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
     val lockedCount = scene.layers.size - editableLayers.size
-    val durationMs = SmartTimelinePlanner.durationMs(durationText)
+    val durationMs = AiEditPlanner.durationMs(durationText)
     val plan = remember(editableLayers, scene.fps, durationMs) {
         if (durationMs == null || editableLayers.isEmpty()) null
         else runCatching {
@@ -112,6 +112,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.ai_smart_timeline_duration)) },
+                    placeholder = { Text("Fast edit · Vlog · Cinematic · 0.5 s") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 )
