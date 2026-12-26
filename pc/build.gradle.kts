@@ -68,6 +68,7 @@ val generateBuildConfig = tasks.register("generateBuildConfig") {
 tasks.matching { it.name == "compileKotlin" }.configureEach { dependsOn(generateBuildConfig) }
 
 dependencies {
+    implementation("io.github.kyant0:backdrop:2.0.1")
     implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)

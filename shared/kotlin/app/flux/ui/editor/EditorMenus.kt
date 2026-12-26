@@ -176,7 +176,10 @@ internal fun MenuPopup(
     val width = if (deskLayout) 240.dp else 250.dp
     Popup(position, onDismiss, PopupProperties(focusable = true)) {
         app.flux.ui.editor.panels.NativeOverlayLayer {
-            Column(Modifier.deskCursor().presence(scaleFrom = 0.92f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape).background(MenuBg).then(if (deskLayout) Modifier.border(1.dp, ListLine, MenuShape) else Modifier), content = content)
+            Column(Modifier.deskCursor().presence(scaleFrom = 0.84f, origin = origin).then(if (fit) Modifier.widthIn(min = width).width(IntrinsicSize.Max) else Modifier.width(width)).clip(MenuShape)
+                .background(Brush.verticalGradient(listOf(Color(0xF02A3038), Color(0xF015191F), Color(0xF00E1116))))
+                .border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.22f), Color.White.copy(alpha = 0.07f), Color.White.copy(alpha = 0.12f))), MenuShape)
+                .then(if (deskLayout) Modifier.border(1.dp, ListLine.copy(alpha = 0.45f), MenuShape) else Modifier), content = content)
         }
     }
 }

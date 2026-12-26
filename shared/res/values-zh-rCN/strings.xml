@@ -3528,4 +3528,15 @@
     <string name="style_options">粘贴样式选项</string>
     <string name="style_locked">目标图层已锁定</string>
     <string name="settings_computer_layout">使用键盘或鼠标时的电脑布局</string>
+    <string name="ai_smart_timeline_title">智能时间线</string>
+    <string name="ai_smart_timeline_layers">%1$d 个可编辑图层</string>
+    <string name="ai_smart_timeline_description">每个图层保留在自己的轨道上。输入 0.1 这样的时长或简短指令，即可将片段连续排列且不留空隙。</string>
+    <string name="ai_smart_timeline_duration">时长或简短指令</string>
+    <string name="ai_smart_timeline_preview">%1$d 个图层 · 每层 %2$d 帧 · 总时长 %3$s 秒</string>
+    <string name="ai_smart_timeline_locked">%1$d 个锁定图层将保持不变。</string>
+    <string name="ai_smart_timeline_empty">此合成中没有可编辑图层。</string>
+    <string name="ai_smart_timeline_invalid">请输入 0.001 到 60 秒之间的时长。</string>
+    <string name="ai_smart_timeline_pause">排列时间线前请暂停播放。</string>
+    <string name="ai_smart_timeline_note">关键帧会随每个图层一起调整。整个操作可一次撤销。</string>
+    <string name="ai_smart_timeline_apply">排列时间线</string>
 </resources>

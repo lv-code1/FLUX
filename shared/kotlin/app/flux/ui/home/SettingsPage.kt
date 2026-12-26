@@ -42,6 +42,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,7 +72,7 @@ import app.flux.platform.BackHandler
 import app.flux.platform.LocalContext
 import app.flux.ui.adaptive.AppLogo
 import app.flux.ui.theme.Am
-import app.flux.ui.theme.presence
+import app.flux.ui.home.liquidglass.LiquidButton
 import kotlinx.coroutines.delay
 
 private val iconPaths = mapOf(
@@ -95,8 +97,11 @@ private val iconPaths = mapOf(
 private val icons = HashMap<String, ImageVector>()
 
 private fun icon(name: String): ImageVector = icons.getOrPut(name) {
+    val fallbackPath = iconPaths.getValue("info")
+    val path = runCatching { addPathNodes(iconPaths[name] ?: fallbackPath) }
+        .getOrElse { addPathNodes(fallbackPath) }
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name == "chev" || name == "back").addPath(
-        pathData = addPathNodes(iconPaths.getValue(name)), fill = null, stroke = SolidColor(Color.White),
+        pathData = path, fill = null, stroke = SolidColor(Color.White),
         strokeLineWidth = 1.9f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
     ).build()
 }
@@ -130,6 +135,7 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
     var whatsNew by remember { mutableStateOf(false) }
     var tools by remember { mutableStateOf(false) }
     val mainScroll = rememberScrollState()
+    val controlBackdrop = rememberLayerBackdrop()
     BackHandler { if (open != null) open = null else onClose() }
     fun choose(section: SettingsSection) {
         when (section) {
@@ -139,13 +145,14 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
         }
     }
     app.flux.ui.editor.panels.NativeOverlayLayer {
-        Box(Modifier.fillMaxSize().presence(slideX = 0.22f).background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding(), contentAlignment = Alignment.TopCenter) {
-            androidx.compose.runtime.CompositionLocalProvider(LocalSettingsBubble provides true) {
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding().layerBackdrop(controlBackdrop))
+            androidx.compose.runtime.CompositionLocalProvider(LocalSettingsControlBackdrop provides controlBackdrop, LocalSettingsBubble provides true) {
                 Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     AnimatedContent(open, transitionSpec = {
                         val forward = targetState != null
-                        (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) it / 5 else -it / 5 } + fadeIn(tween(240, 60))) togetherWith
-                            (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { if (forward) -it / 5 else it / 5 } + fadeOut(tween(160)))
+                        (slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { if (forward) it / 8 else -it / 8 } + fadeIn(tween(300, 30))) togetherWith
+                            (slideOutHorizontally(tween(320, easing = FastOutSlowInEasing)) { if (forward) -it / 8 else it / 8 } + fadeOut(tween(220)))
                     }, label = "settings") { page ->
                         if (page == null) Main(settings, mainScroll, ::choose, { whatsNew = true }, { about = true }, { crashLogs = true }, onClose)
                         else Page(page, settings, onRestored, { help = true }, { demoNote = it }) { open = null }
@@ -278,12 +285,35 @@ private fun AppCard(settings: AppSettings, onWhatsNew: () -> Unit) {
 
 @Composable
 private fun CardButton(label: String, modifier: Modifier, primary: Boolean, busy: Boolean = false, onClick: () -> Unit) {
-    Box(modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(23.dp)).background(if (primary) Am.Navy else Am.HomePanel).pressable(onClick).padding(horizontal = 10.dp, vertical = 6.dp),
-        contentAlignment = Alignment.Center) {
-        val ink = if (primary) Am.OnNavy else Am.HomeInk
-        Text(label, Modifier.alpha(if (busy) 0f else 1f), color = ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+    val ink = if (primary) Am.OnNavy else Am.HomeInk
+    val backdrop = LocalSettingsControlBackdrop.current
+    if (backdrop != null) {
+        LiquidButton(
+            onClick = onClick,
+            backdrop = backdrop,
+            modifier = modifier.heightIn(min = 46.dp),
+            surfaceColor = if (primary) Am.Navy else Am.HomePanel,
+        ) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                Text(
+                    label,
+                    Modifier.alpha(if (busy) 0f else 1f),
+                    color = ink,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                )
+                if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+            }
+        }
+    } else {
+        Box(modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(23.dp)).background(if (primary) Am.Navy else Am.HomePanel).pressable(onClick).padding(horizontal = 10.dp, vertical = 6.dp),
+            contentAlignment = Alignment.Center) {
+            Text(label, Modifier.alpha(if (busy) 0f else 1f), color = ink, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = ink, strokeWidth = 2.dp)
+        }
     }
 }
 

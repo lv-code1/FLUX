@@ -3618,4 +3618,15 @@
     <string name="style_options">Opzioni di incolla stile</string>
     <string name="style_locked">I livelli di destinazione sono bloccati</string>
     <string name="settings_computer_layout">Layout computer con tastiera o mouse</string>
+    <string name="ai_smart_timeline_title">Timeline intelligente</string>
+    <string name="ai_smart_timeline_layers">%1$d livelli modificabili</string>
+    <string name="ai_smart_timeline_description">Ogni livello resta sulla propria traccia. Inserisci una durata come 0.1 o un breve comando per disporre le clip in sequenza senza spazi.</string>
+    <string name="ai_smart_timeline_duration">Durata o comando breve</string>
+    <string name="ai_smart_timeline_preview">%1$d livelli · %2$d fotogrammi per livello · durata totale %3$s secondi</string>
+    <string name="ai_smart_timeline_locked">I %1$d livelli bloccati resteranno invariati.</string>
+    <string name="ai_smart_timeline_empty">Questa composizione non contiene livelli modificabili.</string>
+    <string name="ai_smart_timeline_invalid">Inserisci una durata tra 0,001 e 60 secondi.</string>
+    <string name="ai_smart_timeline_pause">Metti in pausa la riproduzione prima di organizzare la timeline.</string>
+    <string name="ai_smart_timeline_note">I fotogrammi chiave verranno adattati insieme a ogni livello. Puoi annullare tutta l operazione in un solo passaggio.</string>
+    <string name="ai_smart_timeline_apply">Organizza timeline</string>
 </resources>

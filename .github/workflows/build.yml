@@ -20,6 +20,7 @@ on:
     branches:
       - main
       - flux/absentmotion-migration
+      - flux/dynamic-motion-phase2
     tags:
       - 'v*'
 

@@ -1,7 +1,7 @@
 FLUX: LICENCES AND NOTICES
 ==========================
 
-FLUX is based on FLUX, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
+FLUX is based on AbsentMotion, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
 
 APACHE LICENSE 2.0
 ==================
@@ -214,7 +214,7 @@ PROJECT NOTICE
 FLUX
 Copyright 2026 The FLUX authors
 
-Based on FLUX by the FLUX authors, https://github.com/Comett1225/AbsentMotion
+Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion
 
 Anyone who redistributes FLUX or builds on it must keep this NOTICE file and show the credit above where their app lists licences or credits.
 
@@ -723,6 +723,15 @@ AndroidX Compose, Activity Compose and Material 3
 - Copyright: see upstream.
 - URL: https://developer.android.com/jetpack/androidx
 - Used in: the app's user interface.
+
+Backdrop Liquid Glass
+---------------------
+
+- Version: 2.0.1 (io.github.kyant0:backdrop).
+- Licence: Apache-2.0.
+- Copyright: Kyant and contributors; see upstream.
+- URL: https://github.com/Kyant0/AndroidLiquidGlass
+- Used in: the FLUX bottom navigation dock, Create button and glass controls in Settings, including spring-driven tab movement, press/drag deformation, refractive buttons, sliders and toggles.
 
 CameraX and the AndroidX libraries it needs
 -------------------------------------------

@@ -3528,4 +3528,15 @@
     <string name="style_options">貼上樣式選項</string>
     <string name="style_locked">目標圖層已鎖定</string>
     <string name="settings_computer_layout">使用鍵盤或滑鼠時的電腦版版面</string>
+    <string name="ai_smart_timeline_title">智慧時間軸</string>
+    <string name="ai_smart_timeline_layers">%1$d 個可編輯圖層</string>
+    <string name="ai_smart_timeline_description">每個圖層都會保留在自己的軌道上。輸入 0.1 這樣的時間長度或簡短指令，即可將片段連續排列且不留空隙。</string>
+    <string name="ai_smart_timeline_duration">時間長度或簡短指令</string>
+    <string name="ai_smart_timeline_preview">%1$d 個圖層 · 每層 %2$d 格 · 總長度 %3$s 秒</string>
+    <string name="ai_smart_timeline_locked">%1$d 個鎖定圖層會保持不變。</string>
+    <string name="ai_smart_timeline_empty">此合成中沒有可編輯圖層。</string>
+    <string name="ai_smart_timeline_invalid">請輸入 0.001 到 60 秒之間的時間長度。</string>
+    <string name="ai_smart_timeline_pause">排列時間軸前請先暫停播放。</string>
+    <string name="ai_smart_timeline_note">關鍵影格會隨每個圖層一起調整。整個操作可以一次復原。</string>
+    <string name="ai_smart_timeline_apply">排列時間軸</string>
 </resources>

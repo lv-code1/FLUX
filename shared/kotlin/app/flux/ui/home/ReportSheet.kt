@@ -72,10 +72,11 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
         fun stored(context: Context): ReportLinks {
             fetched?.let { return it }
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            fun storedString(key: String) = runCatching { prefs.getString(key, null) }.getOrNull()
             return BuiltIn.copy(
-                discord = prefs.getString("discord", null)?.takeIf(::isDiscordLink) ?: BuiltIn.discord,
-                form = prefs.getString("form", null)?.takeIf(::isFormLink) ?: BuiltIn.form,
-                feature = prefs.getString("feature", null)?.takeIf(::isFormLink) ?: BuiltIn.feature,
+                discord = storedString("discord")?.takeIf(::isDiscordLink) ?: BuiltIn.discord,
+                form = storedString("form")?.takeIf(::isFormLink) ?: BuiltIn.form,
+                feature = storedString("feature")?.takeIf(::isFormLink) ?: BuiltIn.feature,
             )
         }
 
@@ -87,7 +88,10 @@ internal data class ReportLinks(val issues: String, val discord: String, val for
                 fetched?.let { return it }
                 val now = stored(context)
                 val settings = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
-                if (!settings.getBoolean("checkUpdates", true) || !settings.getBoolean("updatesAsked", false)) return now
+                val shouldFetch = runCatching {
+                    settings.getBoolean("checkUpdates", true) && settings.getBoolean("updatesAsked", false)
+                }.getOrDefault(false)
+                if (!shouldFetch) return now
                 val readme = try {
                     TrustedHttp(ReadmeSource, 5_000, 5_000, quiet = true).get(ReadmeSource.releases, mapOf("Accept" to "application/vnd.github.raw")) { connection ->
                         if (connection.responseCode != HttpURLConnection.HTTP_OK) null else connection.inputStream.use { it.readAtMost(1 shl 20) }.decodeToString()

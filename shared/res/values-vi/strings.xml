@@ -3528,4 +3528,15 @@
     <string name="style_options">Tùy chọn dán kiểu</string>
     <string name="style_locked">Các lớp đích đã bị khóa</string>
     <string name="settings_computer_layout">Bố cục máy tính khi dùng bàn phím hoặc chuột</string>
+    <string name="ai_smart_timeline_title">Dòng thời gian thông minh</string>
+    <string name="ai_smart_timeline_layers">%1$d lớp có thể chỉnh sửa</string>
+    <string name="ai_smart_timeline_description">Mỗi lớp vẫn nằm trên làn riêng. Nhập thời lượng như 0.1 hoặc một lệnh ngắn để xếp các clip liên tiếp, không có khoảng trống.</string>
+    <string name="ai_smart_timeline_duration">Thời lượng hoặc lệnh ngắn</string>
+    <string name="ai_smart_timeline_preview">%1$d lớp · %2$d khung hình mỗi lớp · tổng thời lượng %3$s giây</string>
+    <string name="ai_smart_timeline_locked">%1$d lớp bị khóa sẽ không thay đổi.</string>
+    <string name="ai_smart_timeline_empty">Bố cục này không có lớp nào có thể chỉnh sửa.</string>
+    <string name="ai_smart_timeline_invalid">Nhập thời lượng từ 0.001 đến 60 giây.</string>
+    <string name="ai_smart_timeline_pause">Tạm dừng phát trước khi sắp xếp dòng thời gian.</string>
+    <string name="ai_smart_timeline_note">Khung hình chính sẽ được căn chỉnh theo từng lớp. Có thể hoàn tác toàn bộ thay đổi chỉ bằng một lần.</string>
+    <string name="ai_smart_timeline_apply">Sắp xếp dòng thời gian</string>
 </resources>

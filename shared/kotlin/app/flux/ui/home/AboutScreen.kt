@@ -61,10 +61,10 @@ import app.flux.R
 import app.flux.Tier
 import app.flux.ui.HoldName
 
-internal const val HOME_PAGE ="https://github.com/Comett1225/AbsentMotion"
+internal const val HOME_PAGE = "https://github.com/lv-code1/FLUX"
 internal const val FLUX_HOME_PAGE ="https://github.com/lv-code1/FLUX"
 internal val UPDATE_HOME = if (app.flux.BuildConfig.TESTER) "$FLUX_HOME_PAGE-Testing" else FLUX_HOME_PAGE
-internal const val WEBSITE = "https://absentmotion.com/"
+internal const val WEBSITE = "https://t.me/fluxmotion1"
 
 internal const val LICENCES_ASSET = "licenses.txt"
 

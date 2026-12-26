@@ -122,7 +122,7 @@
     <string name="community_need_confirm">Tick the box to confirm you made this, or credited who did, and are happy for it to be shared.</string>
     <string name="community_too_big">Community bundles can be up to 20 MB, and this one is about %1$s. Make videos shorter or smaller with Tools &gt; Compress, or use fewer photos and videos.</string>
     <string name="project_home_page">Project home page</string>
-    <string name="about_website">Website and guide</string>
+    <string name="about_website">FLUX Telegram channel</string>
     <string name="open_source_licences">Open source licenses</string>
     <string name="stop">Stop</string>
     <string name="damaged_restore_a_version">Damaged — restore a version</string>
@@ -3609,4 +3609,17 @@
     <string name="style_move_transform">Move &amp; Transform</string>
     <string name="style_options">Paste Style Options</string>
     <string name="style_locked">Target layers are locked</string>
+
+    <string name="ai_smart_timeline_title">Smart Timeline</string>
+    <string name="ai_smart_timeline_layers">%1$d editable layers</string>
+    <string name="ai_smart_timeline_description">Keep every layer on its own row. Enter a duration such as 0.1, or a short command like &quot;each layer 0.1 s&quot;, to place clips one after another without gaps.</string>
+    <string name="ai_smart_timeline_duration">Duration or short command</string>
+    <string name="ai_smart_timeline_preview">%1$d layers · %2$d frames each · %3$s seconds total</string>
+    <string name="ai_smart_timeline_locked">%1$d locked layers will stay unchanged.</string>
+    <string name="ai_smart_timeline_empty">There are no editable layers in this composition.</string>
+    <string name="ai_smart_timeline_invalid">Enter a duration between 0.001 and 60 seconds.</string>
+    <string name="ai_smart_timeline_pause">Pause playback before arranging the timeline.</string>
+    <string name="ai_smart_timeline_note">Keyframes are retimed with each layer. The whole change can be undone once.</string>
+    <string name="ai_smart_timeline_apply">Arrange timeline</string>
+
 </resources>

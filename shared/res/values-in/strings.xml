@@ -3528,4 +3528,15 @@
     <string name="style_options">Opsi Tempel Gaya</string>
     <string name="style_locked">Layer target terkunci</string>
     <string name="settings_computer_layout">Tata letak komputer dengan keyboard atau mouse</string>
+    <string name="ai_smart_timeline_title">Timeline Cerdas</string>
+    <string name="ai_smart_timeline_layers">%1$d lapisan yang dapat diedit</string>
+    <string name="ai_smart_timeline_description">Setiap lapisan tetap berada di jalurnya sendiri. Masukkan durasi seperti 0.1 atau perintah singkat untuk menyusun klip berurutan tanpa celah.</string>
+    <string name="ai_smart_timeline_duration">Durasi atau perintah singkat</string>
+    <string name="ai_smart_timeline_preview">%1$d lapisan · %2$d frame per lapisan · total durasi %3$s detik</string>
+    <string name="ai_smart_timeline_locked">%1$d lapisan terkunci akan tetap sama.</string>
+    <string name="ai_smart_timeline_empty">Tidak ada lapisan yang dapat diedit dalam komposisi ini.</string>
+    <string name="ai_smart_timeline_invalid">Masukkan durasi antara 0.001 hingga 60 detik.</string>
+    <string name="ai_smart_timeline_pause">Jeda pemutaran sebelum menyusun timeline.</string>
+    <string name="ai_smart_timeline_note">Keyframe akan disesuaikan bersama setiap lapisan. Seluruh perubahan dapat dibatalkan sekaligus.</string>
+    <string name="ai_smart_timeline_apply">Susun timeline</string>
 </resources>

@@ -122,7 +122,7 @@
     <string name="community_need_confirm">Установите флажок, чтобы подтвердить, что вы создали это или указали автора и согласны на публикацию.</string>
     <string name="community_too_big">Размер пакета сообщества не должен превышать 20 MB, а этот пакет занимает около %1$s. Сократите или уменьшите видео с помощью Инструменты &gt; Сжатие либо используйте меньше фото и видео.</string>
     <string name="project_home_page">Главная страница проекта</string>
-    <string name="about_website">Сайт и руководство</string>
+    <string name="about_website">Telegram-канал FLUX</string>
     <string name="open_source_licences">Лицензии открытого исходного кода</string>
     <string name="stop">Остановить</string>
     <string name="damaged_restore_a_version">Повреждён — восстановите версию</string>
@@ -3663,4 +3663,17 @@
     <string name="style_options">Параметры вставки стиля</string>
     <string name="style_locked">Целевые слои заблокированы</string>
     <string name="settings_computer_layout">Компьютерный интерфейс с клавиатурой или мышью</string>
+
+    <string name="ai_smart_timeline_title">Умный таймлайн</string>
+    <string name="ai_smart_timeline_layers">Доступно слоёв: %1$d</string>
+    <string name="ai_smart_timeline_description">Каждый слой останется на своей дорожке. Укажи длительность, например 0,1, или короткую команду «каждый слой по 0,1 с», чтобы расставить клипы подряд без промежутков.</string>
+    <string name="ai_smart_timeline_duration">Длительность или короткая команда</string>
+    <string name="ai_smart_timeline_preview">%1$d слоёв · %2$d кадров на слой · общая длительность %3$s с</string>
+    <string name="ai_smart_timeline_locked">%1$d заблокированных слоёв останутся без изменений.</string>
+    <string name="ai_smart_timeline_empty">В этой композиции нет доступных для изменения слоёв.</string>
+    <string name="ai_smart_timeline_invalid">Введите длительность от 0,001 до 60 секунд.</string>
+    <string name="ai_smart_timeline_pause">Перед расстановкой остановите воспроизведение.</string>
+    <string name="ai_smart_timeline_note">Ключевые кадры подстроятся под новую длительность. Всё действие можно отменить одним нажатием.</string>
+    <string name="ai_smart_timeline_apply">Расставить таймлайн</string>
+
 </resources>

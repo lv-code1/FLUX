@@ -3618,4 +3618,15 @@
     <string name="style_options">Options de collage du style</string>
     <string name="style_locked">Les calques cibles sont verrouillés</string>
     <string name="settings_computer_layout">Disposition ordinateur avec clavier ou souris</string>
+    <string name="ai_smart_timeline_title">Chronologie intelligente</string>
+    <string name="ai_smart_timeline_layers">%1$d calques modifiables</string>
+    <string name="ai_smart_timeline_description">Chaque calque conserve sa propre piste. Saisissez une durée comme 0.1 ou une courte instruction pour placer les clips à la suite, sans espace.</string>
+    <string name="ai_smart_timeline_duration">Durée ou courte instruction</string>
+    <string name="ai_smart_timeline_preview">%1$d calques · %2$d images par calque · durée totale %3$s secondes</string>
+    <string name="ai_smart_timeline_locked">Les %1$d calques verrouillés resteront inchangés.</string>
+    <string name="ai_smart_timeline_empty">Cette composition ne contient aucun calque modifiable.</string>
+    <string name="ai_smart_timeline_invalid">Saisissez une durée entre 0,001 et 60 secondes.</string>
+    <string name="ai_smart_timeline_pause">Mettez la lecture en pause avant de réorganiser la chronologie.</string>
+    <string name="ai_smart_timeline_note">Les images clés seront adaptées avec chaque calque. Toute l opération peut être annulée en une fois.</string>
+    <string name="ai_smart_timeline_apply">Organiser la chronologie</string>
 </resources>

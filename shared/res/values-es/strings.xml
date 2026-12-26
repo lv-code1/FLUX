@@ -3618,4 +3618,15 @@
     <string name="style_options">Opciones de pegar estilo</string>
     <string name="style_locked">Las capas de destino están bloqueadas</string>
     <string name="settings_computer_layout">Diseño de computadora con teclado o ratón</string>
+    <string name="ai_smart_timeline_title">Línea de tiempo inteligente</string>
+    <string name="ai_smart_timeline_layers">%1$d capas editables</string>
+    <string name="ai_smart_timeline_description">Cada capa conserva su propia pista. Ingresa una duración como 0.1 o una instrucción breve para colocar los clips seguidos y sin espacios.</string>
+    <string name="ai_smart_timeline_duration">Duración o instrucción breve</string>
+    <string name="ai_smart_timeline_preview">%1$d capas · %2$d fotogramas por capa · duración total %3$s segundos</string>
+    <string name="ai_smart_timeline_locked">Las %1$d capas bloqueadas permanecerán sin cambios.</string>
+    <string name="ai_smart_timeline_empty">Esta composición no tiene capas editables.</string>
+    <string name="ai_smart_timeline_invalid">Ingresa una duración entre 0.001 y 60 segundos.</string>
+    <string name="ai_smart_timeline_pause">Pausa la reproducción antes de organizar la línea de tiempo.</string>
+    <string name="ai_smart_timeline_note">Los fotogramas clave se ajustarán con cada capa. Toda la operación se puede deshacer de una sola vez.</string>
+    <string name="ai_smart_timeline_apply">Organizar línea de tiempo</string>
 </resources>

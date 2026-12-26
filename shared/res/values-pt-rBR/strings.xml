@@ -3618,4 +3618,15 @@
     <string name="style_options">Opções de colar estilo</string>
     <string name="style_locked">As camadas de destino estão bloqueadas</string>
     <string name="settings_computer_layout">Layout de computador com teclado ou mouse</string>
+    <string name="ai_smart_timeline_title">Linha do tempo inteligente</string>
+    <string name="ai_smart_timeline_layers">%1$d camadas editáveis</string>
+    <string name="ai_smart_timeline_description">Cada camada permanece na própria faixa. Digite uma duração como 0.1 ou um comando curto para organizar os clipes em sequência, sem espaços.</string>
+    <string name="ai_smart_timeline_duration">Duração ou comando curto</string>
+    <string name="ai_smart_timeline_preview">%1$d camadas · %2$d quadros por camada · duração total de %3$s segundos</string>
+    <string name="ai_smart_timeline_locked">As %1$d camadas bloqueadas permanecerão sem alterações.</string>
+    <string name="ai_smart_timeline_empty">Esta composição não tem camadas editáveis.</string>
+    <string name="ai_smart_timeline_invalid">Digite uma duração entre 0,001 e 60 segundos.</string>
+    <string name="ai_smart_timeline_pause">Pause a reprodução antes de organizar a linha do tempo.</string>
+    <string name="ai_smart_timeline_note">Os quadros-chave serão ajustados com cada camada. Toda a alteração pode ser desfeita de uma só vez.</string>
+    <string name="ai_smart_timeline_apply">Organizar linha do tempo</string>
 </resources>
