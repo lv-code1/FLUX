@@ -550,6 +550,7 @@ private fun EnhanceSwitch(label: String, on: Boolean, onChange: (Boolean) -> Uni
 }
 
 
+@Composable
 internal fun AiDesignerTile(onClick: () -> Unit) {
     Column(Modifier.width(100.dp).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(93.dp).clip(RoundedCornerShape(7.dp)).clickable(onClick = onClick)) {
