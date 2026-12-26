@@ -91,7 +91,6 @@ fun main(args: Array<String>) {
         val desk = remember { DeskAppState() }
         val scope = rememberCoroutineScope()
         remember { desk.quitNow = { app.flux.ui.home.UpdateInstall.rearm(); exitApplication() } }
-        LaunchedEffect(desk.settings.discordStatus) { DiscordPresence.enable(desk.settings.discordStatus) }
         LaunchedEffect(desk.settings.dragPastEdge) { app.flux.desk.DeskWrap.edges.on = desk.settings.dragPastEdge && app.flux.platform.PlatformFeatures.dragPastEdge }
         LaunchedEffect(DeskOpen.raised.intValue) { if (DeskOpen.raised.intValue > 0) desk.hidden = false }
         DisposableEffect(Unit) {

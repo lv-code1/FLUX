@@ -179,7 +179,6 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
                         }
                         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             ReportLinkButton(stringResource(R.string.report_github)) { runCatching { opener.openUri(found.issues) } }
-                            ReportLinkButton(stringResource(R.string.report_discord)) { runCatching { opener.openUri(found.discord) } }
                             ReportLinkButton(stringResource(R.string.report_form)) { runCatching { opener.openUri(found.form) } }
                         }
                     }
@@ -196,7 +195,6 @@ internal fun ReportDialog(summary: String, live: Boolean = true, onDismiss: () -
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.report_copied), color = Am.Navy, fontSize = 14.sp, lineHeight = 19.sp)
                 ReportLinkButton(stringResource(R.string.report_github)) { runCatching { opener.openUri(found.issues) } }
-                ReportLinkButton(stringResource(R.string.report_discord)) { runCatching { opener.openUri(found.discord) } }
                 ReportLinkButton(stringResource(R.string.report_form)) { runCatching { opener.openUri(found.form) } }
             }
         },
