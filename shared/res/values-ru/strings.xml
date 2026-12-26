@@ -122,7 +122,7 @@
     <string name="community_need_confirm">Установите флажок, чтобы подтвердить, что вы создали это или указали автора и согласны на публикацию.</string>
     <string name="community_too_big">Размер пакета сообщества не должен превышать 20 MB, а этот пакет занимает около %1$s. Сократите или уменьшите видео с помощью Инструменты &gt; Сжатие либо используйте меньше фото и видео.</string>
     <string name="project_home_page">Главная страница проекта</string>
-    <string name="about_website">Сайт и руководство</string>
+    <string name="about_website">Telegram-канал FLUX</string>
     <string name="open_source_licences">Лицензии открытого исходного кода</string>
     <string name="stop">Остановить</string>
     <string name="damaged_restore_a_version">Повреждён — восстановите версию</string>
