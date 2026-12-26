@@ -2,8 +2,10 @@ package app.flux.ui.editor.effects
 
 import app.flux.i18n.text
 import app.flux.ui.AppDialog
+import app.flux.ui.editor.effects.AddedEffectImport
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -29,6 +31,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.flux.ai.AiAction
+import app.flux.ai.AiDesignClient
+import app.flux.ai.AiDesignKeyStore
 import app.flux.ai.AiDevice
 import app.flux.ai.AiEnhance
 import app.flux.ai.AiSmooth
@@ -546,6 +550,116 @@ private fun EnhanceSwitch(label: String, on: Boolean, onChange: (Boolean) -> Uni
         app.flux.ui.editor.panels.ThinSwitch(on, onChange = onChange)
     }
 }
+
+
+internal fun AiDesignerTile(onClick: () -> Unit) {
+    Column(Modifier.width(100.dp).padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(93.dp).clip(RoundedCornerShape(7.dp)).clickable(onClick = onClick)) {
+            AiBackdrop(Modifier.fillMaxSize())
+            Text("AI", Modifier.align(Alignment.Center), color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Black)
+        }
+        Text(stringResource(R.string.ai_design_tile), Modifier.fillMaxWidth().padding(top = 4.dp), color = Am.OnDark, fontSize = 9.sp,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 1)
+        Text(stringResource(R.string.ai_design_tile_hint), Modifier.fillMaxWidth(), color = Am.OnDark.copy(alpha = 0.7f), fontSize = 8.sp,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2)
+    }
+}
+
+@Composable
+internal fun AiDesignerDialog(importer: AddedEffectImport?, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var prompt by remember { mutableStateOf("") }
+    var keyInput by remember { mutableStateOf("") }
+    var connected by remember(context) { mutableStateOf(AiDesignKeyStore.hasKey(context)) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AppDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        title = { Text(stringResource(R.string.ai_design_title), color = Am.OnDark) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.ai_design_subtitle), color = Am.OnDark.copy(alpha = 0.78f), fontSize = 13.sp)
+                Text(stringResource(R.string.ai_design_prompt_label), color = Am.OnDark, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                androidx.compose.foundation.text.BasicTextField(
+                    value = prompt,
+                    onValueChange = { prompt = it.take(1200); error = null },
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Am.PanelInset).padding(11.dp),
+                    minLines = 4,
+                    maxLines = 6,
+                    textStyle = androidx.compose.ui.text.TextStyle(color = Am.OnDark, fontSize = 14.sp, lineHeight = 19.sp),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(Am.Accent),
+                    decorationBox = { field ->
+                        Box {
+                            if (prompt.isBlank()) Text(stringResource(R.string.ai_design_prompt_hint), color = Am.OnDark.copy(alpha = 0.42f), fontSize = 13.sp)
+                            field()
+                        }
+                    },
+                )
+                Text(stringResource(R.string.ai_design_api_key), color = Am.OnDark, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                if (connected) {
+                    Text(stringResource(R.string.ai_design_key_saved), color = Am.Accent, fontSize = 12.sp)
+                    DialogPill(stringResource(R.string.ai_design_key_remove), primary = false, editor = true) {
+                        AiDesignKeyStore.clear(context)
+                        connected = false
+                        keyInput = ""
+                    }
+                } else {
+                    androidx.compose.foundation.text.BasicTextField(
+                        value = keyInput,
+                        onValueChange = { keyInput = it.take(512); error = null },
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Am.PanelInset).padding(11.dp),
+                        singleLine = true,
+                        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                        textStyle = androidx.compose.ui.text.TextStyle(color = Am.OnDark, fontSize = 13.sp),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(Am.Accent),
+                        decorationBox = { field ->
+                            Box {
+                                if (keyInput.isEmpty()) Text(stringResource(R.string.ai_design_api_key_hint), color = Am.OnDark.copy(alpha = 0.42f), fontSize = 13.sp)
+                                field()
+                            }
+                        },
+                    )
+                    DialogPill(stringResource(R.string.ai_design_key_save), enabled = keyInput.trim().length >= 20, primary = false, editor = true) {
+                        runCatching { AiDesignKeyStore.save(context, keyInput) }
+                            .onSuccess { connected = true; keyInput = ""; error = null }
+                            .onFailure { error = it.message ?: context.getString(R.string.ai_design_no_key) }
+                    }
+                }
+                Text(stringResource(R.string.ai_design_key_note), color = Am.OnDark.copy(alpha = 0.55f), fontSize = 11.sp, lineHeight = 14.sp)
+                if (busy) {
+                    Text(stringResource(R.string.ai_design_generating), color = Am.Accent, fontSize = 12.sp)
+                    LinearProgressIndicator(progress = { 0.35f }, modifier = Modifier.fillMaxWidth(), color = Am.Accent)
+                }
+                error?.let { Text(it, color = Am.Warning, fontSize = 12.sp) }
+            }
+        },
+        confirmButton = {
+            DialogPill(stringResource(R.string.ai_design_generate), enabled = connected && prompt.isNotBlank() && !busy, editor = true) {
+                scope.launch {
+                    busy = true
+                    error = null
+                    try {
+                        val apiKey = AiDesignKeyStore.read(context) ?: error("OpenAI API key is missing.")
+                        val generated = AiDesignClient.generate(apiKey, prompt)
+                        requireNotNull(importer) { "The effect importer is unavailable." }.presentGenerated(generated)
+                        onDismiss()
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        error = e.localizedMessage?.take(240) ?: context.getString(R.string.ai_design_invalid)
+                    } finally {
+                        busy = false
+                    }
+                }
+            }
+        },
+        dismissButton = { DialogPill(stringResource(R.string.cancel), primary = false, editor = true, enabled = !busy, onClick = onDismiss) },
+        containerColor = Am.Field,
+    )
+}
+
 
 @Composable
 internal fun AiProgressDialog(tools: AiTools) {

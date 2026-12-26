@@ -212,6 +212,15 @@ internal class AddedEffectImport(private val context: Context, private val getEn
         emptyMap()
     }
 
+
+    suspend fun presentGenerated(effect: org.json.JSONObject) {
+        val entries = withContext(Dispatchers.IO) {
+            readAddedEffectEntries("ai-generated.json", effect.toString().byteInputStream(), context.cacheDir)
+                .map { (_, result) -> result.map { listOf(it) } }
+        }
+        present(entries)
+    }
+
     suspend fun present(files: List<Result<List<AddedEffect>>>, problem: UiText? = null, pictures: Map<String, Pair<ByteArray?, ByteArray?>> = emptyMap()) = imports.withLock {
         if (files.isEmpty()) return@withLock
         val effects = files.flatMap { it.getOrNull().orEmpty() }

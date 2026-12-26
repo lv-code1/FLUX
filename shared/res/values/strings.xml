@@ -1977,6 +1977,23 @@
     <string name="audio_slope_24" translatable="false">24 dB/oct</string>
     <string name="ai_remove_background">Remove Background</string>
     <string name="ai_reduce_noise">Reduce Noise</string>
+    <string name="ai_design_title">AI Effect Designer</string>
+    <string name="ai_design_subtitle">Describe an effect. FLUX will build a custom shader and preview it before adding it.</string>
+    <string name="ai_design_prompt_label">Describe the effect</string>
+    <string name="ai_design_prompt_hint">For example: a soft violet neon glow with drifting particles and subtle animation.</string>
+    <string name="ai_design_api_key">OpenAI API key</string>
+    <string name="ai_design_api_key_hint">Paste your API key</string>
+    <string name="ai_design_key_saved">API key is encrypted on this device.</string>
+    <string name="ai_design_key_note">Requests go directly to OpenAI and are billed to your API account. Keep this key private.</string>
+    <string name="ai_design_key_save">Save key</string>
+    <string name="ai_design_key_remove">Remove key</string>
+    <string name="ai_design_generate">Generate effect</string>
+    <string name="ai_design_generating">Designing your effect…</string>
+    <string name="ai_design_tile">AI Designer</string>
+    <string name="ai_design_tile_hint">Create an effect from text</string>
+    <string name="ai_design_invalid">The generated effect could not be validated. Try a simpler description.</string>
+    <string name="ai_design_no_key">Add an OpenAI API key first.</string>
+    <string name="ai_design_prompt_required">Describe the effect first.</string>
     <string name="history_undid">Undid: %1$s</string>
     <string name="history_redid">Redid: %1$s</string>
     <string name="history_add_named">Add “%1$s”</string>
