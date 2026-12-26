@@ -54,7 +54,7 @@ internal fun SmartTimelineTile(state: EditorState) {
         ) {
             AiBackdrop(Modifier.size(93.dp).clip(RoundedCornerShape(5.dp)), app.flux.ai.AiAction.Split)
             Text(
-                stringResource(R.string.ai_smart_timeline_title),
+                "AI Edit",
                 Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp),
                 color = Am.OnDark,
                 fontSize = 8.sp,
@@ -78,11 +78,11 @@ internal fun SmartTimelineTile(state: EditorState) {
 
 @Composable
 private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
-    var durationText by remember { mutableStateOf("0.1") }
+    var durationText by remember { mutableStateOf("") }
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
     val lockedCount = scene.layers.size - editableLayers.size
-    val durationMs = SmartTimelinePlanner.durationMs(durationText)
+    val durationMs = app.flux.ui.editor.AiEditPlanner.durationMs(durationText)
     val plan = remember(editableLayers, scene.fps, durationMs) {
         if (durationMs == null || editableLayers.isEmpty()) null
         else runCatching {
@@ -93,14 +93,14 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
 
     AppDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.ai_smart_timeline_title), color = Am.OnDark) },
+        title = { Text("AI Edit", color = Am.OnDark) },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
-                    stringResource(R.string.ai_smart_timeline_description),
+                    "Offline montage planner / Локальный план монтажа",
                     color = Am.OnDark,
                     fontSize = 14.sp,
                     lineHeight = 19.sp,
@@ -111,8 +111,9 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                         if (next.length <= 100) durationText = next
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.ai_smart_timeline_duration)) },
-                    singleLine = true,
+                    label = { Text("Style / Стиль") },
+                    placeholder = { Text("Fast edit, vlog, cinematic, 0.5 s") },
+                    singleLine = false,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 )
                 when {
@@ -122,7 +123,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                         fontSize = 12.sp,
                     )
                     plan == null -> Text(
-                        stringResource(R.string.ai_smart_timeline_invalid),
+                        "Enter fast edit, vlog, cinematic or clip duration",
                         color = Am.Warning,
                         fontSize = 12.sp,
                     )
