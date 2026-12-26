@@ -62,6 +62,17 @@ class AiDesignTest {
         assertThrows(IllegalArgumentException::class.java) { AiDesignClient.validate(effect.toString()) }
     }
 
+    @Test fun rejectsVeryLargeControlRanges() {
+        val effect = valid()
+        effect.getJSONArray("params").getJSONObject(0).put("max", 1000000000)
+        assertThrows(IllegalArgumentException::class.java) { AiDesignClient.validate(effect.toString()) }
+    }
+
+    @Test fun rejectsShaderThatDoesNotSampleTheImage() {
+        val effect = valid().put("sksl", valid().getString("sksl").replace("image.eval(coord)", "half4(0.0)"))
+        assertThrows(IllegalArgumentException::class.java) { AiDesignClient.validate(effect.toString()) }
+    }
+
     @Test fun rejectsUnknownCategories() {
         val effect = valid().put("category", "web")
         assertThrows(IllegalArgumentException::class.java) { AiDesignClient.validate(effect.toString()) }

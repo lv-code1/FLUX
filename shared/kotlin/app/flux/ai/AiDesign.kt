@@ -45,7 +45,7 @@ internal object AiDesignKeyStore {
             cipher.init(Cipher.DECRYPT_MODE, secretKey(), javax.crypto.spec.GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP)))
             String(cipher.doFinal(Base64.decode(value, Base64.NO_WRAP)), Charsets.UTF_8).takeIf { it.isNotBlank() }
         } catch (_: Exception) {
-            context.getSharedPreferences(Preferences, Context.MODE_PRIVATE).edit().clear().apply()
+            clear(context)
             null
         }
     }
@@ -103,7 +103,7 @@ internal object AiDesignClient {
 
             val status = connection.responseCode
             val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-            val response = stream?.use(::readBounded).orEmpty()
+            val response = stream?.use { readBounded(it) }.orEmpty()
             if (status !in 200..299) {
                 val detail = runCatching {
                     JSONObject(response).optJSONObject("error")?.optString("message").orEmpty()
@@ -135,7 +135,7 @@ internal object AiDesignClient {
                 .put("name", JSONObject().put("type", "string"))
                 .put("description", JSONObject().put("type", "string"))
                 .put("category", JSONObject().put("type", "string").put("enum", JSONArray(categories)))
-                .put("params", JSONObject().put("type", "array").put("maxItems", 8).put("items", parameter))
+                .put("params", JSONObject().put("type", "array").put("items", parameter))
                 .put("sksl", JSONObject().put("type", "string")))
             .put("required", JSONArray(listOf("name", "description", "category", "params", "sksl")))
         val instructions = """
@@ -194,6 +194,7 @@ internal object AiDesignClient {
         val description = source.optString("description").take(180)
         val shader = source.getString("sksl").trim()
         require(shader.toByteArray(Charsets.UTF_8).size in 1..MaxShaderBytes) { "The generated shader is too large." }
+        require("image.eval(" in shader) { "The shader does not sample the source image." }
         require(Regex("(?s).*\\buniform\\s+shader\\s+image\\s*;.*").matches(shader)) { "The shader has no image input." }
         require(Regex("(?s).*\\buniform\\s+float2\\s+size\\s*;.*").matches(shader)) { "The shader has no size uniform." }
         require(Regex("(?s).*\\buniform\\s+float\\s+time\\s*;.*").matches(shader)) { "The shader has no time uniform." }
@@ -216,7 +217,7 @@ internal object AiDesignClient {
             val default = item.getDouble("default").toFloat()
             val step = item.getDouble("step").toFloat()
             require(listOf(min, max, default, step).all { it.isFinite() }) { "A shader control contains a non-finite number." }
-            require(min < max && default in min..max && step > 0f && step <= max - min) { "A shader control range is invalid." }
+            require(min >= -1000f && max <= 1000f && min < max && default in min..max && step > 0f && step <= max - min) { "A shader control range is invalid." }
             require(Regex("(?s).*\\buniform\\s+float\\s+" + Regex.escape(id) + "\\s*;.*").matches(shader)) {
                 "The shader is missing the " + id + " control."
             }

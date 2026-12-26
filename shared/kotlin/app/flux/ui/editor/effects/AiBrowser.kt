@@ -2,7 +2,6 @@ package app.flux.ui.editor.effects
 
 import app.flux.i18n.text
 import app.flux.ui.AppDialog
-import app.flux.ui.editor.effects.AddedEffectImport
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
@@ -641,7 +639,7 @@ internal fun AiDesignerDialog(importer: AddedEffectImport?, onDismiss: () -> Uni
                     busy = true
                     error = null
                     try {
-                        val apiKey = AiDesignKeyStore.read(context) ?: error("OpenAI API key is missing.")
+                        val apiKey = checkNotNull(AiDesignKeyStore.read(context)) { context.getString(R.string.ai_design_no_key) }
                         val generated = AiDesignClient.generate(apiKey, prompt)
                         requireNotNull(importer) { "The effect importer is unavailable." }.presentGenerated(generated)
                         onDismiss()
