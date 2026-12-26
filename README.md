@@ -1,22 +1,22 @@
 # FLUX
 
 <p align="center">
-  <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
-  <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
+  <a href="https://github.com/lv-code1/FLUX/releases"><img alt="Latest version" src="https://img.shields.io/github/v/release/lv-code1/FLUX?label=latest%20version&style=for-the-badge&color=f07850"></a>
+  <a href="https://github.com/lv-code1/FLUX/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/lv-code1/FLUX/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
   <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-2b2b33?style=for-the-badge"></a>
   <a href="#requirements"><img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 <p align="center">
-  <a href="https://absentmotion.com/"><img alt="Download for your phone" src="https://img.shields.io/badge/Download-for%20your%20phone-f07850?style=for-the-badge"></a>
-  <a href="https://absentmotion.com/roadmap.html"><img alt="Roadmap" src="https://img.shields.io/badge/Roadmap-what%27s%20next-7b61ff?style=for-the-badge"></a>
-  <a href="https://absentmotion.com/guide.html"><img alt="Guide and docs" src="https://img.shields.io/badge/Guide-and%20docs-2b2b33?style=for-the-badge"></a>
-  <a href="https://t.me/visualerrors"><img alt="Report a bug" src="https://img.shields.io/badge/Report-a%20bug-2b2b33?style=for-the-badge"></a>
-  <a href="https://t.me/visualerrors"><img alt="Suggest a feature" src="https://img.shields.io/badge/Suggest-a%20feature-2b2b33?style=for-the-badge"></a>
-  <a href="https://absentmotion.com/effects/index.html"><img alt="All effects" src="https://img.shields.io/badge/All-effects-2b2b33?style=for-the-badge"></a>
-  <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Download for your phone" src="https://img.shields.io/badge/Download-for%20your%20phone-f07850?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Roadmap" src="https://img.shields.io/badge/Roadmap-what%27s%20next-7b61ff?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Guide and docs" src="https://img.shields.io/badge/Guide-and%20docs-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Report a bug" src="https://img.shields.io/badge/Report-a%20bug-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Suggest a feature" src="https://img.shields.io/badge/Suggest-a%20feature-2b2b33?style=for-the-badge"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="All effects" src="https://img.shields.io/badge/All-effects-2b2b33?style=for-the-badge"></a>
+  <a href="https://github.com/lv-code1/FLUX/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
 </p>
 <p align="center">
-  <a href="https://t.me/visualerrors"><img alt="Contact" src="https://img.shields.io/badge/Telegram-%40visualerrors-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://t.me/fluxmotion1"><img alt="Contact" src="https://img.shields.io/badge/Telegram-%40fluxmotion1-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <a href="https://t.me/fluxmotion1"><img alt="FLUX channel" src="https://img.shields.io/badge/FLUX-%40fluxmotion1-00FFA8?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <br>
   <sub>Contact: @visualerrors · Project channel: @fluxmotion1</sub>
@@ -47,7 +47,7 @@ Any value (position, size, rotation, 3D tilt, skew, opacity, colour, shape and e
 <details>
 <summary><strong>251 effects</strong></summary>
 
-Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map and many more, with animated previews, presets and a "New" category. More effects come in packs from **More Effects** and the **Community**, made by creators and signed by AbsentMotion. [Check out all the effects](https://absentmotion.com/effects/index.html).
+Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map and many more, with animated previews, presets and a "New" category. More effects come in packs from **More Effects** and the **Community**, made by creators and signed by AbsentMotion. [Check out all the effects](https://t.me/fluxmotion1).
 
 </details>
 
@@ -247,7 +247,7 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 ## Roadmap
 
-[Go here for the full roadmap.](https://absentmotion.com/roadmap.html)
+[Go here for the full roadmap.](https://t.me/fluxmotion1)
 
 - **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine, a 16-bit or 24-bit choice for FLAC audio export, voiceover recording while the video plays, loudness normalisation on export, more physics effects, proxy files for 4K editing, a pre-render that updates itself after changes, and a documented Tools API.
 
@@ -259,8 +259,8 @@ There will be weekly updates at minimum, whether it's bug patches, improvement t
 
 AbsentMotion is a young project. Please know these before you rely on it:
 
-- **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [Telegram contact](https://t.me/visualerrors) instead.
-- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/lv-code1/FLUX/issues), the [Telegram contact](https://t.me/visualerrors) or the [Telegram contact](https://t.me/visualerrors). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
+- **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [Telegram contact](https://t.me/fluxmotion1) instead.
+- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/lv-code1/FLUX/issues), the [Telegram contact](https://t.me/fluxmotion1) or the [Telegram contact](https://t.me/fluxmotion1). Check the [roadmap](https://t.me/fluxmotion1) before suggesting something, it might already be planned.
 
 ## Why?
 
@@ -295,7 +295,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 - **Committers and reviewers:** the [repository](https://github.com/Comett1225/AbsentMotion) owner. Changes from anyone else
   come as pull requests and are reviewed by the owner before they are merged.
 - **Approvers:** the repository owner approves every release signing request by hand.
-- **Privacy:** see the [privacy policy](PRIVACY.md) and the [code signing page](https://absentmotion.com/code-signing.html).
+- **Privacy:** see the [privacy policy](PRIVACY.md) and the [code signing page](https://t.me/fluxmotion1).
 
 ## Contributing and security
 
