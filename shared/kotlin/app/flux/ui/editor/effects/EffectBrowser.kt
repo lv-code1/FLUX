@@ -676,7 +676,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 ) {
                     item(key = "ai-smart-timeline") { SmartTimelineTile(state) }
                 }
-                if (PlatformFeatures.ai && !searching && category == "ai") {
+                if (PlatformFeatures.aiDesign && !searching && category == "ai") {
                     item(key = "ai-design-studio") { AiDesignerTile { aiDesignerOpen = true } }
                 }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
