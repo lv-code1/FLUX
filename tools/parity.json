@@ -24,6 +24,23 @@
       "note": "The Smooth clip and Reverse chips inside it are AI (ai.smooth_clip, ai.reverse) and are not hidden by PlatformFeatures.ai"
     },
     {
+      "id": "ai.design",
+      "name": "AI Effect Designer: generate a FLUX shader effect from a text prompt",
+      "where": "effects/AiBrowser.kt, ai/AiDesignPlatform.kt",
+      "android": "untested",
+      "macos": "missing",
+      "windows": "missing",
+      "linux": "missing",
+      "note": "Android-only opt-in test feature. Uses the user's own OpenAI API key; API usage is billed by the provider. Desktop implementation is not available yet.",
+      "gate": "aiDesign",
+      "files": [
+        "shared/kotlin/app/flux/ui/editor/effects/EffectBrowser.kt"
+      ],
+      "standins": [
+        "pc/src/standins/kotlin/app/flux/ai/AiDesignPlatform.kt"
+      ]
+    },
+    {
       "id": "tool.trim_split",
       "name": "Trim start, Split, Trim end, Move to playhead tiles",
       "where": "LayerTools.kt",
@@ -1960,6 +1977,11 @@
       "desktop": null,
       "feature": "home.crash_logs",
       "reason": "Android keeps no ANR trace on some phones, so a watchdog saves where the screen was stuck for the next ANR entry; computers have no ANR reports"
+    },
+    "app/flux/ai/AiDesignPlatform.kt": {
+      "desktop": "pc/src/standins/kotlin/app/flux/ai/AiDesignPlatform.kt",
+      "feature": "ai.design",
+      "reason": "Uses Android Keystore to encrypt the user's opt-in OpenAI API key and calls the Responses API for AI shader generation; no desktop implementation yet."
     }
   }
 }

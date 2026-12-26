@@ -78,7 +78,7 @@ internal object AiDesignKeyStore {
 
 internal object AiDesignClient {
     private const val Endpoint = "https://api.openai.com/v1/responses"
-    private const val Model = "gpt-6.2-sol"
+    private const val Model = "gpt-6.3-astra"
     private const val MaxResponseBytes = 512 * 1024
     private const val MaxShaderBytes = 12 * 1024
 
