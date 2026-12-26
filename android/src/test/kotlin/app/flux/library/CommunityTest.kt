@@ -37,6 +37,22 @@ class CommunityTest {
         }
     }
 
+    @Test fun acceptsTheExistingCommunityRepositoryFormat() {
+        val parsed = parseCommunityIndex(
+            """
+            {"format":"absentmotion-community","version":2,"items":[
+              {"kind":"effect","name":"test-pack","file":"effects/test-pack/test-pack.abmfx","bytes":42,"sha256":"$shaA"}
+            ]}
+            """.trimIndent(),
+            80,
+        )
+
+        assertFalse(parsed.tooNew)
+        assertEquals("test-pack", parsed.items.single().name)
+        assertTrue(COMMUNITY_RAW.endsWith("/AbsentMotion-Community/main/"))
+        assertTrue(CommunitySource.allows(URI.create("${COMMUNITY_RAW}index.json"), first = true))
+    }
+
     @Test fun releaseDownloadsTrustOnlyTheUpdatersAssetHostsAfterRedirect() {
         for (host in listOf("objects.githubusercontent.com", "release-assets.githubusercontent.com")) {
             val target = URI("https://$host/asset?ticket=123")

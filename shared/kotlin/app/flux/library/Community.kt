@@ -38,8 +38,11 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import app.flux.ui.editor.matchesSearch
 
-private val COMMUNITY_OWNER = HOME_PAGE.removePrefix("https://github.com/").substringBefore('/')
-val COMMUNITY_RAW = "https://raw.githubusercontent.com/$COMMUNITY_OWNER/FLUX-Community/main/"
+// The community catalog is hosted separately from the FLUX app repository.
+// Keep this endpoint explicit: the historical catalog repository has not been renamed.
+internal const val COMMUNITY_REPOSITORY = "Comett1225/AbsentMotion-Community"
+private val COMMUNITY_OWNER = COMMUNITY_REPOSITORY.substringBefore('/')
+val COMMUNITY_RAW = "https://raw.githubusercontent.com/$COMMUNITY_REPOSITORY/main/"
 
 private const val INDEX_MAX_BYTES = 4L shl 20
 private const val THUMB_MAX_BYTES = 4L shl 20
@@ -68,7 +71,7 @@ private val PATH_REGEX = Regex("^[A-Za-z0-9._/-]+$")
 
 internal object CommunitySource : UpdateSource {
     private const val HOST = "raw.githubusercontent.com"
-    private val PREFIX = "/${COMMUNITY_OWNER.lowercase(Locale.ROOT)}/flux-community/main/"
+    private val PREFIX = "/${COMMUNITY_REPOSITORY.lowercase(Locale.ROOT)}/main/"
 
     override val releases: String = COMMUNITY_RAW
 
@@ -303,7 +306,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
     val root = JSONObject(text)
     val format = root.optString("format", "")
     val version = root.optInt("version", -1)
-    if (format != "flux-community" || version != 2) {
+    if (format !in setOf("flux-community", "absentmotion-community") || version != 2) {
         return CommunityIndex(emptyList(), tooNew = true)
     }
     val arr = root.optJSONArray("items") ?: return CommunityIndex(emptyList())
