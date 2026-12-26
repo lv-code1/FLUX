@@ -13,7 +13,7 @@ class UpdateSourceTest {
     @Test fun onlyTheReleaseListAndReleaseFilesOfThisRepositoryMayStartARequest() {
         assertTrue(GitHubSource.allows(URI(GitHubSource.releases), first = true))
         assertTrue(GitHubSource.allows(URI(asset), first = true))
-        assertFalse(GitHubSource.allows(URI("$HOME_PAGE/releases/download/v4.1.3/FLUX-4.1.3-foss.apk"), first = true))
+        assertFalse(GitHubSource.allows(URI("https://github.com/Comett1225/AbsentMotion/releases/download/v4.1.3/FLUX-4.1.3-foss.apk"), first = true))
         assertFalse(GitHubSource.allows(URI(asset.replace("https://", "http://")), first = true))
         assertFalse(GitHubSource.allows(URI("https://github.com/someone/FLUX/releases/download/v4.1.3/a.apk"), first = true))
         assertFalse(GitHubSource.allows(URI(asset.replace("https://github.com/", "https://github.com:8443/")), first = true))

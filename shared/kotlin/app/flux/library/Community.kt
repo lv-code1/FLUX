@@ -37,8 +37,6 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import app.flux.ui.editor.matchesSearch
 
-// The community catalog is hosted separately from the FLUX app repository.
-// Keep this endpoint explicit: the historical catalog repository has not been renamed.
 internal const val COMMUNITY_REPOSITORY = "Comett1225/AbsentMotion-Community"
 val COMMUNITY_RAW = "https://raw.githubusercontent.com/$COMMUNITY_REPOSITORY/main/"
 

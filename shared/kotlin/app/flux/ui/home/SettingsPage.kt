@@ -146,7 +146,6 @@ internal fun SettingsPage(settings: AppSettings, onRestored: () -> Unit, onClose
     }
     app.flux.ui.editor.panels.NativeOverlayLayer {
         Box(Modifier.fillMaxSize()) {
-            // Keep the backdrop source separate from the glass controls that sample it.
             Box(Modifier.fillMaxSize().background(Am.HomeBg).clickable(interactionSource = null, indication = null) {}.systemBarsPadding().layerBackdrop(controlBackdrop))
             androidx.compose.runtime.CompositionLocalProvider(LocalSettingsControlBackdrop provides controlBackdrop, LocalSettingsBubble provides true) {
                 Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
