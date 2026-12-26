@@ -19,14 +19,15 @@
   <a href="https://t.me/fluxmotion1"><img alt="Contact" src="https://img.shields.io/badge/Telegram-%40fluxmotion1-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <a href="https://t.me/fluxmotion1"><img alt="FLUX channel" src="https://img.shields.io/badge/FLUX-%40fluxmotion1-00FFA8?style=for-the-badge&logo=telegram&logoColor=white"></a>
   <br>
-  <sub>Contact: @visualerrors · Project channel: @fluxmotion1</sub>
+  <sub>Telegram channel: @fluxmotion1</sub>
 </p>
 
-FLUX is a rebranded build based on AbsentMotion, a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
-editor for Android phones, tablets
+FLUX is a free, open-source motion graphics, animation and video editor for Android phones and tablets,
+Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Core editing works on your device and
+is available offline. The core editor remains free; optional future AI services and additional effect packs
+may be paid to fund ongoing development.
 
-Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion. and Chromebooks, iPhone and iPad, and Mac, Windows and Linux computers. Everything runs on your device and it works without
-an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
+Based on AbsentMotion by the AbsentMotion authors, https://github.com/Comett1225/AbsentMotion.
 
 ## What it does
 
@@ -145,7 +146,7 @@ English, Indonesian, Hindi, Portuguese (Brazil), Spanish (Latin America), Spanis
 
 ## Offline use
 
-AbsentMotion works fully offline and nothing in it depends on the internet. It only goes online for optional things you choose: the font library (you can also add your own fonts), downloading the background removal and captions models, checking for updates, and the Video Downloader.
+FLUX's core editor works offline. Optional features that you choose, such as the font library, downloading background-removal and captions models, checking for updates and the Video Downloader, need an internet connection. It only goes online for optional things you choose: the font library (you can also add your own fonts), downloading the background removal and captions models, checking for updates, and the Video Downloader.
 
 ## Requirements
 
@@ -215,7 +216,7 @@ This copies the app to `~/.local/opt/absentmotion` and adds a menu entry, the ic
 command `absentmotion` (in `~/.local/bin`). Remove it with `~/.local/opt/absentmotion/install.sh --uninstall`; your projects
 stay. The app updates itself from **Settings** > **Updates** > **Install and restart**; or unpack the new version and run its `install.sh` again. An AppImage also replaces itself in place when its folder is writable.
 
-Almost every desktop already has the libraries AbsentMotion needs. If it does not start, install them:
+Almost every desktop already has the libraries FLUX needs. If it does not start, install them:
 
 - Arch, Manjaro, EndeavourOS: `sudo pacman -S --needed alsa-lib fontconfig freetype2 libglvnd libx11 libxext libxi libxrender libxtst zlib`
 - Fedora: `sudo dnf install alsa-lib fontconfig freetype libglvnd-glx libX11 libXext libXi libXrender libXtst zlib`
@@ -223,20 +224,20 @@ Almost every desktop already has the libraries AbsentMotion needs. If it does no
 - Debian, Ubuntu, Mint: `sudo apt install libasound2 libfontconfig1 libfreetype6 libgl1 libx11-6 libxext6 libxi6 libxrender1 libxtst6 zlib1g` (on Ubuntu 24.04 and later and Mint 22, write `libasound2t64` instead of `libasound2`)
 
 Optional, for speed: a Vulkan driver for your graphics card (Mesa's, or NVIDIA's own driver) makes previews and exports
-faster; without one AbsentMotion draws on the processor. A VA-API driver (Intel: `intel-media-driver`, AMD: Mesa's VA-API
+faster; without one FLUX draws on the processor. A VA-API driver (Intel: `intel-media-driver`, AMD: Mesa's VA-API
 driver) lets it decode and export video on the graphics card. Sound plays through ALSA, PulseAudio or PipeWire.
 
 On another chip or an older system, build it from source ([`docs/BUILD.md`](docs/BUILD.md), section 9).
 
 **If something goes wrong**
 
-- *The window is blank or grey on Wayland.* AbsentMotion runs through XWayland, which GNOME, KDE Plasma and most Wayland
+- *The window is blank or grey on Wayland.* FLUX runs through XWayland, which GNOME, KDE Plasma and most Wayland
   desktops start by themselves; install `xwayland` if yours does not. On tiling window managers (sway, Hyprland, i3) the
   menu entry and the `absentmotion` command already set `_JAVA_AWT_WM_NONREPARENTING=1`; set it yourself if you start
   `bin/AbsentMotion` directly.
-- *Everything is too small or too big.* AbsentMotion follows `GDK_SCALE` and your desktop's `Xft.dpi` font setting. To pick
+- *Everything is too small or too big.* FLUX follows `GDK_SCALE` and your desktop's `Xft.dpi` font setting. To pick
   a size yourself: `JAVA_TOOL_OPTIONS=-Dsun.java2d.uiScale=1.5 absentmotion`.
-- *Previews are slow, or AbsentMotion says the graphics card could not be used.* Install or update the Vulkan driver
+- *Previews are slow, or FLUX says the graphics card could not be used.* Install or update the Vulkan driver
   (`vulkaninfo --summary` shows whether one works). If the graphics driver crashes the app, start it with
   `AM_SOFTWARE_RENDER=1 absentmotion` to draw on the processor.
 - *Exports say they use the software encoder.* Install the VA-API driver; `vainfo` should list `VAEntrypointEncSlice`. With
@@ -251,13 +252,13 @@ On another chip or an older system, build it from source ([`docs/BUILD.md`](docs
 
 - **6.0:** the iPhone and iPad app rewritten natively in Swift on top of the shared C++ engine, a 16-bit or 24-bit choice for FLAC audio export, voiceover recording while the video plays, loudness normalisation on export, more physics effects, proxy files for 4K editing, a pre-render that updates itself after changes, and a documented Tools API.
 
-## Updates to AbsentMotion
+## Updates to FLUX
 
 There will be weekly updates at minimum, whether it's bug patches, improvement to the engine or new features.
 
 ## Limits / Problems
 
-AbsentMotion is a young project. Please know these before you rely on it:
+FLUX is a young project. Please know these before you rely on it:
 
 - **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [Telegram contact](https://t.me/fluxmotion1) instead.
 - **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/lv-code1/FLUX/issues), the [Telegram contact](https://t.me/fluxmotion1) or the [Telegram contact](https://t.me/fluxmotion1). Check the [roadmap](https://t.me/fluxmotion1) before suggesting something, it might already be planned.
@@ -266,11 +267,11 @@ AbsentMotion is a young project. Please know these before you rely on it:
 
 Why did I decide to create this when Alight Motion and CapCut already exist? Just in general I see those companies, specifically Alight Motion as very predatory towards their user base. Shoving ads into your face when you open or press any button for an editor is not something that should happen. Especially not an editor as good as Alight Motion. After, comes the subscriptions on both the CapCut side, and the Alight Motion, offering 'amazing features' if you pay a monthly or sometimes weekly fee. What happens when you can't pay any more or forget to pay, or you're unable to restore your subscription? your project is locked and you can't export it with those PREMIUM features. I do understand that only CapCut has some right to making a subscription as a lot of effects send your videos or images to their servers to process from there quicker, though Alight Motion has no excuse for doing this for some basic features, and even screen resolutions. Why spend money, or watch hundreds of ads, or be in pain from not being able to use a feature on those other platforms, when you're able to download an editor for mobile that contains NONE of those things. 
 
-Everything in this app is completely free, you will pay for NOTHING. You will have NO trackers, NO ads, no subscriptions, NO cloud services or anything. I might add a feature to let you add it to your own cloud storage system of your choice in the future, but for now It's kept just like this.
+The core editor and its existing tools remain free, with no ads or trackers. Optional AI services and additional effect packs may be paid; their costs will be shown before purchase. The goal is to fund ongoing development without locking users out of their projects or basic editing.
 
 ## File compatibility
 
-AbsentMotion can open scene XML files and `.amproj` packages exported from Alight Motion, and it exports scene XML in the same format. Effects that AbsentMotion does not include are kept in the file and are not drawn. AbsentMotion saves its own packages as `.absproj`. It also imports Adobe Animate `.fla` files from Flash CS5 and later. AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by Adobe, Alight Creative, Alight Motion, ByteDance or CapCut. Adobe Animate, Alight Motion and CapCut are trademarks of their owners. [Alight Motion compatibility](docs/ALIGHT_COMPATIBILITY.md) lists every Alight effect and how it comes across.
+FLUX can open scene XML files and `.amproj` packages exported from Alight Motion, and it exports scene XML in the same format. Effects that FLUX does not include are kept in the file and are not drawn. FLUX saves its own packages as `.absproj`. It also imports Adobe Animate `.fla` files from Flash CS5 and later. FLUX is an independent project. It is not affiliated with, endorsed by or sponsored by Adobe, Alight Creative, Alight Motion, ByteDance or CapCut. Adobe Animate, Alight Motion and CapCut are trademarks of their owners. [Alight Motion compatibility](docs/ALIGHT_COMPATIBILITY.md) lists every Alight effect and how it comes across.
 
 ## Building
 
