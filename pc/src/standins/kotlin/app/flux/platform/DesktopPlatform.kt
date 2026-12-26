@@ -264,6 +264,7 @@ object PlatformFeatures {
     const val desktop = true
     const val desktopAi = true
     const val ai = true
+    const val aiDesign = false
     val aiFaces = app.flux.desk.DeskOs.mac
     val dragPastEdge = app.flux.desk.DeskOs.mac || app.flux.desk.DeskOs.windows || app.flux.desk.DeskOs.x11
     const val timelineSideButtons = true

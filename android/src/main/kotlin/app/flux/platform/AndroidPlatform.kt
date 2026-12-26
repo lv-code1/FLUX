@@ -322,6 +322,7 @@ object PlatformFeatures {
     const val desktop = false
     const val desktopAi = false
     const val ai = true
+    const val aiDesign = true
     const val aiFaces = true
     const val dragPastEdge = false
     const val timelineSideButtons = false

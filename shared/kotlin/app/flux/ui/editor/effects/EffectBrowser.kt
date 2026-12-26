@@ -282,6 +282,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val officialGroups = remember(officialPacks) { officialPackGroups(officialPacks) }
     var searching by remember { mutableStateOf(false) }
     var helpPage by remember { mutableStateOf<String?>(null) }
+    var aiDesignerOpen by remember { mutableStateOf(false) }
     var captionClip by remember { mutableStateOf<Long?>(null) }
     var query by remember { mutableStateOf("") }
     var detail by remember { mutableStateOf(state.effectDetail?.let(catalog::find)) }
@@ -675,6 +676,9 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                 ) {
                     item(key = "ai-smart-timeline") { SmartTimelineTile(state) }
                 }
+                if (PlatformFeatures.aiDesign && !searching && category == "ai") {
+                    item(key = "ai-design-studio") { AiDesignerTile { aiDesignerOpen = true } }
+                }
                 items(actions, key = { "ai-${it.name}" }) { action -> AiTile(action, layer, ai) }
                 items(results, key = { it.shortcut ?: it.id }) { effect ->
                     EffectTile(catalog, effect, 100f, { if (effect in byPreset) detail = effect else pick(effect) }, { detail = effect }, effect.id in favourites,
@@ -804,6 +808,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     AiRemoveDialog(ai, state.scene)
     AiEnhanceDialog(ai, state.scene) { catalog.find(QUICK_SHARPEN)?.let(::pick) }
     AiProgressDialog(ai)
+    if (aiDesignerOpen) AiDesignerDialog(LocalAddedEffectImport.current) { aiDesignerOpen = false }
     captionClip?.let { id -> CaptionsSheet(state, clipId = id) { captionClip = null; close() } }
 }
 

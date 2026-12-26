@@ -3676,4 +3676,22 @@
     <string name="ai_smart_timeline_note">Ключевые кадры подстроятся под новую длительность. Всё действие можно отменить одним нажатием.</string>
     <string name="ai_smart_timeline_apply">Расставить таймлайн</string>
 
+    <string name="ai_design_title">Конструктор эффектов FLUX AI</string>
+    <string name="ai_design_subtitle">Опиши эффект — FLUX создаст шейдер и покажет предпросмотр перед добавлением.</string>
+    <string name="ai_design_prompt_label">Опиши эффект</string>
+    <string name="ai_design_prompt_hint">Например: мягкое фиолетовое неоновое свечение с движущимися частицами.</string>
+    <string name="ai_design_api_key">Ключ API OpenAI</string>
+    <string name="ai_design_api_key_hint">Вставь свой API-ключ</string>
+    <string name="ai_design_key_saved">API-ключ зашифрован и сохранён на этом устройстве.</string>
+    <string name="ai_design_key_note">Запросы отправляются напрямую в OpenAI и оплачиваются по тарифам твоего API-аккаунта. Не передавай ключ другим.</string>
+    <string name="ai_design_key_save">Сохранить ключ</string>
+    <string name="ai_design_key_remove">Удалить ключ</string>
+    <string name="ai_design_generate">Создать эффект</string>
+    <string name="ai_design_generating">Создаём эффект…</string>
+    <string name="ai_design_tile">AI-конструктор</string>
+    <string name="ai_design_tile_hint">Создание эффекта по описанию</string>
+    <string name="ai_design_invalid">Не удалось проверить созданный эффект. Попробуй упростить описание.</string>
+    <string name="ai_design_no_key">Сначала добавь API-ключ OpenAI.</string>
+    <string name="ai_design_prompt_required">Сначала опиши эффект.</string>
+
 </resources>
