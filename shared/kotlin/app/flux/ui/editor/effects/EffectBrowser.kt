@@ -256,6 +256,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val ai = remember(state, context, scope) { AiTools(context.applicationContext, state, scope) }
+    val offlineEffectImporter = LocalAddedEffectImport.current
     val history = remember { context.getSharedPreferences("effects", 0) }
     var recent by remember { mutableStateOf(history.getString("recent", "")!!.split('|').filter { it.isNotEmpty() }) }
     var favourites by remember { mutableStateOf(history.getStringSet("favourites", emptySet())!!.toSet()) }
@@ -674,7 +675,7 @@ private fun BrowserBody(state: EditorState, pickFile: () -> Unit) {
                     )
                 ) {
                     if (category == "ai" && !searching) {
-                        LocalAddedEffectImport.current?.let { importer ->
+                        offlineEffectImporter?.let { importer ->
                             item(key = "ai-offline-designer") { AiDesignerOfflineTile(importer) }
                         }
                     }

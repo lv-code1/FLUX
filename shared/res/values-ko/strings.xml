@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">타임라인을 배치하기 전에 재생을 일시 정지하세요.</string>
     <string name="ai_smart_timeline_note">각 레이어에 맞춰 키프레임도 조정됩니다. 전체 변경을 한 번에 실행 취소할 수 있습니다.</string>
     <string name="ai_smart_timeline_apply">타임라인 배치</string>
+    <string name="ai_offline_designer_title">AI Effects · 오프라인</string>
+    <string name="ai_offline_designer_description">흔들림, 글리치, 네온 글로우, VHS 느낌 또는 색 보정을 설명하세요. FLUX가 이 기기에서 호환되는 효과를 만들고 가져오기 전에 검사합니다.</string>
+    <string name="ai_offline_designer_prompt">예: 편집 영상 같은 강한 카메라 흔들림, 부드러운 글리치가 있는 RGB 분리, 네온 글로우, 레트로 VHS 스캔라인…</string>
+    <string name="ai_offline_designer_examples">흔들림, 글리치, 색상 분리, 글로우, VHS 및 시네마틱 색상 요청을 이해합니다.</string>
+    <string name="ai_offline_designer_privacy">오프라인으로 작동합니다. OpenAI 키, 계정, 구독 또는 프롬프트 업로드가 필요하지 않습니다.</string>
+    <string name="ai_offline_designer_generating">효과를 만들고 검사하는 중…</string>
+    <string name="ai_offline_designer_generate">효과 만들기</string>
+    <string name="ai_offline_designer_failed">이 효과를 만들 수 없습니다.</string>
+    <string name="ai_offline_designer_hint">오프라인으로 효과 만들기</string>
 </resources>

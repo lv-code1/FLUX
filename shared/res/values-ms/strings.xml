@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">Jeda main balik sebelum menyusun garis masa.</string>
     <string name="ai_smart_timeline_note">Bingkai utama akan dilaraskan bersama setiap lapisan. Seluruh perubahan boleh dibuat asal sekali gus.</string>
     <string name="ai_smart_timeline_apply">Susun garis masa</string>
+    <string name="ai_offline_designer_title">AI Effects · Luar talian</string>
+    <string name="ai_offline_designer_description">Terangkan shake, glitch, cahaya neon, gaya VHS atau gred warna. FLUX menghasilkan kesan yang serasi pada peranti ini dan menyemaknya sebelum diimport.</string>
+    <string name="ai_offline_designer_prompt">Contoh: kamera bergegar kuat seperti edit, RGB split dengan glitch lembut, cahaya neon, garisan VHS retro…</string>
+    <string name="ai_offline_designer_examples">Memahami arahan untuk shake, glitch, pemisahan kromatik, glow, VHS dan warna sinematik.</string>
+    <string name="ai_offline_designer_privacy">Berfungsi luar talian. Tiada kunci OpenAI, akaun, langganan atau muat naik prompt.</string>
+    <string name="ai_offline_designer_generating">Sedang membina dan mengesahkan kesan…</string>
+    <string name="ai_offline_designer_generate">Cipta kesan</string>
+    <string name="ai_offline_designer_failed">Kesan ini tidak dapat dicipta.</string>
+    <string name="ai_offline_designer_hint">Cipta kesan luar talian</string>
 </resources>

@@ -130,11 +130,6 @@ private fun AiDesignerOfflineDialog(importer: AddedEffectImport, dismiss: () -> 
     )
 }
 
-/**
- * Offline-first baseline: natural-language keywords select one of several reviewed
- * SKSL recipes. No prompt leaves the device. This is deterministic composition,
- * not a trained neural network.
- */
 internal object OfflineEffectDesigner {
     private data class Param(val id: String, val label: String, val value: Double, val min: Double, val max: Double, val step: Double = 0.01)
     private data class Recipe(val name: String, val category: String, val params: List<Param>, val shader: String)

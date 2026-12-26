@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">टाइमलाइन व्यवस्थित करने से पहले प्लेबैक रोकें।</string>
     <string name="ai_smart_timeline_note">हर लेयर के साथ कीफ़्रेम भी समायोजित होंगे। पूरा बदलाव एक बार में Undo किया जा सकता है।</string>
     <string name="ai_smart_timeline_apply">टाइमलाइन व्यवस्थित करें</string>
+    <string name="ai_offline_designer_title">AI Effects · ऑफ़लाइन</string>
+    <string name="ai_offline_designer_description">शेक, ग्लिच, नियोन ग्लो, VHS लुक या कलर ग्रेड का वर्णन करें। FLUX इस डिवाइस पर संगत इफ़ेक्ट बनाकर इम्पोर्ट से पहले जाँचता है।</string>
+    <string name="ai_offline_designer_prompt">उदाहरण: एडिट जैसा तेज़ कैमरा शेक, हल्के ग्लिच के साथ RGB स्प्लिट, नियोन ग्लो, पुराने VHS स्कैनलाइन…</string>
+    <string name="ai_offline_designer_examples">शेक, ग्लिच, क्रोमैटिक स्प्लिट, ग्लो, VHS और सिनेमैटिक रंग के अनुरोध समझता है।</string>
+    <string name="ai_offline_designer_privacy">ऑफ़लाइन काम करता है। OpenAI key, अकाउंट, सब्सक्रिप्शन या प्रॉम्प्ट अपलोड की ज़रूरत नहीं।</string>
+    <string name="ai_offline_designer_generating">इफ़ेक्ट बनाया और जाँचा जा रहा है…</string>
+    <string name="ai_offline_designer_generate">इफ़ेक्ट बनाएँ</string>
+    <string name="ai_offline_designer_failed">यह इफ़ेक्ट नहीं बनाया जा सका।</string>
+    <string name="ai_offline_designer_hint">ऑफ़लाइन इफ़ेक्ट बनाएँ</string>
 </resources>

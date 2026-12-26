@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">I-pause ang playback bago ayusin ang timeline.</string>
     <string name="ai_smart_timeline_note">Aayusin ang mga keyframe kasabay ng bawat layer. Maaaring i-undo ang buong pagbabago sa isang beses.</string>
     <string name="ai_smart_timeline_apply">Ayusin ang timeline</string>
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Ilarawan ang shake, glitch, neon glow, VHS look, o color grade. Gumagawa ang FLUX ng compatible na effect sa device at sinusuri ito bago i-import.</string>
+    <string name="ai_offline_designer_prompt">Halimbawa: malakas na camera shake na parang edit, RGB split na may banayad na glitch, neon glow, retro VHS scanlines…</string>
+    <string name="ai_offline_designer_examples">Nauunawaan ang mga prompt para sa shake, glitch, color split, glow, VHS, at cinematic color.</string>
+    <string name="ai_offline_designer_privacy">Gumagana offline. Walang OpenAI key, account, subscription, o pag-upload ng prompt.</string>
+    <string name="ai_offline_designer_generating">Ginagawa at sinusuri ang effect…</string>
+    <string name="ai_offline_designer_generate">Gumawa ng effect</string>
+    <string name="ai_offline_designer_failed">Hindi nagawa ang effect na ito.</string>
+    <string name="ai_offline_designer_hint">Gumawa ng effects offline</string>
 </resources>

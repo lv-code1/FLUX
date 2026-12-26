@@ -3629,4 +3629,13 @@
     <string name="ai_smart_timeline_pause">Pause a reprodução antes de organizar a linha do tempo.</string>
     <string name="ai_smart_timeline_note">Os quadros-chave serão ajustados com cada camada. Toda a alteração pode ser desfeita de uma só vez.</string>
     <string name="ai_smart_timeline_apply">Organizar linha do tempo</string>
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Descreva um shake, glitch, brilho neon, visual VHS ou gradação de cor. O FLUX cria um efeito compatível no dispositivo e o verifica antes de importar.</string>
+    <string name="ai_offline_designer_prompt">Exemplo: shake de câmera forte como em um edit, RGB split com glitch suave, brilho neon, linhas VHS retrô…</string>
+    <string name="ai_offline_designer_examples">Entende pedidos de shake, glitch, separação cromática, glow, VHS e cores cinematográficas.</string>
+    <string name="ai_offline_designer_privacy">Funciona offline. Sem chave da OpenAI, conta, assinatura ou envio do prompt.</string>
+    <string name="ai_offline_designer_generating">Criando e validando o efeito…</string>
+    <string name="ai_offline_designer_generate">Criar efeito</string>
+    <string name="ai_offline_designer_failed">Não foi possível criar este efeito.</string>
+    <string name="ai_offline_designer_hint">Crie efeitos offline</string>
 </resources>

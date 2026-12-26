@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">ٹائم لائن ترتیب دینے سے پہلے پلے بیک روک دیں۔</string>
     <string name="ai_smart_timeline_note">کی فریم ہر پرت کے ساتھ دوبارہ وقت کے مطابق ہوں گے۔ پوری تبدیلی ایک بار میں واپس کی جا سکتی ہے۔</string>
     <string name="ai_smart_timeline_apply">ٹائم لائن ترتیب دیں</string>
+    <string name="ai_offline_designer_title">AI Effects · آف لائن</string>
+    <string name="ai_offline_designer_description">کیمرہ شیک، گلیچ، نیون گلو، VHS انداز یا رنگوں کی درجہ بندی بیان کریں۔ FLUX اسی ڈیوائس پر مطابقت رکھنے والا ایفیکٹ بناتا اور درآمد سے پہلے جانچتا ہے۔</string>
+    <string name="ai_offline_designer_prompt">مثال: ایڈٹ جیسا تیز کیمرہ شیک، ہلکے گلیچ کے ساتھ RGB اسپلٹ، نیون گلو، پرانی VHS اسکین لائنز…</string>
+    <string name="ai_offline_designer_examples">شیک، گلیچ، رنگوں کی علیحدگی، گلو، VHS اور فلمی رنگوں کی درخواستیں سمجھتا ہے۔</string>
+    <string name="ai_offline_designer_privacy">آف لائن کام کرتا ہے۔ OpenAI key، اکاؤنٹ، سبسکرپشن یا پرامپٹ اپ لوڈ کی ضرورت نہیں۔</string>
+    <string name="ai_offline_designer_generating">ایفیکٹ بنایا اور جانچا جا رہا ہے…</string>
+    <string name="ai_offline_designer_generate">ایفیکٹ بنائیں</string>
+    <string name="ai_offline_designer_failed">یہ ایفیکٹ نہیں بنایا جا سکا۔</string>
+    <string name="ai_offline_designer_hint">آف لائن ایفیکٹس بنائیں</string>
 </resources>

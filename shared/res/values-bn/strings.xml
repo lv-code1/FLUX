@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">টাইমলাইন সাজানোর আগে প্লেব্যাক থামান।</string>
     <string name="ai_smart_timeline_note">প্রতিটি স্তরের সঙ্গে কীফ্রেমের সময়ও বদলাবে। পুরো কাজ একবারে আনডু করা যাবে।</string>
     <string name="ai_smart_timeline_apply">টাইমলাইন সাজান</string>
+    <string name="ai_offline_designer_title">AI Effects · অফলাইন</string>
+    <string name="ai_offline_designer_description">শেক, গ্লিচ, নিয়ন গ্লো, VHS লুক বা কালার গ্রেডের বর্ণনা দিন। FLUX এই ডিভাইসেই সামঞ্জস্যপূর্ণ ইফেক্ট তৈরি করে এবং ইমপোর্টের আগে পরীক্ষা করে।</string>
+    <string name="ai_offline_designer_prompt">উদাহরণ: এডিটের মতো জোরালো ক্যামেরা শেক, নরম গ্লিচসহ RGB স্প্লিট, নিয়ন গ্লো, রেট্রো VHS স্ক্যানলাইন…</string>
+    <string name="ai_offline_designer_examples">শেক, গ্লিচ, ক্রোম্যাটিক স্প্লিট, গ্লো, VHS ও সিনেমাটিক রঙের অনুরোধ বোঝে।</string>
+    <string name="ai_offline_designer_privacy">অফলাইনে কাজ করে। OpenAI কী, অ্যাকাউন্ট, সাবস্ক্রিপশন বা প্রম্পট আপলোডের দরকার নেই।</string>
+    <string name="ai_offline_designer_generating">ইফেক্ট তৈরি ও যাচাই হচ্ছে…</string>
+    <string name="ai_offline_designer_generate">ইফেক্ট তৈরি করুন</string>
+    <string name="ai_offline_designer_failed">এই ইফেক্ট তৈরি করা যায়নি।</string>
+    <string name="ai_offline_designer_hint">অফলাইনে ইফেক্ট তৈরি করুন</string>
 </resources>

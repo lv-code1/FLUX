@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">Jeda pemutaran sebelum menyusun timeline.</string>
     <string name="ai_smart_timeline_note">Keyframe akan disesuaikan bersama setiap lapisan. Seluruh perubahan dapat dibatalkan sekaligus.</string>
     <string name="ai_smart_timeline_apply">Susun timeline</string>
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Jelaskan efek shake, glitch, cahaya neon, tampilan VHS, atau gradasi warna. FLUX membuat efek yang kompatibel di perangkat ini dan memeriksanya sebelum diimpor.</string>
+    <string name="ai_offline_designer_prompt">Contoh: shake kamera kuat seperti edit video, RGB split dengan glitch lembut, cahaya neon, garis VHS retro…</string>
+    <string name="ai_offline_designer_examples">Memahami permintaan tentang shake, glitch, pemisahan warna, glow, VHS, dan warna sinematik.</string>
+    <string name="ai_offline_designer_privacy">Berjalan offline. Tanpa kunci OpenAI, akun, langganan, atau pengiriman prompt.</string>
+    <string name="ai_offline_designer_generating">Membuat dan memvalidasi efek…</string>
+    <string name="ai_offline_designer_generate">Buat efek</string>
+    <string name="ai_offline_designer_failed">Efek ini tidak dapat dibuat.</string>
+    <string name="ai_offline_designer_hint">Buat efek secara offline</string>
 </resources>

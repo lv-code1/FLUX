@@ -26,6 +26,7 @@ import app.flux.R
 import app.flux.editor.EditorState
 import app.flux.ui.AppDialog
 import app.flux.ui.editor.AiEditPlanner
+import app.flux.ui.editor.SmartTimelinePlanner
 import app.flux.ui.home.DialogPill
 import app.flux.ui.theme.Am
 import app.flux.ui.theme.TilePress

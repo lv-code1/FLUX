@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">排列時間軸前請先暫停播放。</string>
     <string name="ai_smart_timeline_note">關鍵影格會隨每個圖層一起調整。整個操作可以一次復原。</string>
     <string name="ai_smart_timeline_apply">排列時間軸</string>
+    <string name="ai_offline_designer_title">AI Effects · 離線</string>
+    <string name="ai_offline_designer_description">描述震動、故障效果、霓虹光暈、VHS 風格或色彩分級。FLUX 會在此裝置上建立相容的效果，並在匯入前進行檢查。</string>
+    <string name="ai_offline_designer_prompt">例如：像剪輯影片一樣強烈的鏡頭震動、柔和故障效果搭配 RGB 分離、霓虹光暈、復古 VHS 掃描線…</string>
+    <string name="ai_offline_designer_examples">可理解震動、故障效果、色彩分離、光暈、VHS 與電影感色彩等需求。</string>
+    <string name="ai_offline_designer_privacy">可離線使用，不需要 OpenAI 金鑰、帳號、訂閱，也不會上傳提示詞。</string>
+    <string name="ai_offline_designer_generating">正在建立並驗證效果…</string>
+    <string name="ai_offline_designer_generate">建立效果</string>
+    <string name="ai_offline_designer_failed">無法建立此效果。</string>
+    <string name="ai_offline_designer_hint">離線建立效果</string>
 </resources>

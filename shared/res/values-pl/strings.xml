@@ -3674,4 +3674,13 @@
     <string name="ai_smart_timeline_pause">Wstrzymaj odtwarzanie przed uporządkowaniem osi czasu.</string>
     <string name="ai_smart_timeline_note">Klatki kluczowe zostaną dopasowane do każdej warstwy. Całą zmianę można cofnąć jednym krokiem.</string>
     <string name="ai_smart_timeline_apply">Uporządkuj oś czasu</string>
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Opisz wstrząs, glitch, neonową poświatę, styl VHS lub korekcję kolorów. FLUX tworzy zgodny efekt na tym urządzeniu i sprawdza go przed importem.</string>
+    <string name="ai_offline_designer_prompt">Przykład: mocny shake kamery jak w edicie, RGB split z delikatnym glitchem, neonowa poświata, retro linie VHS…</string>
+    <string name="ai_offline_designer_examples">Rozumie polecenia dotyczące shake, glitch, rozdzielenia kolorów, glow, VHS i filmowej kolorystyki.</string>
+    <string name="ai_offline_designer_privacy">Działa offline. Bez klucza OpenAI, konta, subskrypcji i wysyłania promptu.</string>
+    <string name="ai_offline_designer_generating">Tworzenie i sprawdzanie efektu…</string>
+    <string name="ai_offline_designer_generate">Utwórz efekt</string>
+    <string name="ai_offline_designer_failed">Nie udało się utworzyć tego efektu.</string>
+    <string name="ai_offline_designer_hint">Twórz efekty offline</string>
 </resources>

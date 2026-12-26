@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">หยุดเล่นชั่วคราวก่อนจัดไทม์ไลน์</string>
     <string name="ai_smart_timeline_note">คีย์เฟรมจะปรับตามแต่ละเลเยอร์ สามารถเลิกทำการเปลี่ยนแปลงทั้งหมดได้ในครั้งเดียว</string>
     <string name="ai_smart_timeline_apply">จัดไทม์ไลน์</string>
+    <string name="ai_offline_designer_title">AI Effects · ออฟไลน์</string>
+    <string name="ai_offline_designer_description">อธิบายเอฟเฟกต์สั่น กลิตช์ แสงนีออน สไตล์ VHS หรือการปรับสี FLUX จะสร้างเอฟเฟกต์ที่ใช้ร่วมกันได้บนอุปกรณ์และตรวจสอบก่อนนำเข้า</string>
+    <string name="ai_offline_designer_prompt">ตัวอย่าง: กล้องสั่นแรงแบบงานตัดต่อ แยกสี RGB พร้อมกลิตช์เบา ๆ แสงนีออน เส้นสแกน VHS ย้อนยุค…</string>
+    <string name="ai_offline_designer_examples">เข้าใจคำขอเกี่ยวกับการสั่น กลิตช์ การแยกสี แสงเรือง VHS และโทนสีแบบภาพยนตร์</string>
+    <string name="ai_offline_designer_privacy">ทำงานออฟไลน์ ไม่ต้องใช้คีย์ OpenAI บัญชี การสมัครสมาชิก หรืออัปโหลดพรอมป์ต์</string>
+    <string name="ai_offline_designer_generating">กำลังสร้างและตรวจสอบเอฟเฟกต์…</string>
+    <string name="ai_offline_designer_generate">สร้างเอฟเฟกต์</string>
+    <string name="ai_offline_designer_failed">ไม่สามารถสร้างเอฟเฟกต์นี้ได้</string>
+    <string name="ai_offline_designer_hint">สร้างเอฟเฟกต์ออฟไลน์</string>
 </resources>

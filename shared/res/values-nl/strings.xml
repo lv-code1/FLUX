@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">Pauzeer het afspelen voordat je de tijdlijn ordent.</string>
     <string name="ai_smart_timeline_note">Keyframes worden samen met elke laag aangepast. Je kunt de hele wijziging in één keer ongedaan maken.</string>
     <string name="ai_smart_timeline_apply">Tijdlijn ordenen</string>
+    <string name="ai_offline_designer_title">AI Effects · Offline</string>
+    <string name="ai_offline_designer_description">Beschrijf een shake, glitch, neon-gloed, VHS-look of kleurcorrectie. FLUX maakt het compatibele effect op dit apparaat en controleert het vóór import.</string>
+    <string name="ai_offline_designer_prompt">Voorbeeld: sterke camerashake zoals in een edit, RGB-splitsing met subtiele glitch, neon-gloed, retro VHS-scanlijnen…</string>
+    <string name="ai_offline_designer_examples">Begrijpt opdrachten voor shake, glitch, kleursplitsing, glow, VHS en filmische kleuren.</string>
+    <string name="ai_offline_designer_privacy">Werkt offline. Geen OpenAI-sleutel, account, abonnement of upload van de prompt nodig.</string>
+    <string name="ai_offline_designer_generating">Effect maken en controleren…</string>
+    <string name="ai_offline_designer_generate">Effect maken</string>
+    <string name="ai_offline_designer_failed">Dit effect kon niet worden gemaakt.</string>
+    <string name="ai_offline_designer_hint">Offline effecten maken</string>
 </resources>

@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">Zaman çizelgesini düzenlemeden önce oynatmayı duraklatın.</string>
     <string name="ai_smart_timeline_note">Anahtar kareler her katmanla birlikte yeniden zamanlanır. Tüm işlem tek seferde geri alınabilir.</string>
     <string name="ai_smart_timeline_apply">Zaman çizelgesini düzenle</string>
+    <string name="ai_offline_designer_title">AI Effects · Çevrimdışı</string>
+    <string name="ai_offline_designer_description">Sarsıntı, glitch, neon parıltısı, VHS görünümü veya renk düzenlemesini tarif et. FLUX uyumlu efekti bu cihazda oluşturur ve içe aktarmadan önce denetler.</string>
+    <string name="ai_offline_designer_prompt">Örnek: edit tarzı güçlü kamera sarsıntısı, yumuşak glitch ile RGB ayrımı, neon parıltısı, retro VHS tarama çizgileri…</string>
+    <string name="ai_offline_designer_examples">Sarsıntı, glitch, renk ayrımı, glow, VHS ve sinematik renk isteklerini anlar.</string>
+    <string name="ai_offline_designer_privacy">Çevrimdışı çalışır. OpenAI anahtarı, hesap, abonelik veya istem yükleme gerekmez.</string>
+    <string name="ai_offline_designer_generating">Efekt oluşturuluyor ve doğrulanıyor…</string>
+    <string name="ai_offline_designer_generate">Efekt oluştur</string>
+    <string name="ai_offline_designer_failed">Bu efekt oluşturulamadı.</string>
+    <string name="ai_offline_designer_hint">Çevrimdışı efekt oluştur</string>
 </resources>

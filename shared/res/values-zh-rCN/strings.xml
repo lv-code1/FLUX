@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">排列时间线前请暂停播放。</string>
     <string name="ai_smart_timeline_note">关键帧会随每个图层一起调整。整个操作可一次撤销。</string>
     <string name="ai_smart_timeline_apply">排列时间线</string>
+    <string name="ai_offline_designer_title">AI Effects · 离线</string>
+    <string name="ai_offline_designer_description">描述抖动、故障效果、霓虹光晕、VHS 风格或色彩分级。FLUX 会在此设备上创建兼容的效果，并在导入前进行检查。</string>
+    <string name="ai_offline_designer_prompt">例如：像剪辑视频一样强烈的镜头抖动、柔和故障效果搭配 RGB 分离、霓虹光晕、复古 VHS 扫描线…</string>
+    <string name="ai_offline_designer_examples">可理解抖动、故障效果、色彩分离、光晕、VHS 和电影感色彩等需求。</string>
+    <string name="ai_offline_designer_privacy">可离线使用，不需要 OpenAI 密钥、账号、订阅，也不会上传提示词。</string>
+    <string name="ai_offline_designer_generating">正在创建并验证效果…</string>
+    <string name="ai_offline_designer_generate">创建效果</string>
+    <string name="ai_offline_designer_failed">无法创建此效果。</string>
+    <string name="ai_offline_designer_hint">离线创建效果</string>
 </resources>

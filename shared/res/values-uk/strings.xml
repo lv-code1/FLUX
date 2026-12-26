@@ -3674,4 +3674,13 @@
     <string name="ai_smart_timeline_pause">Призупиніть відтворення перед упорядкуванням таймлайна.</string>
     <string name="ai_smart_timeline_note">Ключові кадри буде змінено разом із кожним шаром. Усю дію можна скасувати одним кроком.</string>
     <string name="ai_smart_timeline_apply">Упорядкувати таймлайн</string>
+    <string name="ai_offline_designer_title">AI Effects · Офлайн</string>
+    <string name="ai_offline_designer_description">Опишіть тряску, глітч, неонове сяйво, стиль VHS або корекцію кольору. FLUX створить сумісний ефект на цьому пристрої та перевірить його перед імпортом.</string>
+    <string name="ai_offline_designer_prompt">Приклад: сильна тряска камери як в едіті, RGB-розділення з легким глітчем, неонове сяйво, ретро-лінії VHS…</string>
+    <string name="ai_offline_designer_examples">Розуміє запити про тряску, глітч, розділення кольорів, сяйво, VHS і кінематографічні кольори.</string>
+    <string name="ai_offline_designer_privacy">Працює офлайн. Не потрібні ключ OpenAI, обліковий запис, підписка чи надсилання запиту.</string>
+    <string name="ai_offline_designer_generating">Створення та перевірка ефекту…</string>
+    <string name="ai_offline_designer_generate">Створити ефект</string>
+    <string name="ai_offline_designer_failed">Не вдалося створити цей ефект.</string>
+    <string name="ai_offline_designer_hint">Створювати ефекти офлайн</string>
 </resources>

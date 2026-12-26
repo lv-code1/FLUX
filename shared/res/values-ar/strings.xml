@@ -3764,4 +3764,13 @@
     <string name="ai_smart_timeline_pause">أوقف التشغيل قبل ترتيب المخطط الزمني.</string>
     <string name="ai_smart_timeline_note">ستتم إعادة ضبط الإطارات المفتاحية مع كل طبقة. يمكن التراجع عن العملية مرة واحدة.</string>
     <string name="ai_smart_timeline_apply">رتب المخطط الزمني</string>
+    <string name="ai_offline_designer_title">‏AI Effects · دون اتصال</string>
+    <string name="ai_offline_designer_description">صِف اهتزازًا أو خللًا بصريًا أو توهجًا نيونًا أو مظهر VHS أو تدرّجًا لونيًا. ينشئ FLUX تأثيرًا متوافقًا على الجهاز ويتحقق منه قبل الاستيراد.</string>
+    <string name="ai_offline_designer_prompt">مثال: اهتزاز كاميرا قوي مثل المونتاج، فصل RGB مع خلل خفيف، توهج نيون، خطوط VHS قديمة…</string>
+    <string name="ai_offline_designer_examples">يفهم طلبات الاهتزاز والخلل وفصل الألوان والتوهج وVHS والألوان السينمائية.</string>
+    <string name="ai_offline_designer_privacy">يعمل دون اتصال. لا يحتاج إلى مفتاح OpenAI أو حساب أو اشتراك أو رفع النص.</string>
+    <string name="ai_offline_designer_generating">جارٍ إنشاء التأثير والتحقق منه…</string>
+    <string name="ai_offline_designer_generate">إنشاء تأثير</string>
+    <string name="ai_offline_designer_failed">تعذر إنشاء هذا التأثير.</string>
+    <string name="ai_offline_designer_hint">إنشاء تأثيرات دون اتصال</string>
 </resources>

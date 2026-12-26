@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">Tạm dừng phát trước khi sắp xếp dòng thời gian.</string>
     <string name="ai_smart_timeline_note">Khung hình chính sẽ được căn chỉnh theo từng lớp. Có thể hoàn tác toàn bộ thay đổi chỉ bằng một lần.</string>
     <string name="ai_smart_timeline_apply">Sắp xếp dòng thời gian</string>
+    <string name="ai_offline_designer_title">AI Effects · Ngoại tuyến</string>
+    <string name="ai_offline_designer_description">Mô tả hiệu ứng rung, glitch, phát sáng neon, phong cách VHS hoặc chỉnh màu. FLUX tạo hiệu ứng tương thích ngay trên thiết bị và kiểm tra trước khi nhập.</string>
+    <string name="ai_offline_designer_prompt">Ví dụ: rung camera mạnh kiểu edit, tách RGB kèm glitch nhẹ, phát sáng neon, sọc VHS cổ điển…</string>
+    <string name="ai_offline_designer_examples">Hiểu yêu cầu về rung, glitch, tách màu, glow, VHS và màu điện ảnh.</string>
+    <string name="ai_offline_designer_privacy">Hoạt động ngoại tuyến. Không cần khóa OpenAI, tài khoản, đăng ký hay tải prompt lên mạng.</string>
+    <string name="ai_offline_designer_generating">Đang tạo và kiểm tra hiệu ứng…</string>
+    <string name="ai_offline_designer_generate">Tạo hiệu ứng</string>
+    <string name="ai_offline_designer_failed">Không thể tạo hiệu ứng này.</string>
+    <string name="ai_offline_designer_hint">Tạo hiệu ứng ngoại tuyến</string>
 </resources>

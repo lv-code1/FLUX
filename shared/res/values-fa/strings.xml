@@ -3584,4 +3584,13 @@
     <string name="ai_smart_timeline_pause">پیش از مرتب‌سازی خط زمانی، پخش را متوقف کنید.</string>
     <string name="ai_smart_timeline_note">فریم‌های کلیدی همراه هر لایه تنظیم می‌شوند. کل تغییر با یک بار بازگردانی لغو می‌شود.</string>
     <string name="ai_smart_timeline_apply">مرتب‌سازی خط زمانی</string>
+    <string name="ai_offline_designer_title">‏AI Effects · آفلاین</string>
+    <string name="ai_offline_designer_description">لرزش، گلیچ، درخشش نئونی، ظاهر VHS یا درجه‌بندی رنگ را توصیف کنید. FLUX افکت سازگار را روی همین دستگاه می‌سازد و پیش از وارد کردن بررسی می‌کند.</string>
+    <string name="ai_offline_designer_prompt">نمونه: لرزش شدید دوربین مانند ادیت، جداسازی RGB با گلیچ ملایم، درخشش نئونی، خطوط اسکن VHS قدیمی…</string>
+    <string name="ai_offline_designer_examples">درخواست‌های لرزش، گلیچ، جداسازی رنگ، درخشش، VHS و رنگ سینمایی را می‌فهمد.</string>
+    <string name="ai_offline_designer_privacy">کاملاً آفلاین است. به کلید OpenAI، حساب، اشتراک یا بارگذاری متن نیاز ندارد.</string>
+    <string name="ai_offline_designer_generating">در حال ساخت و بررسی افکت…</string>
+    <string name="ai_offline_designer_generate">ساخت افکت</string>
+    <string name="ai_offline_designer_failed">ساخت این افکت ممکن نشد.</string>
+    <string name="ai_offline_designer_hint">ساخت افکت به‌صورت آفلاین</string>
 </resources>

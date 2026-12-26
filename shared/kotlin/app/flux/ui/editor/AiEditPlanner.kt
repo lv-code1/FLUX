@@ -1,9 +1,5 @@
 package app.flux.ui.editor
 
-/**
- * Offline AI Edit baseline. Explicit durations win; style words map to conservative
- * per-clip timings while the regular timeline remains fully editable.
- */
 internal object AiEditPlanner {
     fun durationMs(prompt: String): Long? {
         SmartTimelinePlanner.durationMs(prompt)?.let { return it }

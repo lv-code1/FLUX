@@ -3539,4 +3539,13 @@
     <string name="ai_smart_timeline_pause">タイムラインを配置する前に再生を一時停止してください。</string>
     <string name="ai_smart_timeline_note">各レイヤーに合わせてキーフレームも調整されます。変更全体を一度に元に戻せます。</string>
     <string name="ai_smart_timeline_apply">タイムラインを配置</string>
+    <string name="ai_offline_designer_title">AI Effects · オフライン</string>
+    <string name="ai_offline_designer_description">シェイク、グリッチ、ネオングロー、VHS風、カラーグレーディングを説明してください。FLUXがこの端末上で互換エフェクトを作成し、読み込み前に検証します。</string>
+    <string name="ai_offline_designer_prompt">例：編集動画のような強いカメラシェイク、控えめなグリッチ付きRGB分離、ネオングロー、レトロなVHSスキャンライン…</string>
+    <string name="ai_offline_designer_examples">シェイク、グリッチ、色分離、グロー、VHS、シネマティックカラーの指示を理解します。</string>
+    <string name="ai_offline_designer_privacy">オフラインで動作します。OpenAIキー、アカウント、サブスクリプション、プロンプトの送信は不要です。</string>
+    <string name="ai_offline_designer_generating">エフェクトを作成して検証しています…</string>
+    <string name="ai_offline_designer_generate">エフェクトを作成</string>
+    <string name="ai_offline_designer_failed">このエフェクトを作成できませんでした。</string>
+    <string name="ai_offline_designer_hint">オフラインでエフェクトを作成</string>
 </resources>
