@@ -77,58 +77,90 @@ internal fun SmartTimelineTile(state: EditorState) {
     if (showDialog) SmartTimelineDialog(state) { showDialog = false }
 }
 
+
 @Composable
 private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
-    var durationText by remember { mutableStateOf("") }
+    val welcome = stringResource(R.string.ai_edit_chat_welcome)
+    val messages = remember(welcome) {
+        mutableStateListOf(AiEditChatEntry(user = false, text = welcome))
+    }
+    val chatScroll = rememberScrollState()
+    var prompt by remember { mutableStateOf("") }
+    var activeStyle by remember { mutableStateOf<AiEditStyle?>(null) }
+    var targetDurationMs by remember { mutableStateOf<Long?>(null) }
+
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
     val lockedCount = scene.layers.size - editableLayers.size
-    val durationMs = AiEditPlanner.durationMs(durationText)
-    val plan = remember(editableLayers, scene.fps, durationMs) {
-        if (durationMs == null || editableLayers.isEmpty()) null
+    val plan = remember(editableLayers, scene.fps, targetDurationMs) {
+        if (targetDurationMs == null || editableLayers.isEmpty()) null
         else runCatching {
-            SmartTimelinePlanner.sequential(editableLayers.map { it.id }, scene.fps, durationMs)
+            SmartTimelinePlanner.sequential(editableLayers.map { it.id }, scene.fps, targetDurationMs!!)
         }.getOrNull()
     }
     val canApply = !state.lookOnly && !state.playing && plan?.placements?.isNotEmpty() == true
+
+    fun sendMessage() {
+        val command = prompt.trim()
+        if (command.isEmpty()) return
+        val reply = AiEditPlanner.reply(command, activeStyle, targetDurationMs)
+        messages += AiEditChatEntry(user = true, text = command)
+        messages += AiEditChatEntry(user = false, reply = reply)
+        if (reply.style != null) activeStyle = reply.style
+        if (reply.durationMs != null) targetDurationMs = reply.durationMs
+        prompt = ""
+    }
+
+    LaunchedEffect(messages.size) {
+        chatScroll.animateScrollTo(chatScroll.maxValue)
+    }
 
     AppDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.ai_smart_timeline_title), color = Am.OnDark) },
         text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(
-                    stringResource(R.string.ai_smart_timeline_description),
-                    color = Am.OnDark,
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp,
-                )
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .heightIn(min = 150.dp, max = 275.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Am.Field)
+                        .padding(10.dp),
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().verticalScroll(chatScroll),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        messages.forEach { entry -> AiEditChatBubble(entry) }
+                    }
+                }
                 OutlinedTextField(
-                    value = durationText,
-                    onValueChange = { next ->
-                        if (next.length <= 100) durationText = next
-                    },
+                    value = prompt,
+                    onValueChange = { next -> prompt = next.take(500) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.ai_smart_timeline_duration)) },
-                    placeholder = { Text("Fast edit · Vlog · Cinematic · 0.5 s") },
-                    singleLine = true,
+                    placeholder = { Text(stringResource(R.string.ai_edit_chat_placeholder)) },
+                    minLines = 1,
+                    maxLines = 3,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                 )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Text(
+                        stringResource(R.string.ai_edit_chat_send),
+                        Modifier.clip(RoundedCornerShape(18.dp))
+                            .background(Am.Accent)
+                            .clickable(enabled = prompt.isNotBlank()) { sendMessage() }
+                            .padding(horizontal = 16.dp, vertical = 9.dp),
+                        color = Am.OnDark,
+                        fontSize = 13.sp,
+                    )
+                }
                 when {
                     editableLayers.isEmpty() -> Text(
                         stringResource(R.string.ai_smart_timeline_empty),
                         color = Am.Warning,
                         fontSize = 12.sp,
                     )
-                    plan == null -> Text(
-                        stringResource(R.string.ai_smart_timeline_invalid),
-                        color = Am.Warning,
-                        fontSize = 12.sp,
-                    )
-                    else -> Text(
+                    plan != null -> Text(
                         stringResource(
                             R.string.ai_smart_timeline_preview,
                             plan.placements.size,
@@ -152,10 +184,10 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                     fontSize = 12.sp,
                 )
                 Text(
-                    stringResource(R.string.ai_smart_timeline_note),
+                    stringResource(R.string.ai_edit_chat_scope_note),
                     color = Am.Caption,
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
                 )
             }
         },
@@ -182,7 +214,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         },
         dismissButton = {
             DialogPill(
-                stringResource(R.string.cancel),
+                stringResource(R.string.ai_edit_chat_close),
                 primary = false,
                 editor = true,
                 onClick = onDismiss,
@@ -190,6 +222,50 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         },
         containerColor = Am.Field,
     )
+}
+
+private data class AiEditChatEntry(
+    val user: Boolean,
+    val text: String? = null,
+    val reply: AiEditReply? = null,
+)
+
+@Composable
+private fun AiEditChatBubble(entry: AiEditChatEntry) {
+    val reply = entry.reply
+    val content = when (reply?.kind) {
+        AiEditReplyKind.Help -> stringResource(R.string.ai_edit_chat_help)
+        AiEditReplyKind.Plan -> {
+            val style = reply.style ?: AiEditStyle.Balanced
+            val duration = reply.durationMs ?: style.defaultDurationMs
+            stringResource(
+                R.string.ai_edit_chat_plan_reply,
+                stringResource(style.titleRes),
+                stringResource(style.guidanceRes),
+                formatSeconds(duration),
+            )
+        }
+        null -> entry.text.orEmpty()
+    }
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = if (entry.user) Arrangement.End else Arrangement.Start,
+    ) {
+        Column(
+            Modifier.widthIn(max = 320.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(if (entry.user) Am.Accent else Am.PanelInset)
+                .padding(horizontal = 11.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text(
+                stringResource(if (entry.user) R.string.ai_edit_chat_you else R.string.ai_edit_chat_assistant),
+                color = Am.OnDark.copy(alpha = 0.72f),
+                fontSize = 9.sp,
+            )
+            Text(content, color = Am.OnDark, fontSize = 12.sp, lineHeight = 17.sp)
+        }
+    }
 }
 
 private fun formatSeconds(milliseconds: Long): String =
