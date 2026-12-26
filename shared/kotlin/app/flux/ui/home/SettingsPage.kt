@@ -356,10 +356,9 @@ private fun SectionRow(section: SettingsSection, onClick: () -> Unit) {
 @Composable
 private fun SupportCard(onCrashLogs: () -> Unit, onAbout: () -> Unit) {
     val links = LocalUriHandler.current
-    val found = rememberReportLinks()
     val rows = listOf(
-        Triple("flag", R.string.settings_report_issue, Color(0xFFE5484D)) to { runCatching { links.openUri(found.form) }; Unit },
-        Triple("bulb", R.string.settings_suggest_feature, Color(0xFFE0A100)) to { runCatching { links.openUri(found.feature) }; Unit },
+        Triple("flag", R.string.settings_report_issue, Color(0xFFE5484D)) to { runCatching { links.openUri(WEBSITE) }; Unit },
+        Triple("bulb", R.string.settings_suggest_feature, Color(0xFFE0A100)) to { runCatching { links.openUri(WEBSITE) }; Unit },
         Triple("alert", R.string.crash_logs, Color(0xFF8A8F98)) to onCrashLogs,
     )
     SettingsBubble {
