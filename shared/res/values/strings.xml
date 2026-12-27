@@ -3632,4 +3632,64 @@
     <string name="ai_offline_designer_failed">Could not create this effect.</string>
     <string name="ai_offline_designer_hint">Create effects offline</string>
 
+
+    <string name="ai_edit_chat_welcome">Hi! I’m the local FLUX editing assistant. Describe a style or editing goal and I’ll suggest pacing for your editable layers. This early chat uses built-in rules, not a full language model yet. It needs no API key or subscription.</string>
+    <string name="ai_edit_chat_placeholder">Describe the edit or ask for a different pace…</string>
+    <string name="ai_edit_chat_send">Send</string>
+    <string name="ai_edit_chat_close">Close</string>
+    <string name="ai_edit_chat_you">YOU</string>
+    <string name="ai_edit_chat_assistant">FLUX · AI EDIT</string>
+    <string name="ai_edit_chat_help">I can suggest pacing for gaming, AMV/velocity, music videos, cinematic edits, vlogs, Shorts/Reels, tutorials, podcasts, documentaries, travel, product videos, sports, memes and aesthetic edits. Try “make a gaming montage”, then say “faster” or “slower” to refine it.</string>
+    <string name="ai_edit_chat_plan_reply">Suggested style: %1$s. %2$s Suggested editable-layer interval: %3$s seconds. This is a draft timing proposal; inspect it before applying.</string>
+    <string name="ai_edit_chat_scope_note">Current prototype: chat understands a limited set of offline commands and prepares timing for existing unlocked layers. It does not yet analyze footage, detect beats, add transitions, captions or sound effects automatically.</string>
+    <string name="ai_edit_style_gaming">Gaming</string>
+    <string name="ai_edit_guide_gaming">Open with the strongest moment, cut on actions or impacts, and use short punch-ins only for emphasis. Keep shake occasional rather than constant.</string>
+    <string name="ai_edit_style_amv">AMV / Velocity</string>
+    <string name="ai_edit_guide_amv">Synchronize speed ramps and flashes with strong beats. Reserve glow and impact motion for accents, leaving calmer moments for contrast.</string>
+    <string name="ai_edit_style_music">Music video</string>
+    <string name="ai_edit_guide_music">Cut on meaningful beats, emphasize downbeats, and place transitions on musical accents. Keep sound effects from masking the music.</string>
+    <string name="ai_edit_style_cinematic">Cinematic</string>
+    <string name="ai_edit_guide_cinematic">Favor longer shots, motivated camera movement, restrained grading and audio-led J/L cuts. Let important moments breathe.</string>
+    <string name="ai_edit_style_vlog">Vlog</string>
+    <string name="ai_edit_guide_vlog">Keep a clear story, remove dead air, bridge cuts with natural audio and use relevant B-roll to support what is being said.</string>
+    <string name="ai_edit_style_short">Shorts / Reels</string>
+    <string name="ai_edit_guide_short">Deliver the hook immediately, keep captions inside platform-safe areas and make each cut advance the action or information.</string>
+    <string name="ai_edit_style_tutorial">Tutorial</string>
+    <string name="ai_edit_guide_tutorial">Preserve every necessary step, keep screen actions readable and use zooms only to direct attention to a detail. Keep captions synchronized with speech.</string>
+    <string name="ai_edit_style_podcast">Podcast / Interview</string>
+    <string name="ai_edit_guide_podcast">Remove empty pauses without losing context, use natural J/L cuts and keep speech clearly above music and effects.</string>
+    <string name="ai_edit_style_documentary">Documentary / Essay</string>
+    <string name="ai_edit_guide_documentary">Let narration lead the story. Use B-roll and graphics to clarify claims, with deliberate chapter transitions and restrained emphasis.</string>
+    <string name="ai_edit_style_travel">Travel</string>
+    <string name="ai_edit_guide_travel">Alternate establishing shots, details and people. Preserve location ambience and avoid rushing every scene.</string>
+    <string name="ai_edit_style_product">Product / Commercial</string>
+    <string name="ai_edit_guide_product">Show the product early, connect close-ups to specific benefits and keep typography clean and readable.</string>
+    <string name="ai_edit_style_sports">Sports</string>
+    <string name="ai_edit_guide_sports">Cut around meaningful actions while preserving their build-up and outcome. Use replays only when they clarify the moment.</string>
+    <string name="ai_edit_style_meme">Comedy / Meme</string>
+    <string name="ai_edit_guide_meme">Keep the setup understandable, leave room for the punchline and let timing carry the joke. Use original or properly licensed meme assets.</string>
+    <string name="ai_edit_style_aesthetic">Aesthetic / Ambient</string>
+    <string name="ai_edit_guide_aesthetic">Use measured pacing, visual continuity and soft grading. Let composition and sound carry the mood instead of stacking effects.</string>
+    <string name="ai_edit_style_dynamic">Dynamic / Fast cut</string>
+    <string name="ai_edit_guide_dynamic">Use short shots with a clear action or beat behind each cut. Vary scale and motion so speed stays readable.</string>
+    <string name="ai_edit_style_balanced">Balanced</string>
+    <string name="ai_edit_guide_balanced">Vary shot length to fit the content. Use each cut to clarify a new action, idea or emotional beat.</string>
+
+    <string name="ai_edit_style_mixed">Mixed styles</string>
+    <string name="ai_edit_guide_mixed">Blend styles by section: establish context calmly, accelerate for action, and keep a coherent visual language across the change.</string>
+
+    <string name="ai_edit_chat_subtitle">Your creative editing companion</string>
+    <string name="ai_edit_chat_thinking">Thinking through your edit…</string>
+
+    <string name="ai_edit_chat_model_error">The local model could not finish this reply. Try again or use the offline planner.</string>
+
+    <string name="ai_local_model_active">✦ Local model active · prompts stay on this device</string>
+    <string name="ai_local_model_starting">Starting FLUX AI on this device…</string>
+    <string name="ai_local_model_progress">Downloading model · %1$d%%</string>
+    <string name="ai_local_model_downloaded">The model (~330 MB) is on this device. It needs additional memory while running.</string>
+    <string name="ai_local_model_download_prompt">Install the free local Qwen3 model (~330 MB). After download, chat works without an API or internet connection.</string>
+    <string name="ai_local_model_start_button">START LOCAL MODEL</string>
+    <string name="ai_local_model_download_button">DOWNLOAD LOCAL MODEL</string>
+
+    <string name="theme_violet">Violet</string>
 </resources>

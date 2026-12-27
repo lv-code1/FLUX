@@ -3686,4 +3686,64 @@
     <string name="ai_offline_designer_failed">Не удалось создать эффект.</string>
     <string name="ai_offline_designer_hint">Создание эффектов офлайн</string>
 
+
+    <string name="ai_edit_chat_welcome">Привет! Я локальный помощник монтажа FLUX. Опиши стиль или задачу — предложу темп для редактируемых слоёв. Пока этот чат работает на встроенных правилах, а не на полноценной языковой модели. API-ключ и подписка не нужны.</string>
+    <string name="ai_edit_chat_placeholder">Опиши монтаж или попроси изменить темп…</string>
+    <string name="ai_edit_chat_send">Отправить</string>
+    <string name="ai_edit_chat_close">Закрыть</string>
+    <string name="ai_edit_chat_you">ВЫ</string>
+    <string name="ai_edit_chat_assistant">FLUX · AI EDIT</string>
+    <string name="ai_edit_chat_help">Могу предложить темп для гейминга, AMV/velocity, музыкальных клипов, киношного монтажа, влогов, Shorts/Reels, уроков, подкастов, документалок, путешествий, рекламы, спорта, мемов и эстетичных видео. Попробуй «сделай игровой эдит», затем напиши «быстрее» или «медленнее».</string>
+    <string name="ai_edit_chat_plan_reply">Предлагаю стиль: %1$s. %2$s Рекомендуемый интервал для редактируемых слоёв: %3$s с. Это черновой план тайминга — проверь его перед применением.</string>
+    <string name="ai_edit_chat_scope_note">Текущий прототип: чат понимает ограниченный набор офлайн-команд и подготавливает тайминг существующих незаблокированных слоёв. Он пока не анализирует само видео, не находит биты и не добавляет автоматически переходы, субтитры или звуковые эффекты.</string>
+    <string name="ai_edit_style_gaming">Игровой монтаж</string>
+    <string name="ai_edit_guide_gaming">Начинай с самого сильного момента, режь по действиям и ударам, а короткие приближения используй только для акцентов. Не держи тряску постоянно.</string>
+    <string name="ai_edit_style_amv">AMV / Velocity</string>
+    <string name="ai_edit_guide_amv">Синхронизируй ускорения и вспышки с сильными долями. Свечение и резкие движения оставляй для акцентов, чередуя их со спокойными моментами.</string>
+    <string name="ai_edit_style_music">Музыкальный клип</string>
+    <string name="ai_edit_guide_music">Делай склейки по значимым битам, подчёркивай сильные доли и ставь переходы на музыкальные акценты. Не заглушай музыку звуковыми эффектами.</string>
+    <string name="ai_edit_style_cinematic">Кинематографичный</string>
+    <string name="ai_edit_guide_cinematic">Используй более длинные планы, оправданное движение камеры, сдержанную цветокоррекцию и переходы по звуку. Давай важным моментам раскрыться.</string>
+    <string name="ai_edit_style_vlog">Влог</string>
+    <string name="ai_edit_guide_vlog">Сохраняй понятную историю, убирай пустые паузы, связывай склейки естественным звуком и добавляй подходящие перебивки по смыслу.</string>
+    <string name="ai_edit_style_short">Shorts / Reels</string>
+    <string name="ai_edit_guide_short">Показывай главный хук сразу, размещай субтитры в безопасной зоне платформы и делай каждую склейку полезной для действия или смысла.</string>
+    <string name="ai_edit_style_tutorial">Обучающее видео</string>
+    <string name="ai_edit_guide_tutorial">Не вырезай необходимые шаги, сохраняй читаемость действий на экране и приближай только важные детали. Синхронизируй субтитры с речью.</string>
+    <string name="ai_edit_style_podcast">Подкаст / Интервью</string>
+    <string name="ai_edit_guide_podcast">Убирай пустые паузы, не теряя контекст, используй естественные J/L-переходы и оставляй голос отчётливо выше музыки и эффектов.</string>
+    <string name="ai_edit_style_documentary">Документальный / Эссе</string>
+    <string name="ai_edit_guide_documentary">Пусть повествование ведёт историю. Используй перебивки и графику для пояснения фактов, а переходы между главами делай осмысленными.</string>
+    <string name="ai_edit_style_travel">Путешествия</string>
+    <string name="ai_edit_guide_travel">Чередуй общие планы, детали и людей. Сохраняй атмосферу места и не торопи каждую сцену.</string>
+    <string name="ai_edit_style_product">Обзор / Реклама</string>
+    <string name="ai_edit_guide_product">Показывай продукт в начале, связывай крупные планы с конкретными преимуществами и используй чистую, читаемую типографику.</string>
+    <string name="ai_edit_style_sports">Спорт</string>
+    <string name="ai_edit_guide_sports">Делай склейки вокруг важных действий, сохраняя их развитие и результат. Повторы используй только тогда, когда они помогают понять момент.</string>
+    <string name="ai_edit_style_meme">Юмор / Мемы</string>
+    <string name="ai_edit_guide_meme">Сохраняй понятную подводку, оставляй паузу для шутки и реакции. Используй оригинальные мемы или материалы с подходящей лицензией.</string>
+    <string name="ai_edit_style_aesthetic">Эстетичный / Атмосферный</string>
+    <string name="ai_edit_guide_aesthetic">Используй размеренный темп, визуальную целостность и мягкую цветокоррекцию. Создавай настроение композицией и звуком, а не кучей эффектов.</string>
+    <string name="ai_edit_style_dynamic">Динамичный монтаж</string>
+    <string name="ai_edit_guide_dynamic">Используй короткие планы, но у каждой склейки должна быть причина — действие или бит. Меняй масштаб и движение, чтобы скорость оставалась читаемой.</string>
+    <string name="ai_edit_style_balanced">Сбалансированный</string>
+    <string name="ai_edit_guide_balanced">Меняй длину планов под содержание. Каждая склейка должна прояснять новое действие, мысль или эмоциональный момент.</string>
+
+    <string name="ai_edit_style_mixed">Смешение стилей</string>
+    <string name="ai_edit_guide_mixed">Сочетай стили по разделам: спокойно задай контекст, ускорься в момент действия и сохрани общую визуальную стилистику.</string>
+
+    <string name="ai_edit_chat_subtitle">Твой помощник по монтажу</string>
+    <string name="ai_edit_chat_thinking">Обдумываю монтаж…</string>
+
+    <string name="ai_edit_chat_model_error">Локальная модель не смогла завершить ответ. Попробуй ещё раз или используй офлайн-планировщик.</string>
+
+    <string name="ai_local_model_active">✦ Локальная модель активна · запросы остаются на устройстве</string>
+    <string name="ai_local_model_starting">Запускаю FLUX AI на устройстве…</string>
+    <string name="ai_local_model_progress">Скачиваю модель · %1$d%%</string>
+    <string name="ai_local_model_downloaded">Модель (~330 МБ) сохранена на устройстве. Во время работы требуется дополнительная оперативная память.</string>
+    <string name="ai_local_model_download_prompt">Установи бесплатную локальную модель Qwen3 (~330 МБ). После загрузки чат работает без API и интернета.</string>
+    <string name="ai_local_model_start_button">ЗАПУСТИТЬ МОДЕЛЬ</string>
+    <string name="ai_local_model_download_button">СКАЧАТЬ ЛОКАЛЬНУЮ МОДЕЛЬ</string>
+
+    <string name="theme_violet">Фиолетовая</string>
 </resources>

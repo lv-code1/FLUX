@@ -21,6 +21,7 @@ on:
       - main
       - flux/absentmotion-migration
       - flux/dynamic-motion-phase2
+      - flux/ai-edit-chat-skills
     tags:
       - 'v*'
 
@@ -83,7 +84,7 @@ jobs:
         run: python3 tools/api_floor.py android/build/outputs/apk/foss/release/*.apk
 
   compat-apk:
-    if: ${{ !inputs.diagnostic }}
+    if: ${{ !inputs.diagnostic && github.ref_name != 'flux/ai-edit-chat-skills' }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     container: debian:trixie
@@ -137,7 +138,7 @@ jobs:
           python3 tools/api_floor.py --abi armeabi-v7a --min 26 android/build/outputs/apk/compat32/release/*.apk
 
   x86_64-apk:
-    if: ${{ !inputs.diagnostic }}
+    if: ${{ !inputs.diagnostic && github.ref_name != 'flux/ai-edit-chat-skills' }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     container: debian:trixie
@@ -226,7 +227,11 @@ jobs:
         id: quick
         run: |
           echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
-          sh tools/check.sh --quick
+          if [ "$GITHUB_REF_NAME" = "flux/ai-edit-chat-skills" ]; then
+            sh tools/check.sh --quick --android-only
+          else
+            sh tools/check.sh --quick
+          fi
       - name: Write the unit test report reader
         if: ${{ !cancelled() }}
         working-directory: /

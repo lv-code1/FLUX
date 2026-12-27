@@ -237,6 +237,7 @@ class MainActivity : ComponentActivity() {
         getSystemService(android.hardware.input.InputManager::class.java)?.registerInputDeviceListener(devices, null)
         store = ProjectStore(this)
         app.flux.ui.theme.Themes.device = app.flux.ui.theme.Themes.deviceFor(false, resources.configuration.smallestScreenWidthDp)
+        app.flux.ai.AiChatBackends.installIfAbsent(app.flux.ai.AndroidLocalAiBackend(applicationContext))
         settings = AppSettings(this)
         followScreenSize(resources.configuration)
         if (BuildConfig.DEBUG) app.flux.platform.DeskDetect.forced = intent.getBooleanExtra("desklayout", false)

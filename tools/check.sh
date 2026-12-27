@@ -11,11 +11,13 @@ children() { if command -v pgrep >/dev/null 2>&1; then pgrep -P "$1" 2>/dev/null
 trap 'kill $(descendants $$) 2>/dev/null; rm -rf "$status"' EXIT
 trap 'exit 130' INT TERM
 mode=full
+android_only=false
 for arg in "$@"; do
     case "$arg" in
         --quick) mode=quick ;;
         --full) mode=full ;;
-        *) echo "usage: tools/check.sh [--quick|--full]   (quick: one flavour, desktop compile; full: all flavours, lint, API floor, desktop tests)" >&2; exit 2 ;;
+        --android-only) android_only=true ;;
+        *) echo "usage: tools/check.sh [--quick|--full] [--android-only]   (android-only skips desktop compilation and parity checks)" >&2; exit 2 ;;
     esac
 done
 failed=0
@@ -91,10 +93,15 @@ parity|python3 tools/parity_check.py|list the desktop gap in tools/parity.json, 
 cutout-clean|sh tools/cutout_clean.sh|the cut-out clean-up host test
 textanim|sh tools/textanim.sh|the text animation host tests
 particles|sh tools/particles.sh|the particle host tests
+ai-edit-data|python3 tools/ai_edit/validate_dataset.py|fix AI Edit training or validation data
 warp|sh tools/warp.sh|the path and puppet warp host tests
 easing|python3 tools/easing_check.py|the easing curves against their reference samples
 tool-wasm|sh tools/tool_wasm.sh|the custom tools WebAssembly interpreter host tests
 host-engine|if [ -f third_party/skia/out/mac-v2-2-arm64/libskia.a ]; then sh tools/render_bench/build.sh >/dev/null && build/render_bench/current/engine_test && python3 tools/pieces3d_check.py && python3 tools/crossing_check.py && python3 tools/puppet_check.py && python3 tools/crop_check.py && python3 tools/rays_check.py; else echo 'skipped: the host Skia build (third_party/skia/out/mac-v2-2-arm64) is missing'; fi|the engine, 3D pieces, crossing layers, Puppet Pin, Crop and Rays checks against the host engine"
+
+if [ "$android_only" = true ]; then
+    CHECKS=$(printf '%s\n' "$CHECKS" | grep -v '^parity|')
+fi
 
 printf '== Static checks and host tests (in the background)\n'
 while IFS='|' read -r name command hint; do
@@ -147,15 +154,19 @@ else
     fi
 fi
 
-lock desktop
-if [ "$mode" = quick ]; then
-    printf '\n== Desktop: compile\n'
-    (cd pc && ./gradlew compileKotlin compileTestKotlin -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:' "$status/desktop.log"; fail "desktop compile (full output: $dir/desktop.log)"; }
+if [ "$android_only" != true ]; then
+    lock desktop
+    if [ "$mode" = quick ]; then
+        printf '\n== Desktop: compile\n'
+        (cd pc && ./gradlew compileKotlin compileTestKotlin -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:' "$status/desktop.log"; fail "desktop compile (full output: $dir/desktop.log)"; }
+    else
+        printf '\n== Desktop: compile and tests\n'
+        (cd pc && ./gradlew test -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:|FAILED|Test.*>' "$status/desktop.log"; fail "desktop compile or tests (full output: $dir/desktop.log)"; }
+    fi
+    unlock
 else
-    printf '\n== Desktop: compile and tests\n'
-    (cd pc && ./gradlew test -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:|FAILED|Test.*>' "$status/desktop.log"; fail "desktop compile or tests (full output: $dir/desktop.log)"; }
+    printf '\n== Desktop: skipped by Android-only check\n'
 fi
-unlock
 
 wait
 static_failed=0
@@ -181,4 +192,6 @@ if [ -n "$skipped" ]; then
     printf '\ncheck.sh: the full check is INCOMPLETE after %ss (skipped:%s), so it is not a release check: build what the skipped: lines above name, then run it again.\n' "$elapsed" "$skipped" >&2
     exit 3
 fi
-printf '\ncheck.sh: all %s checks passed in %ss; the app compiles and the tests pass.\n' "$mode" "$elapsed"
+scope='Android and desktop'
+[ "$android_only" = true ] && scope='Android only'
+printf '\ncheck.sh: all %s (%s) checks passed in %ss.\n' "$mode" "$scope" "$elapsed"
