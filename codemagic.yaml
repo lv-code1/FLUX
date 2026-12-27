@@ -1,0 +1,43 @@
+workflows:
+  flux-android-apk:
+    name: FLUX Android APK (free-tier friendly)
+    max_build_duration: 120
+    instance_type: linux_x2
+    environment:
+      vars:
+        JAVA_VERSION: "21"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Prepare Android build tools
+        script: |
+          set -eux
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends git ca-certificates curl unzip xz-utils bzip2 python3 build-essential clang lld ninja-build openjdk-21-jdk-headless
+          export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+          export PATH="$JAVA_HOME/bin:$PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.31.6" "ndk;30.0.16248370"
+      - name: Prepare source and native dependencies
+        script: |
+          set -eux
+          git submodule update --init --recursive
+          rm -rf third_party/whisper.cpp/models third_party/whisper.cpp/examples third_party/whisper.cpp/bindings third_party/ncnn/examples third_party/ncnn/benchmark third_party/ncnn/python third_party/ncnn/images
+          echo "org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64" >> gradle.properties
+          tools/build_skia.sh
+      - name: Build installable Android APK
+        script: |
+          set -eux
+          ./gradlew :app:assembleFossDebug --no-daemon
+    artifacts:
+      - android/build/outputs/apk/foss/debug/*.apk
+    cache:
+      cache_paths:
+        - $HOME/.gradle/caches
+        - $HOME/.gradle/wrapper
+        - $HOME/.android
