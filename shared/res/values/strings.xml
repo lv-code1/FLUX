@@ -3677,4 +3677,7 @@
 
     <string name="ai_edit_style_mixed">Mixed styles</string>
     <string name="ai_edit_guide_mixed">Blend styles by section: establish context calmly, accelerate for action, and keep a coherent visual language across the change.</string>
+
+    <string name="ai_edit_chat_subtitle">Your creative editing companion</string>
+    <string name="ai_edit_chat_thinking">Thinking through your edit…</string>
 </resources>

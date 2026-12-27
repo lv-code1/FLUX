@@ -1,5 +1,13 @@
 package app.flux.ui.editor.effects
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +28,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.flux.R
@@ -88,6 +103,8 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
     var prompt by remember { mutableStateOf("") }
     var activeStyle by remember { mutableStateOf<AiEditStyle?>(null) }
     var targetDurationMs by remember { mutableStateOf<Long?>(null) }
+    var thinking by remember { mutableStateOf(false) }
+    val chatScope = rememberCoroutineScope()
 
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
@@ -105,19 +122,32 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         if (command.isEmpty()) return
         val reply = AiEditPlanner.reply(command, activeStyle, targetDurationMs)
         messages += AiEditChatEntry(user = true, text = command)
-        messages += AiEditChatEntry(user = false, reply = reply)
         if (reply.style != null) activeStyle = reply.style
         if (reply.durationMs != null) targetDurationMs = reply.durationMs
         prompt = ""
+        thinking = true
+        chatScope.launch {
+            delay(520)
+            messages += AiEditChatEntry(user = false, reply = reply)
+            thinking = false
+        }
     }
 
-    LaunchedEffect(messages.size) {
+    LaunchedEffect(messages.size, thinking) {
         chatScroll.animateScrollTo(chatScroll.maxValue)
     }
 
     AppDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.ai_smart_timeline_title), color = Am.OnDark) },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AiEditAvatar(Modifier.size(54.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("FLUX AI", color = Am.OnDark, fontSize = 19.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                    Text(stringResource(R.string.ai_edit_chat_subtitle), color = Am.Caption, fontSize = 11.sp)
+                }
+            }
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Box(
@@ -132,6 +162,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         messages.forEach { entry -> AiEditChatBubble(entry) }
+                        if (thinking) AiEditThinkingRow()
                     }
                 }
                 OutlinedTextField(
@@ -147,8 +178,8 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                     Text(
                         stringResource(R.string.ai_edit_chat_send),
                         Modifier.clip(RoundedCornerShape(18.dp))
-                            .background(Am.Accent)
-                            .clickable(enabled = prompt.isNotBlank()) { sendMessage() }
+                            .background(Color(0xFF8B5CF6))
+                            .clickable(enabled = prompt.isNotBlank() && !thinking) { sendMessage() }
                             .padding(horizontal = 16.dp, vertical = 9.dp),
                         color = Am.OnDark,
                         fontSize = 13.sp,
@@ -194,7 +225,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         confirmButton = {
             DialogPill(
                 stringResource(R.string.ai_smart_timeline_apply),
-                enabled = canApply,
+                enabled = canApply && !thinking,
             ) {
                 if (!canApply) return@DialogPill
                 val activePlan = requireNotNull(plan)
@@ -231,6 +262,76 @@ private data class AiEditChatEntry(
 )
 
 @Composable
+private fun AiEditAvatar(modifier: Modifier = Modifier, thinking: Boolean = false) {
+    val transition = rememberInfiniteTransition()
+    val pulse by transition.animateFloat(
+        initialValue = 0.94f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(tween(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse),
+    )
+    val eyeOpen by animateFloatAsState(
+        targetValue = if (thinking) 0.58f else 1f,
+        animationSpec = tween(220),
+    )
+    Canvas(modifier) {
+        val unit = minOf(size.width, size.height)
+        val center = Offset(size.width / 2f, size.height / 2f)
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(Color(0xFFBFA2FF).copy(alpha = 0.42f), Color(0xFF8B5CF6).copy(alpha = 0.02f)),
+                center = center,
+                radius = unit * 0.53f * pulse,
+            ),
+            radius = unit * 0.53f * pulse,
+        )
+        drawCircle(Color(0xFF8B5CF6).copy(alpha = 0.26f), unit * 0.43f * pulse, center)
+        drawCircle(
+            brush = Brush.linearGradient(listOf(Color(0xFFC4B5FD), Color(0xFF7C3AED), Color(0xFF5B21B6))),
+            radius = unit * 0.34f,
+            center = center,
+        )
+        val eyeWidth = unit * 0.055f
+        val eyeHeight = unit * 0.105f * eyeOpen
+        val eyeY = center.y - unit * 0.045f
+        for (direction in listOf(-1f, 1f)) {
+            drawRoundRect(
+                color = Color(0xFFFFFBFF),
+                topLeft = Offset(center.x + direction * unit * 0.12f - eyeWidth / 2f, eyeY - eyeHeight / 2f),
+                size = Size(eyeWidth, eyeHeight.coerceAtLeast(unit * 0.018f)),
+                cornerRadius = CornerRadius(eyeWidth, eyeWidth),
+            )
+        }
+        val smile = Path().apply {
+            moveTo(center.x - unit * 0.09f, center.y + unit * 0.095f)
+            quadraticTo(center.x, center.y + unit * 0.17f, center.x + unit * 0.09f, center.y + unit * 0.095f)
+        }
+        drawPath(smile, Color(0xFFFFFBFF), style = Stroke(width = unit * 0.025f, cap = StrokeCap.Round))
+    }
+}
+
+@Composable
+private fun AiEditThinkingRow() {
+    val transition = rememberInfiniteTransition()
+    val pulse by transition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(650), repeatMode = RepeatMode.Reverse),
+    )
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        AiEditAvatar(Modifier.size(30.dp), thinking = true)
+        Row(
+            Modifier.clip(RoundedCornerShape(14.dp)).background(Color(0xFF2A203D)).padding(horizontal = 12.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            repeat(3) { index ->
+                Box(Modifier.size(5.dp).clip(RoundedCornerShape(50)).background(Color(0xFFC4B5FD).copy(alpha = (pulse - index * 0.16f).coerceIn(0.2f, 1f))))
+            }
+        }
+    }
+}
+
+@Composable
 private fun AiEditChatBubble(entry: AiEditChatEntry) {
     val reply = entry.reply
     val content = when (reply?.kind) {
@@ -249,12 +350,15 @@ private fun AiEditChatBubble(entry: AiEditChatEntry) {
     }
     Row(
         Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
         horizontalArrangement = if (entry.user) Arrangement.End else Arrangement.Start,
     ) {
+        if (!entry.user) AiEditAvatar(Modifier.size(30.dp))
         Column(
-            Modifier.widthIn(max = 320.dp)
+            Modifier.widthIn(max = 320.dp).padding(horizontal = if (entry.user) 0.dp else 3.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(if (entry.user) Am.Accent else Am.PanelInset)
+                .background(if (entry.user) Color(0xFF7042C4) else Color(0xFF2A203D))
+                .then(if (entry.user) Modifier else Modifier.border(1.dp, Color(0xFF604487), RoundedCornerShape(14.dp)))
                 .padding(horizontal = 11.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {

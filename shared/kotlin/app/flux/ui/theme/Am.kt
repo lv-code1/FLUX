@@ -522,7 +522,49 @@ data class Palette(
             PressHome = Color(0x12000000),
         )
 
-        val BuiltIn: List<Pair<String, Palette>> = listOf("FLUX" to Flux, "FLUX" to FLUX, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
+        val Violet = Flux.copy(
+            TopBar = Color(0xFF191225),
+            PreviewBg = Color(0xFF100B19),
+            TimelineBg = Color(0xFF171022),
+            Panel = Color(0xFF241A35),
+            PanelInset = Color(0xFF2D2142),
+            Button = Color(0xFF302348),
+            Field = Color(0xFF241A35),
+            FieldHi = Color(0xFF36274B),
+            Chosen = Color(0xFF4B3470),
+            Well = Color(0xFF130D1F),
+            Deepest = Color(0xFF0B0712),
+            Line = Color.White.copy(alpha = 0.12f),
+            MenuLine = Color.White.copy(alpha = 0.10f),
+            Accent = Color(0xFFA78BFA),
+            AccentLit = Color(0xFFC4B5FD),
+            AccentGlow = Color(0xFFDDD6FE),
+            AccentDeep = Color(0xFF4C357D),
+            OnAccent = Color(0xFF160E22),
+            Cool = Color(0xFF7DD3FC),
+            HomeBg = Color(0xFF100B18),
+            Card = Color(0xFF1A1327),
+            SheetBg = Color(0xFF171022),
+            Navy = Color(0xFFEFE7FF),
+            HomeAccent = Color(0xFFA78BFA),
+            OnNavy = Color(0xFF100B18),
+            OnNavyAccent = Color(0xFFC4B5FD),
+            NavyHi = Color(0xFF2B2040),
+            NavyLine = Color(0xFF3D2D57),
+            HomeInk = Color(0xFFF5F0FF),
+            HomeMid = Color(0xFFC2B5D6),
+            HomeDim = Color(0xFFA697C4),
+            HomeFaint = Color(0xFF645477),
+            HomeLine = Color.White.copy(alpha = 0.12f),
+            HomePanel = Color(0xFF20172F),
+            HomeDrawer = Color(0xFF140D20),
+            SwitchOff = Color(0xFF534568),
+            Thumb = Color(0xFFF5F0FF),
+            MenuScrim = Color(0xCC100B18),
+            PressHome = Color.White.copy(alpha = 0.08f),
+        )
+
+        val BuiltIn: List<Pair<String, Palette>> = listOf("FLUX" to Flux, "Violet" to Violet, "FLUX" to FLUX, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
 
         val BuiltInDevices: Map<String, Map<String, Map<String, Color>>> = mapOf(
             "LightGreen" to mapOf("tablet" to mapOf("Panel" to Color(0xFF202332), "PanelInset" to Color(0xFF262A3C))),

@@ -24,11 +24,12 @@ class ThemeChoiceTest {
     }
 
     @Test fun newInstallsStartOnFluxByDefault() {
-        assertEquals("FLUX", Themes.firstChoice(null, 0, false))
-        assertEquals("FLUX", Themes.firstChoice(null, 2, false))
-        assertEquals("FLUX", Themes.firstChoice(null, 1, false))
-        assertEquals("FLUX", Themes.firstChoice(null, 0, true))
+        assertEquals("Violet", Themes.firstChoice(null, 0, false))
+        assertEquals("Violet", Themes.firstChoice(null, 2, false))
+        assertEquals("Violet", Themes.firstChoice(null, 1, false))
+        assertEquals("Violet", Themes.firstChoice(null, 0, true))
         assertEquals("Dark", Themes.firstChoice("Dark", 0, false))
+        assertEquals("Violet", Themes.firstChoice("Violet", 0, false))
         assertEquals("Daylight", Themes.firstChoice("Daylight", 2, true))
     }
 

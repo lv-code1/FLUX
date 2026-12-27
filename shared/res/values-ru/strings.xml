@@ -3731,4 +3731,7 @@
 
     <string name="ai_edit_style_mixed">Смешение стилей</string>
     <string name="ai_edit_guide_mixed">Сочетай стили по разделам: спокойно задай контекст, ускорься в момент действия и сохрани общую визуальную стилистику.</string>
+
+    <string name="ai_edit_chat_subtitle">Твой помощник по монтажу</string>
+    <string name="ai_edit_chat_thinking">Обдумываю монтаж…</string>
 </resources>
