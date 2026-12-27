@@ -40,7 +40,7 @@ internal enum class AiEditStyle(
     Dynamic(R.string.ai_edit_style_dynamic, R.string.ai_edit_guide_dynamic, 420L,
         setOf("fast edit", "dynamic edit", "динамичный монтаж", "быстрый эдит", "энергичный монтаж")),
     Mixed(R.string.ai_edit_style_mixed, R.string.ai_edit_guide_mixed, 1100L,
-        setOf("mix styles", "mixed style", "blend styles", "combine styles", "смешай стили", "смешать стили", "сочетай стили", "смешанный монтаж", "микс стилей")),
+        setOf("mix styles", "mixed style", "mixed styles", "blend styles", "combine styles", "blend", "combine", "mix", "смешай", "смешать", "объедини", "объединить", "сочетай", "сочетать", "микс", "смешанный монтаж")),
     Balanced(R.string.ai_edit_style_balanced, R.string.ai_edit_guide_balanced, 1200L, emptySet()),
 }
 

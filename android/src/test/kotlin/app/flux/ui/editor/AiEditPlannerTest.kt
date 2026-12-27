@@ -15,6 +15,8 @@ class AiEditPlannerTest {
 
     @Test fun mixedStylesAreDetectedBeforeIndividualGenres() {
         assertEquals(AiEditStyle.Mixed, AiEditPlanner.reply("смешай кинематографичный стиль и игровой монтаж").style)
+        assertEquals(AiEditStyle.Mixed, AiEditPlanner.reply("объедини атмосферное вступление и динамичный финал").style)
+        assertEquals(AiEditStyle.Mixed, AiEditPlanner.reply("combine an aesthetic intro with a fast finale").style)
     }
 
     @Test fun acceptsExplicitDurationAndDecimalComma() {
