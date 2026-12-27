@@ -115,7 +115,7 @@ internal class AndroidLocalAiBackend(context: Context) : AiChatBackend {
                                     "or changed a project unless the app actually supplied that information or action. " +
                                     "All timeline changes require the user's approval. Be concise, warm and creative.",
                             ),
-                            samplerConfig = SamplerConfig(temperature = 0.72f, topK = 40, topP = 0.9f),
+                            samplerConfig = SamplerConfig(temperature = 0.72, topK = 40, topP = 0.9),
                         ),
                     )
                     engine = candidate

@@ -13,6 +13,7 @@ import org.junit.Test
 class ThemeChoiceTest {
     @Test fun systemDefaultFollowsTheDevice() {
         assertEquals("Dark", Themes.resolve(Themes.SYSTEM, true))
+        assertEquals("Violet", Themes.DEFAULT)
         assertEquals(Themes.DEFAULT, Themes.resolve(Themes.SYSTEM, false))
     }
 

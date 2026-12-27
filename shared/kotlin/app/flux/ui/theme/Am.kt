@@ -542,6 +542,11 @@ data class Palette(
             AccentDeep = Color(0xFF4C357D),
             OnAccent = Color(0xFF160E22),
             Cool = Color(0xFF7DD3FC),
+            LayerBar = Color(0xFF9B77E8),
+            LayerBarStripe = Color(0xFF805BCB),
+            TextBar = Color(0xFFE0B56A),
+            AudioBar = Color(0xFF7956D8),
+            AudioWave = Color(0xFFE2D8FF),
             HomeBg = Color(0xFF100B18),
             Card = Color(0xFF1A1327),
             SheetBg = Color(0xFF171022),
@@ -564,7 +569,7 @@ data class Palette(
             PressHome = Color.White.copy(alpha = 0.08f),
         )
 
-        val BuiltIn: List<Pair<String, Palette>> = listOf("FLUX" to Flux, "Violet" to Violet, "FLUX" to FLUX, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
+        val BuiltIn: List<Pair<String, Palette>> = listOf("Violet" to Violet, "FLUX" to Flux, "FLUX" to FLUX, "Dark" to Dark, "Daylight" to Daylight, "LightGreen" to LightGreen)
 
         val BuiltInDevices: Map<String, Map<String, Map<String, Color>>> = mapOf(
             "LightGreen" to mapOf("tablet" to mapOf("Panel" to Color(0xFF202332), "PanelInset" to Color(0xFF262A3C))),
