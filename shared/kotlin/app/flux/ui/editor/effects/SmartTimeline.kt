@@ -333,12 +333,12 @@ private data class AiEditChatEntry(
 )
 
 @Composable
-private fun AiEditAvatar(modifier: Modifier = Modifier, thinking: Boolean = false) {
+private fun AiEditAvatar(modifier: Modifier = Modifier, thinking: Boolean = false, animated: Boolean = true) {
     val transition = rememberInfiniteTransition()
     val pulse by transition.animateFloat(
         initialValue = 0.94f,
-        targetValue = 1.06f,
-        animationSpec = infiniteRepeatable(tween(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse),
+        targetValue = if (animated || thinking) 1.06f else 1f,
+        animationSpec = if (animated || thinking) infiniteRepeatable(tween(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse) else tween(0),
     )
     val eyeOpen by animateFloatAsState(
         targetValue = if (thinking) 0.58f else 1f,
@@ -424,7 +424,7 @@ private fun AiEditChatBubble(entry: AiEditChatEntry) {
         verticalAlignment = Alignment.Top,
         horizontalArrangement = if (entry.user) Arrangement.End else Arrangement.Start,
     ) {
-        if (!entry.user) AiEditAvatar(Modifier.size(30.dp))
+        if (!entry.user) AiEditAvatar(Modifier.size(30.dp), animated = false)
         Column(
             Modifier.widthIn(max = 320.dp).padding(horizontal = if (entry.user) 0.dp else 3.dp)
                 .clip(RoundedCornerShape(14.dp))

@@ -19,3 +19,6 @@ The Colab workflow trains a LoRA adapter for `Qwen/Qwen3-0.6B`. The output is ad
 
 ## Packaging and privacy
 The model is optional and downloaded to app-private storage with progress, checksum verification, pause/retry and deletion controls. Do not put a several-hundred-megabyte model in the base APK. No user footage is sent to a server. No paid API or account is required.
+
+## Base model integrity
+The Android downloader verifies SHA-256 before making the model visible to the runtime. The current pinned public no-think file has SHA-256 `2df6821ec12702dafd33915e7a1a1adc7c4b053f3672fd9555dfaf3a114c4139`. The app uses the CPU backend for the first compatibility pass; performance and memory use on the target HONOR device still require physical-device testing.

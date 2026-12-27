@@ -11,6 +11,7 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.MessageDigest
 import java.util.concurrent.Executors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -51,6 +52,7 @@ internal class AndroidLocalAiBackend(context: Context) : AiChatBackend {
             val parent = modelFile.parentFile ?: error("Cannot prepare model folder")
             check(parent.exists() || parent.mkdirs()) { "Cannot create model folder" }
             val temporary = File(parent, modelFile.name + ".part")
+            val digest = MessageDigest.getInstance("SHA-256")
             var connection: HttpURLConnection? = null
             try {
                 connection = (URL(MODEL_URL).openConnection() as HttpURLConnection).apply {
@@ -70,12 +72,15 @@ internal class AndroidLocalAiBackend(context: Context) : AiChatBackend {
                             val count = input.read(buffer)
                             if (count < 0) break
                             output.write(buffer, 0, count)
+                            digest.update(buffer, 0, count)
                             copied += count
                             if (total > 0) mutableState.value = mutableState.value.copy(downloadProgress = (copied.toFloat() / total).coerceIn(0f, 1f))
                         }
                         output.flush()
                         check(copied >= MIN_MODEL_BYTES) { "The downloaded model is incomplete (${copied / (1024 * 1024)} MB)." }
                         if (total > 0) check(copied == total) { "Model download ended early." }
+                        val actualSha256 = digest.digest().joinToString("") { "%02x".format(it) }
+                        check(actualSha256.equals(MODEL_SHA256, ignoreCase = true)) { "Model checksum mismatch. The partial download was discarded." }
                     }
                 }
                 check(temporary.renameTo(modelFile)) { "Could not finalize the downloaded model." }
@@ -149,6 +154,7 @@ internal class AndroidLocalAiBackend(context: Context) : AiChatBackend {
 
     private companion object {
         const val MIN_MODEL_BYTES = 250L * 1024L * 1024L
+        const val MODEL_SHA256 = "2df6821ec12702dafd33915e7a1a1adc7c4b053f3672fd9555dfaf3a114c4139"
         const val MODEL_URL =
             "https://huggingface.co/litert-community/Qwen3-0.6B-int4/resolve/main/qwen3_0.6b_nothink_q4_block32_ekv1280.litertlm"
     }
