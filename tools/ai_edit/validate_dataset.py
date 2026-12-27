@@ -25,7 +25,7 @@ def validate(path: Path, expected_split: str, expected_source: str) -> int:
         except json.JSONDecodeError as error:
             raise ValueError(f"{path}:{line_number}: invalid JSON: {error}") from error
 
-        required = {"id", "prompt", "style", "task", "plan", "source", "split"}
+        required = {"id", "prompt", "style", "task", "plan", "source", "split", "language"}
         missing = required - item.keys()
         if missing:
             raise ValueError(f"{path}:{line_number}: missing fields: {sorted(missing)}")
@@ -36,6 +36,8 @@ def validate(path: Path, expected_split: str, expected_source: str) -> int:
 
         if item["style"] not in ALLOWED_STYLES:
             raise ValueError(f"{path}:{line_number}: unknown style {item['style']!r}")
+        if item["language"] not in {"en", "ru"}:
+            raise ValueError(f"{path}:{line_number}: language must be en or ru")
         if item["task"] != "edit_plan" or item["split"] != expected_split:
             raise ValueError(f"{path}:{line_number}: unexpected task or split")
         if not isinstance(item["prompt"], str) or len(item["prompt"].strip()) < 8:

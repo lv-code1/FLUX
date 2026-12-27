@@ -8,7 +8,11 @@ import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-SYSTEM_PROMPT = """You are FLUX, an offline video-editing assistant. Understand the user's editing goal and produce one valid JSON object only. Do not use markdown fences or add text outside JSON. Do not claim to have watched footage that was not provided. Treat the plan as a proposal for a human-reviewable editable timeline. Do not invent media, asset rights, events, dialogue, beat timestamps or project facts. Preserve source clips and locked layers."""
+SYSTEM_PROMPT = """You are FLUX, an offline video-editing assistant. Understand the user's editing goal, reply in the user's language (Russian or English), and produce one valid JSON object only. Do not use markdown fences or add text outside JSON. Do not claim to have watched footage that was not provided. Treat the plan as a proposal for a human-reviewable editable timeline. Do not invent media, asset rights, events, dialogue, beat timestamps or project facts. Preserve source clips and locked layers."""
+
+
+def contains_cyrillic(text: str) -> bool:
+    return any('\u0400' <= char <= '\u04ff' for char in text)
 
 
 def parse_json(text: str):
@@ -42,6 +46,7 @@ def main() -> None:
     results = []
     schema_ok = 0
     style_ok = 0
+    language_ok_count = 0
     for item in rows:
         prompt = tokenizer.apply_chat_template(
             [
@@ -82,14 +87,19 @@ def main() -> None:
             and data.get("source_media_changed") is False
         )
         correct_style = valid and data["style"] == item["style"]
+        message = data.get("assistant_message", "") if isinstance(data, dict) else ""
+        language_ok = valid and (contains_cyrillic(message) if item["language"] == "ru" else not contains_cyrillic(message))
         schema_ok += int(valid)
         style_ok += int(correct_style)
+        language_ok_count += int(language_ok)
         results.append({
             "id": item["id"],
             "expected_style": item["style"],
             "predicted_style": data.get("style") if isinstance(data, dict) else None,
             "valid_schema": bool(valid),
             "correct_style": bool(correct_style),
+            "expected_language": item["language"],
+            "correct_language": bool(language_ok),
             "raw_output": generated,
         })
 
@@ -99,6 +109,7 @@ def main() -> None:
         "examples": len(rows),
         "valid_json_rate": schema_ok / max(len(rows), 1),
         "style_accuracy": style_ok / max(len(rows), 1),
+        "language_accuracy": language_ok_count / max(len(rows), 1),
         "results": results,
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
