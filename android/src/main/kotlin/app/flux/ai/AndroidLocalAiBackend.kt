@@ -136,8 +136,11 @@ internal class AndroidLocalAiBackend(context: Context) : AiChatBackend {
         require(prompt.isNotBlank()) { "Message cannot be empty." }
         withContext(engineDispatcher) {
             val active = checkNotNull(conversation) { "Загрузи и запусти локальную модель." }
-            active.sendMessageAsync(prompt).collect { token ->
-                withContext(Dispatchers.Main.immediate) { onToken(token) }
+            active.sendMessageStream(prompt, maxOutputToken = 512).collect { message ->
+                val chunk = message.toString()
+                if (chunk.isNotEmpty()) {
+                    withContext(Dispatchers.Main.immediate) { onToken(chunk) }
+                }
             }
         }
     }
