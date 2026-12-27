@@ -3744,4 +3744,6 @@
     <string name="ai_local_model_download_prompt">Установи бесплатную локальную модель Qwen3 (~330 МБ). После загрузки чат работает без API и интернета.</string>
     <string name="ai_local_model_start_button">ЗАПУСТИТЬ МОДЕЛЬ</string>
     <string name="ai_local_model_download_button">СКАЧАТЬ ЛОКАЛЬНУЮ МОДЕЛЬ</string>
+
+    <string name="theme_violet">Фиолетовая</string>
 </resources>

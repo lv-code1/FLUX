@@ -7858,5 +7858,6 @@
   "ai_local_model_downloaded": "The model (~330 MB) is on this device. It needs additional memory while running.",
   "ai_local_model_download_prompt": "Install the free local Qwen3 model (~330 MB). After download, chat works without an API or internet connection.",
   "ai_local_model_start_button": "START LOCAL MODEL",
-  "ai_local_model_download_button": "DOWNLOAD LOCAL MODEL"
+  "ai_local_model_download_button": "DOWNLOAD LOCAL MODEL",
+  "theme_violet": "Violet"
 }

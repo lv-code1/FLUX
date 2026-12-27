@@ -23,7 +23,7 @@ class ThemeChoiceTest {
         }
     }
 
-    @Test fun newInstallsStartOnFluxByDefault() {
+    @Test fun newInstallsStartInVioletByDefault() {
         assertEquals("Violet", Themes.firstChoice(null, 0, false))
         assertEquals("Violet", Themes.firstChoice(null, 2, false))
         assertEquals("Violet", Themes.firstChoice(null, 1, false))

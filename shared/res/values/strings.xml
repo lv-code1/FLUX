@@ -3690,4 +3690,6 @@
     <string name="ai_local_model_download_prompt">Install the free local Qwen3 model (~330 MB). After download, chat works without an API or internet connection.</string>
     <string name="ai_local_model_start_button">START LOCAL MODEL</string>
     <string name="ai_local_model_download_button">DOWNLOAD LOCAL MODEL</string>
+
+    <string name="theme_violet">Violet</string>
 </resources>

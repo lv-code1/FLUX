@@ -536,6 +536,7 @@ class AppSettings(private val context: Context) {
     val themeLabel: UiText get() = themes.firstOrNull { it.first == themeState }?.second ?: builtInThemeName(Themes.DEFAULT)
 
     private fun builtInThemeName(id: String) = when (id) {
+        "Violet" -> txt(R.string.theme_violet)
         "Daylight" -> txt(R.string.theme_daylight)
         "LightGreen" -> txt(R.string.theme_light_green)
         "Dark" -> txt(R.string.theme_dark)
