@@ -112,8 +112,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
     }
     val chatListState = rememberLazyListState()
     var prompt by remember { mutableStateOf("") }
-    val activeStyleState: androidx.compose.runtime.MutableState<AiEditStyle?> = remember { mutableStateOf(null) }
-    var activeStyle by activeStyleState
+    var activeStyle by remember { mutableStateOf<AiEditStyle?>(null) }
     var targetDurationMs by remember { mutableStateOf<Long?>(null) }
     var thinking by remember { mutableStateOf(false) }
     var streamingText by remember { mutableStateOf("") }
