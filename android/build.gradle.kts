@@ -232,6 +232,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     implementation("io.github.kyant0:backdrop:2.0.1")
     implementation("org.dyn4j:dyn4j:5.0.2")
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))

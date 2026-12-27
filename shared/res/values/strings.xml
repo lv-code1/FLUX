@@ -3680,4 +3680,6 @@
 
     <string name="ai_edit_chat_subtitle">Your creative editing companion</string>
     <string name="ai_edit_chat_thinking">Thinking through your edit…</string>
+
+    <string name="ai_edit_chat_model_error">The local model could not finish this reply. Try again or use the offline planner.</string>
 </resources>

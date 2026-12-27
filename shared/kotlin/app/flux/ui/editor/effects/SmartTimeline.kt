@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -41,6 +42,8 @@ import app.flux.R
 import app.flux.editor.EditorState
 import app.flux.ui.AppDialog
 import app.flux.ui.editor.AiEditPlanner
+import app.flux.ai.AiChatBackends
+import app.flux.ai.AiChatState
 import app.flux.ui.editor.SmartTimelinePlanner
 import app.flux.ui.home.DialogPill
 import app.flux.ui.theme.Am
@@ -105,6 +108,10 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
     var targetDurationMs by remember { mutableStateOf<Long?>(null) }
     var thinking by remember { mutableStateOf(false) }
     val chatScope = rememberCoroutineScope()
+    val runtime = remember { AiChatBackends.current }
+    val idleRuntimeState = remember { MutableStateFlow(AiChatState()) }
+    val runtimeState by (runtime?.state ?: idleRuntimeState).collectAsState()
+    var streamingText by remember { mutableStateOf("") }
 
     val scene = state.scene
     val editableLayers = scene.layers.filterNot { it.timingLocked }
@@ -126,10 +133,25 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         if (reply.durationMs != null) targetDurationMs = reply.durationMs
         prompt = ""
         thinking = true
+        streamingText = ""
         chatScope.launch {
-            delay(520)
-            messages += AiEditChatEntry(user = false, reply = reply)
-            thinking = false
+            try {
+                if (runtime != null && runtimeState.ready) {
+                    runtime.sendMessage(command) { token -> streamingText = (streamingText + token).take(5000) }
+                    messages += AiEditChatEntry(user = false, text = streamingText.trim().ifEmpty { "…" })
+                } else {
+                    delay(520)
+                    messages += AiEditChatEntry(user = false, reply = reply)
+                }
+            } catch (failure: Exception) {
+                messages += AiEditChatEntry(
+                    user = false,
+                    text = failure.localizedMessage?.take(300) ?: stringResource(R.string.ai_edit_chat_model_error),
+                )
+            } finally {
+                streamingText = ""
+                thinking = false
+            }
         }
     }
 
@@ -162,9 +184,15 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         messages.forEach { entry -> AiEditChatBubble(entry) }
-                        if (thinking) AiEditThinkingRow()
+                        if (thinking && streamingText.isEmpty()) AiEditThinkingRow()
+                        if (thinking && streamingText.isNotEmpty()) AiEditChatBubble(AiEditChatEntry(user = false, text = streamingText))
                     }
                 }
+                if (runtime != null) AiLocalModelCard(
+                    state = runtimeState,
+                    onDownload = { chatScope.launch { runCatching { runtime.downloadModel() } } },
+                    onLoad = { chatScope.launch { runCatching { runtime.loadModel() } } },
+                )
                 OutlinedTextField(
                     value = prompt,
                     onValueChange = { next -> prompt = next.take(500) },
@@ -253,6 +281,45 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
         },
         containerColor = Am.Field,
     )
+}
+
+@Composable
+private fun AiLocalModelCard(state: AiChatState, onDownload: () -> Unit, onLoad: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFF21172F)).border(1.dp, Color(0xFF674A91), RoundedCornerShape(14.dp)).padding(11.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        when {
+            state.ready -> Text("✦ Локальная модель активна · запросы остаются на устройстве", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+            state.loading -> {
+                Text("Запускаю FLUX AI на устройстве…", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+                androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
+            }
+            state.downloadProgress != null -> {
+                Text("Скачиваю модель · ${(state.downloadProgress * 100).toInt()}%", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+                androidx.compose.material3.LinearProgressIndicator(progress = { state.downloadProgress }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
+            }
+            state.downloaded -> Text(
+                "Модель (~330 МБ) уже на устройстве. Во время работы ей потребуется дополнительная оперативная память.",
+                color = Color(0xFFC4B5FD), fontSize = 11.sp, lineHeight = 15.sp,
+            )
+            else -> Text(
+                "Подключи бесплатную локальную модель Qwen3 (~330 МБ). После загрузки чат работает без API и интернета.",
+                color = Color(0xFFC4B5FD), fontSize = 11.sp, lineHeight = 15.sp,
+            )
+        }
+        state.error?.let { Text(it, color = Am.Warning, fontSize = 11.sp, lineHeight = 15.sp) }
+        if (!state.ready && !state.loading && state.downloadProgress == null) {
+            Text(
+                if (state.downloaded) "ЗАПУСТИТЬ МОДЕЛЬ" else "СКАЧАТЬ ЛОКАЛЬНУЮ МОДЕЛЬ",
+                Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xFF7546B8))
+                    .clickable { if (state.downloaded) onLoad() else onDownload() }
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                color = Color.White, fontSize = 11.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            )
+        }
+    }
 }
 
 private data class AiEditChatEntry(

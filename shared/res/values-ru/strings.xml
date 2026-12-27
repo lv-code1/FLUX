@@ -3734,4 +3734,6 @@
 
     <string name="ai_edit_chat_subtitle">Твой помощник по монтажу</string>
     <string name="ai_edit_chat_thinking">Обдумываю монтаж…</string>
+
+    <string name="ai_edit_chat_model_error">Локальная модель не смогла завершить ответ. Попробуй ещё раз или используй офлайн-планировщик.</string>
 </resources>
