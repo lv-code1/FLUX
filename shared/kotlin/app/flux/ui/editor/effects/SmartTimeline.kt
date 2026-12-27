@@ -50,6 +50,9 @@ import app.flux.R
 import app.flux.editor.EditorState
 import app.flux.ui.AppDialog
 import app.flux.ui.editor.AiEditPlanner
+import app.flux.ui.editor.AiEditReply
+import app.flux.ui.editor.AiEditReplyKind
+import app.flux.ui.editor.AiEditStyle
 import app.flux.ai.AiChatBackends
 import app.flux.ai.AiChatState
 import app.flux.ui.editor.SmartTimelinePlanner
