@@ -483,7 +483,7 @@ private fun AiEditAvatar(modifier: Modifier = Modifier, thinking: Boolean = fals
     val pulse by transition.animateFloat(
         initialValue = 0.94f,
         targetValue = if (animated || thinking) 1.06f else 1f,
-        animationSpec = if (animated || thinking) infiniteRepeatable(tween(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse) else tween(0),
+        animationSpec = if (animated || thinking) infiniteRepeatable<Float>(animation = tween<Float>(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse) else tween<Float>(0),
     )
     val eyeOpen by animateFloatAsState(
         targetValue = if (thinking) 0.58f else 1f,
