@@ -1,0 +1,29 @@
+name: Inspect private FLUX training archive
+
+on:
+  push:
+    branches:
+      - flux/ai-edit-chat-skills
+
+permissions:
+  contents: read
+
+jobs:
+  transfer-private-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the private draft-release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H "Accept: application/octet-stream" "/repos/${GITHUB_REPOSITORY}/releases/assets/949632260" > flux-trained.zip
+          test -s flux-trained.zip
+          unzip -tq flux-trained.zip
+          stat -c "Archive bytes: %s" flux-trained.zip
+      - name: Upload a short-lived private inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flux-lora-inspection
+          path: flux-trained.zip
+          retention-days: 1
+          if-no-files-found: error
