@@ -481,9 +481,12 @@ private data class AiEditChatEntry(
 private fun AiEditAvatar(modifier: Modifier = Modifier, thinking: Boolean = false, animated: Boolean = true) {
     val transition = rememberInfiniteTransition()
     val pulse by transition.animateFloat(
-        initialValue = 0.94f,
+        initialValue = if (animated || thinking) 0.94f else 1f,
         targetValue = if (animated || thinking) 1.06f else 1f,
-        animationSpec = if (animated || thinking) infiniteRepeatable<Float>(animation = tween<Float>(1450, easing = FastOutSlowInEasing), repeatMode = RepeatMode.Reverse) else tween<Float>(0),
+        animationSpec = infiniteRepeatable<Float>(
+            animation = tween<Float>(1450, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
     )
     val eyeOpen by animateFloatAsState(
         targetValue = if (thinking) 0.58f else 1f,
