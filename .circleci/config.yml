@@ -1,0 +1,75 @@
+version: 2.1
+
+jobs:
+  build-android-apk:
+    docker:
+      - image: debian:trixie
+    resource_class: medium+
+    working_directory: ~/project
+    steps:
+      - checkout
+      - run:
+          name: Install build prerequisites
+          command: |
+            set -e
+            apt-get update
+            apt-get install -y --no-install-recommends \
+              git ca-certificates curl unzip xz-utils bzip2 python3 \
+              build-essential clang lld ninja-build openjdk-21-jdk-headless
+            export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+            echo "export JAVA_HOME=$JAVA_HOME" >> "$BASH_ENV"
+            echo 'export ANDROID_HOME=/opt/android-sdk' >> "$BASH_ENV"
+            echo 'export ANDROID_SDK_ROOT=/opt/android-sdk' >> "$BASH_ENV"
+            echo 'export ANDROID_NDK=/opt/android-sdk/ndk/30.0.16248370' >> "$BASH_ENV"
+            echo 'export PATH=$JAVA_HOME/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:$PATH' >> "$BASH_ENV"
+      - run:
+          name: Install Android SDK and NDK
+          command: |
+            set -e
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            curl -fsSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            echo '2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  /tmp/cmdline-tools.zip' | sha256sum -c -
+            mkdir -p /tmp/android-cmdline
+            unzip -q /tmp/cmdline-tools.zip -d /tmp/android-cmdline
+            mv /tmp/android-cmdline/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+            set +o pipefail
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+            set -o pipefail
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+              "platform-tools" \
+              "platforms;android-37.0" \
+              "build-tools;37.0.0" \
+              "cmake;3.31.6" \
+              "ndk;30.0.16248370"
+      - run:
+          name: Prepare source and native dependencies
+          command: |
+            set -e
+            git submodule sync
+            git submodule update --init --recursive
+            rm -rf third_party/whisper.cpp/models \
+              third_party/whisper.cpp/examples \
+              third_party/whisper.cpp/bindings \
+              third_party/ncnn/examples \
+              third_party/ncnn/benchmark \
+              third_party/ncnn/python \
+              third_party/ncnn/images
+            echo "org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64" >> gradle.properties
+      - run:
+          name: Build Skia native libraries
+          no_output_timeout: 30m
+          command: |
+            set -e
+            tools/build_skia.sh
+      - run:
+          name: Build FLUX debug APK
+          no_output_timeout: 30m
+          command: |
+            set -e
+            ./gradlew :app:assembleFossDebug --no-daemon
+      - store_artifacts:
+          path: android/build/outputs/apk/foss/debug
+          destination: flux-debug-apk
+      - store_artifacts:
+          path: android/build/reports
+          destination: android-build-reports
