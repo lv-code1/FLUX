@@ -73,3 +73,8 @@ jobs:
       - store_artifacts:
           path: android/build/reports
           destination: android-build-reports
+
+workflows:
+  build-flux:
+    jobs:
+      - build-android-apk
