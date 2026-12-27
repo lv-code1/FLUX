@@ -39,6 +39,8 @@ internal enum class AiEditStyle(
         setOf("aesthetic", "ambient edit", "lofi", "эстетич", "атмосферн", "лоуфай")),
     Dynamic(R.string.ai_edit_style_dynamic, R.string.ai_edit_guide_dynamic, 420L,
         setOf("fast edit", "dynamic edit", "динамичный монтаж", "быстрый эдит", "энергичный монтаж")),
+    Mixed(R.string.ai_edit_style_mixed, R.string.ai_edit_guide_mixed, 1100L,
+        setOf("mix styles", "mixed style", "blend styles", "combine styles", "смешай стили", "смешать стили", "сочетай стили", "смешанный монтаж", "микс стилей")),
     Balanced(R.string.ai_edit_style_balanced, R.string.ai_edit_guide_balanced, 1200L, emptySet()),
 }
 
@@ -79,8 +81,10 @@ internal object AiEditPlanner {
         return AiEditReply(AiEditReplyKind.Plan, style, duration)
     }
 
-    private fun styleFor(text: String): AiEditStyle? =
-        AiEditStyle.values().firstOrNull { style -> style.keywords.any(text::contains) }
+    private fun styleFor(text: String): AiEditStyle? {
+        if (AiEditStyle.Mixed.keywords.any(text::contains)) return AiEditStyle.Mixed
+        return AiEditStyle.values().firstOrNull { style -> style.keywords.any(text::contains) }
+    }
 
     private fun isHelpRequest(text: String): Boolean =
         listOf("help", "what can you do", "what styles", "show styles", "что ты умеешь", "что умеешь",

@@ -13,6 +13,10 @@ class AiEditPlannerTest {
         assertEquals(AiEditStyle.Documentary, AiEditPlanner.reply("документальный разбор").style)
     }
 
+    @Test fun mixedStylesAreDetectedBeforeIndividualGenres() {
+        assertEquals(AiEditStyle.Mixed, AiEditPlanner.reply("смешай кинематографичный стиль и игровой монтаж").style)
+    }
+
     @Test fun acceptsExplicitDurationAndDecimalComma() {
         val reply = AiEditPlanner.reply("делай каждый слой по 1,25 секунды")
         assertEquals(1250L, reply.durationMs)

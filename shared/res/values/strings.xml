@@ -3675,4 +3675,6 @@
     <string name="ai_edit_style_balanced">Balanced</string>
     <string name="ai_edit_guide_balanced">Vary shot length to fit the content. Use each cut to clarify a new action, idea or emotional beat.</string>
 
+    <string name="ai_edit_style_mixed">Mixed styles</string>
+    <string name="ai_edit_guide_mixed">Blend styles by section: establish context calmly, accelerate for action, and keep a coherent visual language across the change.</string>
 </resources>

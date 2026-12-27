@@ -3729,4 +3729,6 @@
     <string name="ai_edit_style_balanced">Сбалансированный</string>
     <string name="ai_edit_guide_balanced">Меняй длину планов под содержание. Каждая склейка должна прояснять новое действие, мысль или эмоциональный момент.</string>
 
+    <string name="ai_edit_style_mixed">Смешение стилей</string>
+    <string name="ai_edit_guide_mixed">Сочетай стили по разделам: спокойно задай контекст, ускорься в момент действия и сохрани общую визуальную стилистику.</string>
 </resources>

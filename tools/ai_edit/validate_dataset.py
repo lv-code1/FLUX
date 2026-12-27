@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the small, human-authored FLUX AI Edit bootstrap corpus."""
+"""Validate the FLUX AI Edit JSONL corpora before training or evaluation."""
 from __future__ import annotations
 
 import json
@@ -14,7 +14,7 @@ ALLOWED_STYLES = {
 REQUIRED_PLAN = {"hook", "cut_rule", "visual_rules", "audio_rules", "caption_rules"}
 
 
-def validate(path: Path) -> int:
+def validate(path: Path, expected_split: str, expected_source: str) -> int:
     seen: set[str] = set()
     count = 0
     for line_number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -36,8 +36,8 @@ def validate(path: Path) -> int:
 
         if item["style"] not in ALLOWED_STYLES:
             raise ValueError(f"{path}:{line_number}: unknown style {item['style']!r}")
-        if item["task"] != "edit_plan" or item["split"] not in {"bootstrap", "train", "validation", "test"}:
-            raise ValueError(f"{path}:{line_number}: unsupported task or split")
+        if item["task"] != "edit_plan" or item["split"] != expected_split:
+            raise ValueError(f"{path}:{line_number}: unexpected task or split")
         if not isinstance(item["prompt"], str) or len(item["prompt"].strip()) < 8:
             raise ValueError(f"{path}:{line_number}: prompt is too short")
 
@@ -45,26 +45,43 @@ def validate(path: Path) -> int:
         missing_plan = REQUIRED_PLAN - plan.keys()
         if missing_plan:
             raise ValueError(f"{path}:{line_number}: missing plan fields: {sorted(missing_plan)}")
+        if not all(isinstance(plan[key], str) and plan[key].strip() for key in ("hook", "cut_rule")):
+            raise ValueError(f"{path}:{line_number}: hook and cut_rule must be non-empty strings")
         for key in ("visual_rules", "audio_rules", "caption_rules"):
-            if not isinstance(plan[key], list) or not plan[key] or not all(isinstance(v, str) and v for v in plan[key]):
+            if not isinstance(plan[key], list) or not plan[key] or not all(isinstance(v, str) and v.strip() for v in plan[key]):
                 raise ValueError(f"{path}:{line_number}: {key} must be a non-empty list of strings")
 
         source = item["source"]
-        if source.get("kind") != "human_authored_bootstrap" or source.get("media_retained") is not False:
-            raise ValueError(f"{path}:{line_number}: bootstrap records must not retain source media")
+        if source.get("kind") != expected_source or source.get("media_retained") is not False:
+            raise ValueError(f"{path}:{line_number}: invalid source provenance or retained media")
         if source.get("license") != "Apache-2.0":
             raise ValueError(f"{path}:{line_number}: unexpected dataset record license")
         count += 1
 
     if count == 0:
         raise ValueError(f"{path}: no examples found")
-    print(f"OK: {count} AI Edit bootstrap examples")
+    print(f"OK: {count} {expected_split} examples in {path}")
     return count
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parent
+    train = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "seed.jsonl"
+    evaluation = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "eval.jsonl"
+    train_count = validate(train, "bootstrap", "human_authored_bootstrap")
+    eval_count = validate(evaluation, "validation", "human_authored_holdout")
+    train_ids = {json.loads(line)["id"] for line in train.read_text(encoding="utf-8").splitlines() if line.strip()}
+    eval_ids = {json.loads(line)["id"] for line in evaluation.read_text(encoding="utf-8").splitlines() if line.strip()}
+    overlap = train_ids & eval_ids
+    if overlap:
+        raise ValueError("train/validation id overlap: " + ", ".join(sorted(overlap)))
+    print(f"OK: {train_count} train + {eval_count} validation examples; IDs are disjoint")
+    return 0
 
 
 if __name__ == "__main__":
     try:
-        validate(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("seed.jsonl"))
+        raise SystemExit(main())
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr)
         raise SystemExit(1)

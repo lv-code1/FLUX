@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FLUX AI Edit Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "intent",
+    "style",
+    "target_interval_ms",
+    "assistant_message",
+    "edit_plan",
+    "requires_user_review",
+    "source_media_changed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "intent": {
+      "const": "edit_plan"
+    },
+    "style": {
+      "enum": [
+        "gaming",
+        "amv_velocity",
+        "music_video",
+        "cinematic",
+        "vlog",
+        "short_form",
+        "tutorial",
+        "podcast_interview",
+        "documentary",
+        "travel",
+        "product_commercial",
+        "sports",
+        "comedy_meme",
+        "aesthetic",
+        "dynamic",
+        "mixed"
+      ]
+    },
+    "target_interval_ms": {
+      "type": "integer",
+      "minimum": 150,
+      "maximum": 10000
+    },
+    "assistant_message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "edit_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hook",
+        "cut_rule",
+        "visual_rules",
+        "audio_rules",
+        "caption_rules"
+      ],
+      "properties": {
+        "hook": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "cut_rule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "visual_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "audio_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "caption_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        }
+      }
+    },
+    "requires_user_review": {
+      "const": true
+    },
+    "source_media_changed": {
+      "const": false
+    }
+  }
+}
