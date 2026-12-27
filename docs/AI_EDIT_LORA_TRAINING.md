@@ -25,4 +25,4 @@ Do not deploy the adapter just because training loss decreases. Require:
 4. Human review of every generated plan and real timeline preview.
 5. On-device latency, memory, thermal and battery tests on the supported Android range.
 
-These thresholds are proposed gates, not measured results. With only 16 train and 16 validation examples, use this first run to validate the pipeline only, not as evidence of general editing skill.
+These thresholds are proposed gates, not measured results. With only 32 train and 16 validation examples, use this first run to validate the pipeline only, not as evidence of general editing skill.

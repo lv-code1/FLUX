@@ -63,10 +63,24 @@ def main() -> None:
             )
         generated = tokenizer.decode(output[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True)
         data = parse_json(generated)
-        valid = isinstance(data, dict) and {
+        required = {
             "schema_version", "intent", "style", "target_interval_ms", "assistant_message",
             "edit_plan", "requires_user_review", "source_media_changed",
-        } <= data.keys()
+        }
+        plan = data.get("edit_plan") if isinstance(data, dict) else None
+        valid = (
+            isinstance(data, dict)
+            and required <= data.keys()
+            and data.get("schema_version") == 1
+            and data.get("intent") == "edit_plan"
+            and data.get("target_interval_ms") in range(150, 10001)
+            and isinstance(data.get("assistant_message"), str)
+            and isinstance(plan, dict)
+            and all(isinstance(plan.get(key), str) and plan[key] for key in ("hook", "cut_rule"))
+            and all(isinstance(plan.get(key), list) and plan[key] for key in ("visual_rules", "audio_rules", "caption_rules"))
+            and data.get("requires_user_review") is True
+            and data.get("source_media_changed") is False
+        )
         correct_style = valid and data["style"] == item["style"]
         schema_ok += int(valid)
         style_ok += int(correct_style)

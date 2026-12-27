@@ -10,7 +10,7 @@ FLUX contains human-authored summaries of general editing principles, not copied
 
 ## Current corpus
 
-- seed.jsonl: 16 bootstrap training examples covering 16 genres, including mixed-style edits.
+- seed.jsonl: 32 bootstrap training examples covering 16 genres, including mixed-style edits.
 - eval.jsonl: 16 separately authored holdout examples; prompt IDs do not overlap training IDs.
 - validate_dataset.py: validates both files, schema, provenance and split isolation.
 - response_schema.json: strict output contract that the Android client can validate before creating timeline changes.
