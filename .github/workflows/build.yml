@@ -27,7 +27,7 @@ on:
 
 jobs:
   foss-apk:
-    if: ${{ !inputs.diagnostic && github.ref_name != 'flux/ai-edit-chat-skills' }}
+    if: ${{ !inputs.diagnostic }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     container: debian:trixie
