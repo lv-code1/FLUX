@@ -111,6 +111,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
     val runtime = remember { AiChatBackends.current }
     val idleRuntimeState = remember { MutableStateFlow(AiChatState()) }
     val runtimeState by (runtime?.state ?: idleRuntimeState).collectAsState()
+    val modelErrorText = stringResource(R.string.ai_edit_chat_model_error)
     var streamingText by remember { mutableStateOf("") }
 
     val scene = state.scene
@@ -146,7 +147,7 @@ private fun SmartTimelineDialog(state: EditorState, onDismiss: () -> Unit) {
             } catch (failure: Exception) {
                 messages += AiEditChatEntry(
                     user = false,
-                    text = failure.localizedMessage?.take(300) ?: stringResource(R.string.ai_edit_chat_model_error),
+                    text = failure.localizedMessage?.take(300) ?: modelErrorText,
                 )
             } finally {
                 streamingText = ""
@@ -297,8 +298,9 @@ private fun AiLocalModelCard(state: AiChatState, onDownload: () -> Unit, onLoad:
                 androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
             }
             state.downloadProgress != null -> {
-                Text("Скачиваю модель · ${(state.downloadProgress * 100).toInt()}%", color = Color(0xFFC4B5FD), fontSize = 11.sp)
-                androidx.compose.material3.LinearProgressIndicator(progress = { state.downloadProgress }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
+                val progress = state.downloadProgress.coerceIn(0f, 1f)
+                Text("Скачиваю модель · ${(progress * 100).toInt()}%", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+                androidx.compose.material3.LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
             }
             state.downloaded -> Text(
                 "Модель (~330 МБ) уже на устройстве. Во время работы ей потребуется дополнительная оперативная память.",
