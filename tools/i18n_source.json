@@ -7851,5 +7851,12 @@
   "your_video_ended_early_so_its": "Your video ended early, so its last frame is held.\nSwap in a longer clip for a cleaner result.",
   "ai_edit_chat_subtitle": "Your creative editing companion",
   "ai_edit_chat_thinking": "Thinking through your edit…",
-  "ai_edit_chat_model_error": "The local model could not finish this reply. Try again or use the offline planner."
+  "ai_edit_chat_model_error": "The local model could not finish this reply. Try again or use the offline planner.",
+  "ai_local_model_active": "✦ Local model active · prompts stay on this device",
+  "ai_local_model_starting": "Starting FLUX AI on this device…",
+  "ai_local_model_progress": "Downloading model · %1$d%%",
+  "ai_local_model_downloaded": "The model (~330 MB) is on this device. It needs additional memory while running.",
+  "ai_local_model_download_prompt": "Install the free local Qwen3 model (~330 MB). After download, chat works without an API or internet connection.",
+  "ai_local_model_start_button": "START LOCAL MODEL",
+  "ai_local_model_download_button": "DOWNLOAD LOCAL MODEL"
 }

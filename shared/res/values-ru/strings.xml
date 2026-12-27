@@ -3736,4 +3736,12 @@
     <string name="ai_edit_chat_thinking">Обдумываю монтаж…</string>
 
     <string name="ai_edit_chat_model_error">Локальная модель не смогла завершить ответ. Попробуй ещё раз или используй офлайн-планировщик.</string>
+
+    <string name="ai_local_model_active">✦ Локальная модель активна · запросы остаются на устройстве</string>
+    <string name="ai_local_model_starting">Запускаю FLUX AI на устройстве…</string>
+    <string name="ai_local_model_progress">Скачиваю модель · %1$d%%</string>
+    <string name="ai_local_model_downloaded">Модель (~330 МБ) сохранена на устройстве. Во время работы требуется дополнительная оперативная память.</string>
+    <string name="ai_local_model_download_prompt">Установи бесплатную локальную модель Qwen3 (~330 МБ). После загрузки чат работает без API и интернета.</string>
+    <string name="ai_local_model_start_button">ЗАПУСТИТЬ МОДЕЛЬ</string>
+    <string name="ai_local_model_download_button">СКАЧАТЬ ЛОКАЛЬНУЮ МОДЕЛЬ</string>
 </resources>

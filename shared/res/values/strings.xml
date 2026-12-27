@@ -3682,4 +3682,12 @@
     <string name="ai_edit_chat_thinking">Thinking through your edit…</string>
 
     <string name="ai_edit_chat_model_error">The local model could not finish this reply. Try again or use the offline planner.</string>
+
+    <string name="ai_local_model_active">✦ Local model active · prompts stay on this device</string>
+    <string name="ai_local_model_starting">Starting FLUX AI on this device…</string>
+    <string name="ai_local_model_progress">Downloading model · %1$d%%</string>
+    <string name="ai_local_model_downloaded">The model (~330 MB) is on this device. It needs additional memory while running.</string>
+    <string name="ai_local_model_download_prompt">Install the free local Qwen3 model (~330 MB). After download, chat works without an API or internet connection.</string>
+    <string name="ai_local_model_start_button">START LOCAL MODEL</string>
+    <string name="ai_local_model_download_button">DOWNLOAD LOCAL MODEL</string>
 </resources>

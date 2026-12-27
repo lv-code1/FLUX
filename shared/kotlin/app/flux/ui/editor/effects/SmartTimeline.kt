@@ -292,29 +292,29 @@ private fun AiLocalModelCard(state: AiChatState, onDownload: () -> Unit, onLoad:
         verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         when {
-            state.ready -> Text("✦ Локальная модель активна · запросы остаются на устройстве", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+            state.ready -> Text(stringResource(R.string.ai_local_model_active), color = Color(0xFFC4B5FD), fontSize = 11.sp)
             state.loading -> {
-                Text("Запускаю FLUX AI на устройстве…", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+                Text(stringResource(R.string.ai_local_model_starting), color = Color(0xFFC4B5FD), fontSize = 11.sp)
                 androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
             }
             state.downloadProgress != null -> {
                 val progress = state.downloadProgress.coerceIn(0f, 1f)
-                Text("Скачиваю модель · ${(progress * 100).toInt()}%", color = Color(0xFFC4B5FD), fontSize = 11.sp)
+                Text(stringResource(R.string.ai_local_model_progress, (progress * 100).toInt()), color = Color(0xFFC4B5FD), fontSize = 11.sp)
                 androidx.compose.material3.LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Color(0xFFA78BFA))
             }
             state.downloaded -> Text(
-                "Модель (~330 МБ) уже на устройстве. Во время работы ей потребуется дополнительная оперативная память.",
+                stringResource(R.string.ai_local_model_downloaded),
                 color = Color(0xFFC4B5FD), fontSize = 11.sp, lineHeight = 15.sp,
             )
             else -> Text(
-                "Подключи бесплатную локальную модель Qwen3 (~330 МБ). После загрузки чат работает без API и интернета.",
+                stringResource(R.string.ai_local_model_download_prompt),
                 color = Color(0xFFC4B5FD), fontSize = 11.sp, lineHeight = 15.sp,
             )
         }
         state.error?.let { Text(it, color = Am.Warning, fontSize = 11.sp, lineHeight = 15.sp) }
         if (!state.ready && !state.loading && state.downloadProgress == null) {
             Text(
-                if (state.downloaded) "ЗАПУСТИТЬ МОДЕЛЬ" else "СКАЧАТЬ ЛОКАЛЬНУЮ МОДЕЛЬ",
+                if (state.downloaded) stringResource(R.string.ai_local_model_start_button) else stringResource(R.string.ai_local_model_download_button),
                 Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xFF7546B8))
                     .clickable { if (state.downloaded) onLoad() else onDownload() }
                     .padding(horizontal = 12.dp, vertical = 9.dp),
