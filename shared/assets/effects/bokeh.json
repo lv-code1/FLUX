@@ -1,0 +1,185 @@
+{
+  "id": "bokeh",
+  "name": "Bokeh",
+  "category": "blur",
+  "description": "FLUX-native lens bokeh approximation with eight aperture geometries, highlight shaping, blur angle/ratio and camera-focus controls. The current effect input contract does not accept a separate custom blur-map layer; map source is derived from image luminance or alpha.",
+  "attribution": "Visual/functional reference: Bokeh — Maxon, Red Giant Universe. Independently implemented for FLUX; no Maxon source code, binaries, proprietary shaders or preset files are included.",
+  "presets": [
+    {
+      "name": "Soft Circular",
+      "values": {
+        "shape": 2,
+        "blurAmount": 120,
+        "highlightBoost": 30,
+        "bokehRatio": 50
+      }
+    },
+    {
+      "name": "Cinema Anamorphic",
+      "values": {
+        "shape": 7,
+        "blurAmount": 260,
+        "highlightBoost": 75,
+        "bokehRatio": 82
+      }
+    },
+    {
+      "name": "Star Highlights",
+      "values": {
+        "shape": 7,
+        "blurAmount": 210,
+        "highlightBoost": 90,
+        "bokehRatio": 50
+      }
+    },
+    {
+      "name": "Vintage Lens",
+      "values": {
+        "shape": 4,
+        "blurAmount": 90,
+        "highlightBoost": 10,
+        "bokehRatio": 38
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "shape",
+      "label": "Bokeh Shape",
+      "type": "choice",
+      "default": 2,
+      "options": [
+        "Triangle",
+        "Square",
+        "Circle",
+        "Pentagon",
+        "Hexagon",
+        "Heptagon",
+        "Octagon",
+        "Star"
+      ]
+    },
+    {
+      "id": "blurAmount",
+      "label": "Blur Amount",
+      "type": "float",
+      "default": 120,
+      "min": 0,
+      "max": 600,
+      "step": 1
+    },
+    {
+      "id": "blurAngle",
+      "label": "Blur Angle",
+      "type": "angle",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "step": 1
+    },
+    {
+      "id": "highlightBoost",
+      "label": "Highlight Boost",
+      "type": "float",
+      "default": 60,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "bokehRatio",
+      "label": "Bokeh Ratio",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "focusEnabled",
+      "label": "Enable Camera Focus",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "focusX",
+      "label": "Focus Position X",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "focusY",
+      "label": "Focus Position Y",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "focusSize",
+      "label": "Focus Size",
+      "type": "float",
+      "default": 0.25,
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "id": "focalLength",
+      "label": "Focal Length",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "attenuation",
+      "label": "Focus Attenuation",
+      "type": "float",
+      "default": 37,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "aspectRatio",
+      "label": "Focus Aspect Ratio",
+      "type": "float",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "invertMap",
+      "label": "Invert Blur Map",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "mapSource",
+      "label": "Blur Map Source",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Image Luminance",
+        "Image Alpha"
+      ]
+    },
+    {
+      "id": "highlightThreshold",
+      "label": "Highlight Threshold",
+      "type": "float",
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    }
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float shape;\nuniform float blurAmount;\nuniform float blurAngle;\nuniform float highlightBoost;\nuniform float bokehRatio;\nuniform float focusEnabled;\nuniform float focusX;\nuniform float focusY;\nuniform float focusSize;\nuniform float focalLength;\nuniform float attenuation;\nuniform float aspectRatio;\nuniform float invertMap;\nuniform float mapSource;\nuniform float highlightThreshold;\nfloat polygonRadius(float a,float sides){\n float sector=6.2831853/max(sides,3.0);\n float local=mod(a+sector*0.5,sector)-sector*0.5;\n return cos(sector*0.5)/max(cos(local),0.05);\n}\nfloat shapeMask(float2 v){\n float a=atan(v.y,v.x);\n float sides=shape<0.5?3.0:(shape<1.5?4.0:(shape<2.5?64.0:(shape<3.5?5.0:(shape<4.5?6.0:(shape<5.5?7.0:(shape<6.5?8.0:5.0)))));\n float r=length(v);\n float bound=polygonRadius(a,sides);\n if(shape>6.5){float star=0.62+0.38*cos(a*5.0);bound*=star;}\n return 1.0-smoothstep(bound-0.08,bound+0.02,r);\n}\nhalf4 readB(float2 p){return image.eval(clamp(p,float2(0.5),max(size-0.5,float2(0.5))));}\nhalf4 main(float2 coord){\n half4 center=readB(coord);\n float2 uv=coord/max(size,float2(1.0));\n float2 focusDelta=(uv-float2(focusX,focusY));\n float focusDist=length(float2(focusDelta.x*(1.0+max(aspectRatio,0.0)/100.0),focusDelta.y*(1.0+max(-aspectRatio,0.0)/100.0)));\n float focusMask=focusEnabled>0.5?smoothstep(focusSize,focusSize+max(attenuation/100.0,0.001),focusDist):1.0;\n float map=mapSource<0.5?dot(float3(center.rgb),float3(0.2126,0.7152,0.0722)):float(center.a);\n if(invertMap>0.5)map=1.0-map;\n float depth=focusEnabled>0.5?mix(map,focusMask,clamp(focalLength/100.0,0.0,1.0)):map;\n float radius=(blurAmount/600.0)*min(size.x,size.y)*0.12*max(depth,0.0);\n float boost=max(0.0,highlightBoost/100.0);\n half4 accum=half4(0.0); float total=0.0;\n float ang=radians(blurAngle);\n for(int i=0;i<16;i++){\n   float a=6.2831853*(float(i)/16.0)+ang;\n   float2 v=float2(cos(a),sin(a));\n   v.x*=mix(0.45,1.55,bokehRatio/100.0);\n   float2 off=v*radius;\n   half4 s=readB(coord+off);\n   float lum=dot(float3(s.rgb),float3(0.2126,0.7152,0.0722));\n   float weight=1.0+max(lum-highlightThreshold,0.0)*(1.0+boost*4.0);\n   accum+=s*half(weight); total+=weight;\n }\n half4 blurred=accum/half(max(total,0.001));\n float centerLum=dot(float3(center.rgb),float3(0.2126,0.7152,0.0722));\n float highlight=smoothstep(highlightThreshold-0.15,highlightThreshold+0.15,centerLum);\n float2 local=(coord- floor(coord/ max(radius,1.0))*max(radius,1.0))/max(radius,1.0)-0.5;\n float aperture=shapeMask(local*2.0);\n half3 sparkle=half3(center.rgb)*half(highlight*aperture*boost*0.35);\n return half4(mix(center.rgb,blurred.rgb,clamp(radius/ max(min(size.x,size.y)*0.12,1.0),0.0,1.0))+sparkle,center.a);\n}"
+}
