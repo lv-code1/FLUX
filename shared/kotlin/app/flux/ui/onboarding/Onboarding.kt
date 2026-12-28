@@ -154,7 +154,8 @@ fun LookStep(settings: AppSettings, onContinue: () -> Unit) {
         Heading(stringResource(R.string.theme_select))
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(12.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
             SystemLook(settings, Modifier.widthIn(max = cardWidth).fillMaxWidth())
-            Row(Modifier.widthIn(max = cardWidth).fillMaxWidth().weight(1f, fill = false), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Row(Modifier.widthIn(max = cardWidth).fillMaxWidth().weight(1f, fill = false), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                LookCard(settings, "Violet", app.flux.ui.theme.Palette.Violet, R.string.theme_violet, Modifier.weight(1f))
                 LookCard(settings, "FLUX", app.flux.ui.theme.Palette.FLUX, R.string.theme_light, Modifier.weight(1f))
                 LookCard(settings, "Dark", app.flux.ui.theme.Palette.Dark, R.string.theme_dark, Modifier.weight(1f))
             }
