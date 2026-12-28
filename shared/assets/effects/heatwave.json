@@ -1,0 +1,203 @@
+{
+  "id": "heatwave",
+  "name": "Heatwave",
+  "category": "distort",
+  "description": "Animated refractive heat shimmer with directional billowed or ridged turbulence, adjustable flow, blur, detail, mask and diagnostic output. Independent FLUX implementation based on the functional controls documented for Maxon Red Giant Universe Heatwave; not affiliated with or endorsed by Maxon.",
+  "attribution": "Visual/functional reference: Heatwave — Maxon, Red Giant Universe. The original effect is published by Maxon. This FLUX implementation is independently written; no Maxon source code, binaries, proprietary shaders or preset files are included.",
+  "params": [
+    {
+      "id": "waveType",
+      "label": "Wave Type",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Default",
+        "Billowed",
+        "Ridged"
+      ]
+    },
+    {
+      "id": "intensity",
+      "label": "Heat Intensity",
+      "type": "float",
+      "default": 22,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "flowDirection",
+      "label": "Flow Direction",
+      "type": "angle",
+      "default": 90,
+      "min": -360,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "id": "flowSpeed",
+      "label": "Flow Speed",
+      "type": "float",
+      "default": 19,
+      "min": 0,
+      "max": 100,
+      "step": 0.1
+    },
+    {
+      "id": "blurAmount",
+      "label": "Blur Amount",
+      "type": "float",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "heatSize",
+      "label": "Heat Size",
+      "type": "float",
+      "default": 36,
+      "min": 1,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "id": "heatDetail",
+      "label": "Heat Detail Amount",
+      "type": "float",
+      "default": 55,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "detailScale",
+      "label": "Heat Detail Scale",
+      "type": "float",
+      "default": 90,
+      "min": 0,
+      "max": 400,
+      "step": 1
+    },
+    {
+      "id": "blurSize",
+      "label": "Blur Size",
+      "type": "float",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "blurFeather",
+      "label": "Blur Feather",
+      "type": "float",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "blurDetail",
+      "label": "Blur Detail Amount",
+      "type": "float",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "blurDetailScale",
+      "label": "Blur Detail Scale",
+      "type": "float",
+      "default": 80,
+      "min": 0,
+      "max": 400,
+      "step": 1
+    },
+    {
+      "id": "maskShape",
+      "label": "Mask Shape",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Ellipse",
+        "Rectangle",
+        "Full Frame"
+      ]
+    },
+    {
+      "id": "maskX",
+      "label": "Mask Position X",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "maskY",
+      "label": "Mask Position Y",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "maskRadius",
+      "label": "Mask Radius",
+      "type": "float",
+      "default": 0.48,
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "id": "maskScale",
+      "label": "Mask Scale",
+      "type": "float",
+      "default": 1,
+      "min": 0.1,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "maskFeather",
+      "label": "Mask Feather",
+      "type": "float",
+      "default": 0.2,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "id": "maskInvert",
+      "label": "Invert Mask",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "heatBias",
+      "label": "Heat Bias",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "output",
+      "label": "Output",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Final Image",
+        "Distortion",
+        "Blur Map",
+        "Mask"
+      ]
+    }
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float waveType;\nuniform float intensity;\nuniform float flowDirection;\nuniform float flowSpeed;\nuniform float blurAmount;\nuniform float heatSize;\nuniform float heatDetail;\nuniform float detailScale;\nuniform float blurSize;\nuniform float blurFeather;\nuniform float blurDetail;\nuniform float blurDetailScale;\nuniform float maskShape;\nuniform float maskX;\nuniform float maskY;\nuniform float maskRadius;\nuniform float maskScale;\nuniform float maskFeather;\nuniform float maskInvert;\nuniform float heatBias;\nuniform float output;\nfloat hash21(float2 p) {\n    p = fract(p * float2(123.34, 456.21));\n    p += dot(p, p + 34.345);\n    return fract(p.x * p.y);\n}\nfloat noise21(float2 p) {\n    float2 i = floor(p);\n    float2 f = fract(p);\n    f = f * f * (3.0 - 2.0 * f);\n    float a = hash21(i);\n    float b = hash21(i + float2(1.0, 0.0));\n    float c = hash21(i + float2(0.0, 1.0));\n    float d = hash21(i + float2(1.0, 1.0));\n    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);\n}\nfloat fbm(float2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 5; ++i) {\n        v += noise21(p) * a;\n        p = p * 2.03 + 17.1;\n        a *= 0.5;\n    }\n    return v;\n}\nfloat maskValue(float2 uv) {\n    float2 q = (uv - float2(maskX, maskY)) / max(maskScale, 0.001);\n    float d = maskShape < 0.5 ? length(q) : max(abs(q.x), abs(q.y));\n    float edge = maskShape > 1.5 ? 1.0 : 1.0 - smoothstep(maskRadius, maskRadius + max(maskFeather, 0.001), d);\n    return maskInvert > 0.5 ? 1.0 - edge : edge;\n}\nhalf4 sampleSafe(float2 p) {\n    return image.eval(clamp(p, float2(0.5), max(size - 0.5, float2(0.5))));\n}\nhalf4 main(float2 coord) {\n    float2 uv = coord / max(size, float2(1.0));\n    float mask = maskValue(uv);\n    float2 direction = float2(cos(radians(flowDirection)), sin(radians(flowDirection)));\n    float t = time * (flowSpeed / 100.0) * 2.0;\n    float scale = max(heatSize, 1.0) / 32.0;\n    float detail = detailScale / 100.0;\n    float2 p = uv * scale + direction * t;\n    float n1 = fbm(p + float2(detail * 0.7, 0.0));\n    float n2 = fbm(p * (1.3 + detail) - direction.yx * t * 0.7);\n    float ridged = 1.0 - abs(n1 * 2.0 - 1.0);\n    float billowed = smoothstep(0.12, 0.9, n1);\n    float wave = waveType < 0.5 ? n1 : (waveType < 1.5 ? billowed : ridged);\n    float fine = (n2 - 0.5) * (heatDetail / 100.0);\n    float bias = 1.0 - heatBias / 100.0;\n    float strength = (intensity / 100.0) * bias * mask;\n    float displacement = (wave - 0.5 + fine) * strength * min(size.x, size.y) * 0.18;\n    float2 offset = direction * displacement + direction.yx * ((n2 - 0.5) * strength * min(size.x, size.y) * 0.08);\n    float blurNoise = fbm(uv * max(blurDetailScale, 1.0) / 100.0 + t * 0.3);\n    float blurRadius = (blurAmount / 100.0) * (blurSize / 100.0) * (0.25 + blurNoise * (blurDetail / 100.0)) * 8.0 * mask;\n    half4 base = sampleSafe(coord + offset);\n    half4 a = sampleSafe(coord + offset + direction * blurRadius);\n    half4 b = sampleSafe(coord + offset - direction * blurRadius);\n    half4 result = (base * 2.0 + a + b) * 0.25;\n    float featherMix = clamp(blurFeather / 100.0, 0.0, 1.0);\n    result = mix(base, result, clamp(blurAmount / 100.0, 0.0, 1.0) * (1.0 - featherMix * 0.35));\n    if (output > 0.5 && output < 1.5) return half4(half3(float3(0.5 + offset.x / max(size.x,1.0)*4.0, 0.5 + offset.y / max(size.y,1.0)*4.0, wave)), 1.0);\n    if (output > 1.5 && output < 2.5) return half4(half3(blurRadius / 8.0), 1.0);\n    if (output > 2.5) return half4(half3(mask), 1.0);\n    return result;\n}"
+}

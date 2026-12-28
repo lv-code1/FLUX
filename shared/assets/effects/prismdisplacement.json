@@ -1,0 +1,174 @@
+{
+  "id": "prismdisplacement",
+  "name": "Prism Displacement",
+  "category": "distort",
+  "description": "FLUX-native prism refraction driven by a luminance/alpha map derived from the current image. Includes channel-specific refraction, map levels, lighting, edge wrapping and map diagnostics. A separate external displacement-layer input is not yet supported by the current effect contract.",
+  "attribution": "Visual/functional reference: Prism Displacement — Maxon, Red Giant Universe. Independently implemented for FLUX; no Maxon source code, binaries, proprietary shaders or preset files are included.",
+  "params": [
+    {
+      "id": "sourceMode",
+      "label": "Map Source",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Luminance",
+        "Alpha · Gray",
+        "Alpha · Black"
+      ]
+    },
+    {
+      "id": "glassRefraction",
+      "label": "Glass Refraction",
+      "type": "float",
+      "default": 1.5,
+      "min": 0,
+      "max": 10,
+      "step": 0.01
+    },
+    {
+      "id": "refractiveIndex",
+      "label": "Refractive Index",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.01
+    },
+    {
+      "id": "mapSoften",
+      "label": "Soften Displacement Map",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    {
+      "id": "redRefraction",
+      "label": "Red Refraction",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "greenRefraction",
+      "label": "Green Refraction",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "blueRefraction",
+      "label": "Blue Refraction",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "blackLevel",
+      "label": "Map Black Level",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "whiteLevel",
+      "label": "Map White Level",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "gamma",
+      "label": "Map Gamma",
+      "type": "float",
+      "default": 1,
+      "min": 0.1,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "lightX",
+      "label": "Light X",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "lightY",
+      "label": "Light Y",
+      "type": "float",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "lightZ",
+      "label": "Light Z",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "step": 0.01
+    },
+    {
+      "id": "diffuse",
+      "label": "Diffuse Light",
+      "type": "float",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "id": "stretchMap",
+      "label": "Stretch Map To Fit",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "id": "bicubic",
+      "label": "Bicubic Sampling",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "wrapMode",
+      "label": "Wrap Mode",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Border",
+        "Repeat",
+        "Mirror",
+        "Clamp"
+      ]
+    },
+    {
+      "id": "viewMap",
+      "label": "View Displacement Map",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "legacyMode",
+      "label": "Legacy Mode",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float sourceMode;\nuniform float glassRefraction;\nuniform float refractiveIndex;\nuniform float mapSoften;\nuniform float redRefraction;\nuniform float greenRefraction;\nuniform float blueRefraction;\nuniform float blackLevel;\nuniform float whiteLevel;\nuniform float gamma;\nuniform float lightX;\nuniform float lightY;\nuniform float lightZ;\nuniform float diffuse;\nuniform float stretchMap;\nuniform float bicubic;\nuniform float wrapMode;\nuniform float viewMap;\nuniform float legacyMode;\nfloat2 wrapCoord(float2 p) {\n float2 uv=p/max(size,float2(1.0));\n if(wrapMode>0.5&&wrapMode<1.5) uv=fract(uv);\n else if(wrapMode>1.5&&wrapMode<2.5) { float2 q=mod(uv,2.0); uv=mix(q,2.0-q,step(1.0,q)); }\n else uv=clamp(uv,0.0,1.0);\n return uv*size;\n}\nhalf4 readAt(float2 p){return image.eval(wrapCoord(p));}\nhalf4 main(float2 coord){\n half4 src=readAt(coord);\n float lum=dot(float3(src.rgb),float3(0.2126,0.7152,0.0722));\n float map=sourceMode<0.5?lum:(sourceMode<1.5?mix(0.5,float(src.a),0.5):float(src.a));\n float lo=min(blackLevel,whiteLevel-0.001);\n float hi=max(whiteLevel,lo+0.001);\n float m=pow(clamp((map-lo)/(hi-lo),0.0,1.0),1.0/max(gamma,0.01));\n float2 uv=coord/max(size,float2(1.0));\n float2 grad=float2(dFdx(m),dFdy(m));\n float2 radial=uv-float2(0.5);\n float2 normal=normalize(grad+radial*0.0001+float2(0.00001));\n float scale=glassRefraction*refractiveIndex*min(size.x,size.y)*0.012;\n float soften=clamp(mapSoften/20.0,0.0,1.0);\n float2 delta=normal*scale*(m-0.5)*(1.0-soften*0.35);\n if(legacyMode>0.5) delta*=0.65;\n half4 r=readAt(coord+delta*redRefraction);\n half4 g=readAt(coord+delta*greenRefraction);\n half4 b=readAt(coord+delta*blueRefraction);\n half4 outColor=half4(r.r,g.g,b.b,max(r.a,max(g.a,b.a)));\n float2 light=normalize(float2(lightX,lightY)-uv+float2(0.0001));\n float shade=clamp(0.75+dot(normal,light)*diffuse*lightZ,0.0,1.5);\n outColor.rgb*=half(shade);\n if(viewMap>0.5) return half4(half3(m),1.0);\n return outColor;\n}"
+}
