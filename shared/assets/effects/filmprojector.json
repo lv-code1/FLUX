@@ -1,0 +1,19 @@
+{
+  "id": "filmprojector",
+  "name": "Film Projector",
+  "category": "procedural",
+  "since": "3.1.0",
+  "description": "A vintage film projector look with warm sepia, soft halation, vignette and deterministic frame flicker.",
+  "params": [
+    {"id":"sepia","label":"Sepia","type":"float","default":0.55,"min":0.0,"max":1.0,"step":0.01},
+    {"id":"halation","label":"Halation","type":"float","default":0.35,"min":0.0,"max":1.0,"step":0.01},
+    {"id":"halationRadius","label":"Halation Radius","type":"float","default":12.0,"min":1.0,"max":48.0,"step":0.5,"unit":"px"},
+    {"id":"threshold","label":"Glow Threshold","type":"float","default":0.72,"min":0.0,"max":1.0,"step":0.01},
+    {"id":"vignette","label":"Vignette","type":"float","default":0.42,"min":0.0,"max":1.0,"step":0.01},
+    {"id":"vignetteSize","label":"Vignette Size","type":"float","default":0.58,"min":0.1,"max":1.0,"step":0.01},
+    {"id":"flicker","label":"Projector Flicker","type":"float","default":0.16,"min":0.0,"max":1.0,"step":0.01},
+    {"id":"flickerSpeed","label":"Flicker Speed","type":"float","default":8.0,"min":0.1,"max":30.0,"step":0.1},
+    {"id":"seed","label":"Seed","type":"float","default":1.0,"min":0.0,"max":1000.0,"step":1.0}
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float sepia;\nuniform float halation;\nuniform float halationRadius;\nuniform float threshold;\nuniform float vignette;\nuniform float vignetteSize;\nuniform float flicker;\nuniform float flickerSpeed;\nuniform float seed;\n\nfloat hash21(float2 p) { p = fract(p * float2(123.34, 456.21) + seed * 0.173); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat luma3(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }\n\nhalf4 main(float2 coord) {\n  half4 src = image.eval(coord);\n  if (src.a <= 0.00001) return src;\n  float3 rgb = float3(src.rgb) / float(src.a);\n  float lum = luma3(rgb);\n  float3 warm = float3(lum * 1.07 + 0.03, lum * 0.88 + 0.015, lum * 0.66);\n  rgb = mix(rgb, warm, clamp(sepia, 0.0, 1.0));\n  float r = clamp(halationRadius, 1.0, 48.0);\n  float2 dx = float2(r, 0.0);\n  float2 dy = float2(0.0, r);\n  float2 dd = float2(r * 0.70710678, r * 0.70710678);\n  float glow = 0.0;\n  glow += max(luma3(float3(image.eval(coord + dx).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord - dx).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord + dy).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord - dy).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord + dd).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord - dd).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord + float2(dd.x, -dd.y)).rgb)) - threshold, 0.0);\n  glow += max(luma3(float3(image.eval(coord + float2(-dd.x, dd.y)).rgb)) - threshold, 0.0);\n  glow *= 0.125 * clamp(halation, 0.0, 1.0) * 1.8;\n  float3 haloColor = float3(1.0, 0.34, 0.10);\n  rgb += haloColor * glow * (1.0 - clamp(rgb, 0.0, 1.0));\n  float2 uv = coord / max(size, float2(1.0));\n  float2 centered = (uv - 0.5) * 2.0;\n  float distanceFromCenter = length(centered) * 0.70710678;\n  float edge = smoothstep(clamp(vignetteSize, 0.1, 1.0), 1.35, distanceFromCenter);\n  rgb *= 1.0 - edge * clamp(vignette, 0.0, 1.0);\n  float frame = floor((time + 0.0001) * max(flickerSpeed, 0.1) * 30.0);\n  float f = (hash21(float2(frame, 17.0)) * 2.0 - 1.0) * clamp(flicker, 0.0, 1.0) * 0.12;\n  rgb *= 1.0 + f;\n  return half4(half3(clamp(rgb, 0.0, 1.0) * float(src.a)), src.a);\n}"
+}
