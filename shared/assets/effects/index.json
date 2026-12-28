@@ -258,5 +258,6 @@
   "heatwave",
   "prismdisplacement",
   "rgbseparation",
-  "bokeh"
+  "bokeh",
+  "chromaticglow"
 ]
