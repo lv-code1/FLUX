@@ -17,9 +17,9 @@ Build one FLUX-native effect system and one in-app Effects panel. The deliverabl
 
 | Project | License / value | FLUX policy |
 |---|---|---|
-| EffectCraft | Apache-2.0; its published effects documentation describes a large AE-like registry and CPU/GPU renderer | Candidate for detailed algorithm/parameter research. Verify source files and per-file notices before copying or adapting code. |
-| zzzFX | GPL-3.0; real AE/Premiere/OpenFX plugin with shared effect implementations | Do not copy or link its implementation into the Apache-2.0 FLUX app without a deliberate compatible relicensing decision. Use only as a feature/reference catalogue. |
-| frei0r | GPL-2.0 collection and C plugin API | Do not bundle GPL implementation code in FLUX. Public API/algorithm concepts can inform clean-room implementations; review each license before reuse. |
+| [EffectCraft](https://github.com/storytold/effectcraft) | MIT OR Apache-2.0; 306 AE-like effects; dedicated effects crate (117 Rust source files at audit time) | Primary research/port candidate. Select individual algorithms and parameter semantics; preserve applicable notices and check bundled third-party assets separately. |
+| [zzzFX](https://github.com/zzzEffects/zzzFX) | GPL-3.0-or-later; shared effect library with AE/Premiere and OpenFX builds (VEGAS-compatible hosts) | Feature/behaviour reference only for FLUX's current licensing plan. No code copy unless FLUX deliberately changes licensing and satisfies GPL obligations. |
+| [frei0r](https://github.com/dyne/frei0r) | GPL collection; 100+ portable effects | Feature catalogue and algorithm reference; no direct GPL code import into the current FLUX app. |
 | Natron / OpenFX ecosystem | GPL-2.0 host plus independently licensed plugins | Audit each plugin's own license; never infer plugin license from host license. |
 
 ## FLUX-native architecture
@@ -58,3 +58,30 @@ Fractal Noise, Gradient Ramp, Lightning, Lens Flare, Particles, Audio Spectrum, 
 ## Immediate next engineering task
 
 Generate a 253-entry implementation matrix by tracing every effect ID from JSON definition through renderer dispatch, parameter controls and tests. Mark each effect as: fully implemented, partial, metadata-only, missing, or unverified. Port the first gaps in Wave 1 into the existing runtime before expanding the visible catalog.
+
+## Additional VEGAS / OpenFX sources (audited 2026-12-28)
+
+| Project | License / inventory | FLUX port decision |
+|---|---|---|
+| [purzOS OFX](https://github.com/purzbeats/purzos-ofx) | MIT; 64 native OFX effects covering CRT/VHS, analog, pixel art, glitch/datamosh, grades and optical warps | High-priority port source. Start with deterministic, frame-local effects (scanlines, channel delay, wave shear, halftone, posterize); preserve seed/frame determinism and test on FLUX's Skia frame pipeline. |
+| [FilmLook OFX](https://github.com/AgitationSkeleton/filmlook-ofx) | MIT; Film Projector, Film Grain and Typewriter Text; keyframable controls | High-priority reference for film grain/projector and typewriter timing. Reimplement against FLUX's renderer; its Typewriter uses Windows GDI, so that part needs a cross-platform text implementation. |
+| [OpenFX SDK](https://github.com/AcademySoftwareFoundation/openfx) | BSD-3-Clause standard/API | Useful interoperability reference, but native OFX binaries are not Android plugins. FLUX should port effect algorithms into its own runtime rather than load desktop OFX binaries. |
+| [zzzFX](https://github.com/zzzEffects/zzzFX) | GPL-3.0-or-later; AE/Premiere and OpenFX support | Use as a breadth checklist, not a source-code donor under current FLUX licensing. |
+
+### First port shortlist from VEGAS / OFX collections
+
+1. **Analog / film:** Film Grain, Film Projector, halation, vignette, flicker, gate weave.
+2. **CRT / VHS:** scanlines, phosphor triads, chroma bleed, tape dropout, line jitter, ghosting, signal noise.
+3. **Glitch:** channel delay, block displacement, bit crush, line stutter, wave shear, deterministic datamosh-style smearing.
+4. **Pixel / print:** posterize, ordered/error-diffusion dither, mosaic, halftone, crosshatch, glyph blocks.
+5. **Typography:** typewriter reveal, cursor, per-character timing and keyframed start delay.
+
+These are target behaviours, not claims that they have already been ported. Each item must be checked against the existing FLUX catalog and renderer before implementation to avoid duplicates.
+
+## Source-code intake rules
+
+- Prefer MIT, BSD-2/3-Clause, Apache-2.0 sources compatible with FLUX; record exact repository revision and license in a provenance manifest.
+- Treat GPL sources as reference-only unless the project explicitly chooses a GPL-compatible distribution strategy.
+- Do not copy commercial AE/VEGAS plugin binaries, proprietary shaders, presets, icons or reverse-engineered code.
+- Desktop AE/OFX plugins are not directly loadable by Android FLUX. Port their image-processing algorithms and parameter behaviour to the FLUX frame/render APIs.
+- Keep a clean separation between upstream code, FLUX adaptations and independently written implementations.
