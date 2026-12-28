@@ -257,5 +257,6 @@
   "chromaticaberration",
   "heatwave",
   "prismdisplacement",
-  "rgbseparation"
+  "rgbseparation",
+  "bokeh"
 ]
