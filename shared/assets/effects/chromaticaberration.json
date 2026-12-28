@@ -1,0 +1,210 @@
+{
+  "id": "chromaticaberration",
+  "name": "Chromatic Aberration",
+  "category": "distort",
+  "since": "4.2.1",
+  "description": "FLUX-native recreation of the optical RGB lens-fringing workflow documented for Maxon Red Giant Universe Chromatic Aberration. Separates colour channels around an adjustable optical centre with radial distortion, rotation, blur, tint, saturation and edge falloff. Independent implementation; not affiliated with or endorsed by Maxon.",
+  "attribution": "Visual/functional reference: Chromatic Aberration — Maxon, Red Giant Universe. This FLUX implementation is independently written; no Maxon source code, binaries, proprietary shaders or preset files are included.",
+  "presets": [
+    {
+      "name": "Subtle Lens",
+      "values": {
+        "amount": 0.18,
+        "rotation": 0,
+        "lensRadius": 85,
+        "edgeFalloff": 35,
+        "chromaticSaturation": 80,
+        "chromaticTint": 0,
+        "redScale": 1.012,
+        "greenScale": 1,
+        "blueScale": 0.988
+      }
+    },
+    {
+      "name": "Prism Burst",
+      "values": {
+        "amount": 0.62,
+        "rotation": 0,
+        "lensRadius": 100,
+        "edgeFalloff": 70,
+        "chromaticSaturation": 100,
+        "chromaticTint": 12,
+        "redScale": 1.045,
+        "greenScale": 1,
+        "blueScale": 0.955
+      }
+    },
+    {
+      "name": "Radial Fringing",
+      "values": {
+        "amount": 0.38,
+        "rotation": 18,
+        "lensRadius": 72,
+        "edgeFalloff": 48,
+        "chromaticSaturation": 92,
+        "chromaticTint": -8,
+        "redScale": 1.025,
+        "greenScale": 1,
+        "blueScale": 0.975
+      }
+    },
+    {
+      "name": "Dream Lens",
+      "values": {
+        "amount": 0.28,
+        "rotation": -12,
+        "lensRadius": 55,
+        "edgeFalloff": 82,
+        "chromaticSaturation": 65,
+        "chromaticTint": 18,
+        "redScale": 1.02,
+        "greenScale": 1,
+        "blueScale": 0.98
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "centerX",
+      "label": "Center X",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "centerY",
+      "label": "Center Y",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "amount",
+      "label": "Aberration Amount",
+      "type": "float",
+      "default": 0.28,
+      "min": 0,
+      "max": 2,
+      "step": 0.01
+    },
+    {
+      "id": "rotation",
+      "label": "Rotation",
+      "type": "angle",
+      "default": 0,
+      "min": -360,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "id": "lensRadius",
+      "label": "Lens Radius",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 500,
+      "step": 1
+    },
+    {
+      "id": "edgeFalloff",
+      "label": "Edge Falloff",
+      "type": "float",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "gaussianBlur",
+      "label": "Gaussian Blur",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    {
+      "id": "radialBlur",
+      "label": "Radial Blur",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    {
+      "id": "chromaticSaturation",
+      "label": "Chromatic Saturation",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "id": "chromaticTint",
+      "label": "Chromatic Tint",
+      "type": "float",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "redGreenDistortion",
+      "label": "Red/Green Distortion",
+      "type": "float",
+      "default": 0.02,
+      "min": -0.5,
+      "max": 0.5,
+      "step": 0.001
+    },
+    {
+      "id": "greenBlueDistortion",
+      "label": "Green/Blue Distortion",
+      "type": "float",
+      "default": 0.02,
+      "min": -0.5,
+      "max": 0.5,
+      "step": 0.001
+    },
+    {
+      "id": "redScale",
+      "label": "Red Scale",
+      "type": "float",
+      "default": 1.02,
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.001
+    },
+    {
+      "id": "greenScale",
+      "label": "Green Scale",
+      "type": "float",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.001
+    },
+    {
+      "id": "blueScale",
+      "label": "Blue Scale",
+      "type": "float",
+      "default": 0.98,
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.001
+    },
+    {
+      "id": "reverse",
+      "label": "Reverse RGB Order",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float centerX;\nuniform float centerY;\nuniform float amount;\nuniform float rotation;\nuniform float lensRadius;\nuniform float edgeFalloff;\nuniform float gaussianBlur;\nuniform float radialBlur;\nuniform float chromaticSaturation;\nuniform float chromaticTint;\nuniform float redGreenDistortion;\nuniform float greenBlueDistortion;\nuniform float redScale;\nuniform float greenScale;\nuniform float blueScale;\nuniform float reverse;\nfloat2 safeCoord(float2 p) { return clamp(p, float2(0.5), max(size - 0.5, float2(0.5))); }\nhalf4 sampleAt(float2 p) { return image.eval(safeCoord(p)); }\nhalf4 main(float2 coord) {\n    float2 center = float2(centerX, centerY) * size;\n    float2 delta = coord - center;\n    float radius = length(delta);\n    float2 dir = radius > 0.001 ? delta / radius : float2(0.0, 0.0);\n    float angle = radians(rotation);\n    float2 axis = float2(dir.x * cos(angle) - dir.y * sin(angle), dir.x * sin(angle) + dir.y * cos(angle));\n    float normalizedRadius = radius / max(length(size) * 0.5, 1.0);\n    float mask = smoothstep(max(lensRadius / 500.0, 0.0), max(lensRadius / 500.0 + (1.0 - edgeFalloff / 100.0) * 0.75, 0.001), normalizedRadius);\n    float strength = amount * mask;\n    float rShift = strength * (redGreenDistortion + 0.025) * min(size.x, size.y);\n    float bShift = strength * (greenBlueDistortion + 0.025) * min(size.x, size.y);\n    float2 rc = center + delta * redScale + axis * rShift;\n    float2 gc = center + delta * greenScale;\n    float2 bc = center + delta * blueScale - axis * bShift;\n    if (reverse > 0.5) { float2 tmp = rc; rc = bc; bc = tmp; }\n    half4 r = sampleAt(rc);\n    half4 g = sampleAt(gc);\n    half4 b = sampleAt(bc);\n    float blur = clamp(gaussianBlur + radialBlur * normalizedRadius, 0.0, 20.0);\n    if (blur > 0.01) {\n        half4 r2 = sampleAt(rc + axis * blur);\n        half4 g2 = sampleAt(gc + axis * blur * 0.5);\n        half4 b2 = sampleAt(bc - axis * blur);\n        r = (r + r2) * 0.5;\n        g = (g + g2) * 0.5;\n        b = (b + b2) * 0.5;\n    }\n    half alpha = max(r.a, max(g.a, b.a));\n    if (alpha <= 0.001) return half4(0.0);\n    float3 rgb = float3(r.r, g.g, b.b) / float(alpha);\n    float luma = dot(rgb, float3(0.2126, 0.7152, 0.0722));\n    rgb = mix(float3(luma), rgb, clamp(chromaticSaturation / 100.0, 0.0, 2.0));\n    float tint = chromaticTint / 100.0;\n    rgb.r *= 1.0 + tint * 0.25;\n    rgb.b *= 1.0 - tint * 0.25;\n    return half4(half3(clamp(rgb, 0.0, 1.0) * float(alpha)), alpha);\n}"
+}
