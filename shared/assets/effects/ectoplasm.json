@@ -1,77 +1,481 @@
 {
   "id": "ectoplasm",
-  "name": "Ecto Plasma",
+  "name": "Ecto",
   "category": "procedural",
   "since": "3.1.0",
-  "description": "An original spectral ectoplasm treatment: animated wispy plasma, a bright inner edge and a soft colored aura around the layer. Inspired by the visual language of motion-graphics energy effects; no third-party plugin code or assets are included.",
+  "description": "Ecto-style animated fractal glow for text, logos and image layers. Recreates the visual approach of Maxon Red Giant Universe Ecto as an independent FLUX implementation. Reference/credit: Ecto is an original effect published by Maxon in the Red Giant Universe suite; FLUX is not affiliated with or endorsed by Maxon. Includes editable spectral looks, layered inner/outer glow, fractal distortion, source tinting, spill, pulse and animation controls.",
+  "attribution": "Visual reference: Ecto — Maxon, Red Giant Universe. Original plugin and official preset authorship belongs to Maxon. This FLUX implementation is independently written and includes no Maxon code, binaries, trademarks or preset files.",
+  "presets": [
+    {
+      "name": "Phantom",
+      "values": {
+        "look": 0,
+        "pattern": 0,
+        "colorPreset": 0,
+        "innerColor": "#b6d7ff",
+        "outerColor": "#4936ff",
+        "glowIntensity": 7,
+        "distortion": 48,
+        "distortSource": 12,
+        "flow": 18,
+        "pulseIntensity": 12
+      }
+    },
+    {
+      "name": "Electric",
+      "values": {
+        "look": 1,
+        "pattern": 2,
+        "colorPreset": 1,
+        "innerColor": "#e9ffff",
+        "outerColor": "#00aaff",
+        "glowIntensity": 8,
+        "distortion": 75,
+        "distortSource": 28,
+        "flow": 32,
+        "pulseIntensity": 24
+      }
+    },
+    {
+      "name": "Flame",
+      "values": {
+        "look": 2,
+        "pattern": 3,
+        "colorPreset": 2,
+        "innerColor": "#fff4b0",
+        "outerColor": "#ff3a00",
+        "glowIntensity": 8,
+        "distortion": 62,
+        "distortSource": 20,
+        "flow": 22,
+        "pulseIntensity": 18
+      }
+    },
+    {
+      "name": "Ghost Wind",
+      "values": {
+        "look": 3,
+        "pattern": 0,
+        "colorPreset": 3,
+        "innerColor": "#e5ffff",
+        "outerColor": "#72baff",
+        "glowIntensity": 5,
+        "distortion": 30,
+        "distortSource": 8,
+        "flow": 12,
+        "pulseIntensity": 8
+      }
+    },
+    {
+      "name": "Plasma Beam",
+      "values": {
+        "look": 4,
+        "pattern": 1,
+        "colorPreset": 1,
+        "innerColor": "#ffffff",
+        "outerColor": "#b000ff",
+        "glowIntensity": 9,
+        "distortion": 88,
+        "distortSource": 18,
+        "flow": 40,
+        "pulseIntensity": 35
+      }
+    },
+    {
+      "name": "Infection",
+      "values": {
+        "look": 5,
+        "pattern": 0,
+        "colorPreset": 4,
+        "innerColor": "#d8ff66",
+        "outerColor": "#1b9c50",
+        "glowIntensity": 7,
+        "distortion": 92,
+        "distortSource": 42,
+        "flow": 9,
+        "pulseIntensity": 10
+      }
+    },
+    {
+      "name": "Outline",
+      "values": {
+        "look": 6,
+        "pattern": 2,
+        "colorPreset": 0,
+        "innerColor": "#ffffff",
+        "outerColor": "#4c7cff",
+        "glowIntensity": 6,
+        "distortion": 18,
+        "distortSource": 0,
+        "flow": 8,
+        "pulseIntensity": 0
+      }
+    },
+    {
+      "name": "Brimstone",
+      "values": {
+        "look": 7,
+        "pattern": 3,
+        "colorPreset": 2,
+        "innerColor": "#ffe7a0",
+        "outerColor": "#d02000",
+        "glowIntensity": 10,
+        "distortion": 100,
+        "distortSource": 35,
+        "flow": 26,
+        "pulseIntensity": 30
+      }
+    }
+  ],
   "params": [
     {
-      "id": "color",
-      "label": "Plasma Color",
-      "type": "color",
-      "default": "#a45cff"
+      "id": "look",
+      "label": "Look Preset",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Phantom",
+        "Electric",
+        "Flame",
+        "Ghost Wind",
+        "Plasma Beam",
+        "Infection",
+        "Outline",
+        "Brimstone"
+      ]
     },
     {
-      "id": "coreColor",
-      "label": "Core Color",
-      "type": "color",
-      "default": "#e6d6ff"
+      "id": "sourceUnmult",
+      "label": "Unmult Black Source",
+      "type": "switch",
+      "default": false
     },
     {
-      "id": "intensity",
-      "label": "Intensity",
+      "id": "tint",
+      "label": "Source Tint",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "id": "tintStrength",
+      "label": "Tint Strength",
       "type": "float",
-      "default": 0.85,
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "preserveLuma",
+      "label": "Preserve Source Luma",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "id": "distortSource",
+      "label": "Distort Source",
+      "type": "float",
+      "default": 18,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "distortDetail",
+      "label": "Source Distortion Detail",
+      "type": "float",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "glowIntensity",
+      "label": "Glow Intensity",
+      "type": "float",
+      "default": 7,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    {
+      "id": "distortion",
+      "label": "Glow Distortion",
+      "type": "float",
+      "default": 48,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "size",
+      "label": "Glow Size",
+      "type": "float",
+      "default": 35,
+      "min": 1,
+      "max": 100,
+      "step": 0.5
+    },
+    {
+      "id": "colorPreset",
+      "label": "Color Preset",
+      "type": "choice",
+      "default": 0,
+      "options": [
+        "Custom",
+        "Ice",
+        "Fire",
+        "Spectral",
+        "Toxic"
+      ]
+    },
+    {
+      "id": "innerColor",
+      "label": "Inner Color",
+      "type": "color",
+      "default": "#b6d7ff"
+    },
+    {
+      "id": "outerColor",
+      "label": "Outer Color",
+      "type": "color",
+      "default": "#4936ff"
+    },
+    {
+      "id": "glowFromSource",
+      "label": "Glow Color From Source",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "contrast",
+      "label": "Glow Contrast",
+      "type": "float",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "innerThickness",
+      "label": "Inner Thickness",
+      "type": "float",
+      "default": 0.8,
       "min": 0,
       "max": 2,
       "step": 0.01
     },
     {
-      "id": "edgeWidth",
-      "label": "Edge Width",
+      "id": "outerThickness",
+      "label": "Outer Thickness",
       "type": "float",
-      "default": 18,
-      "min": 1,
-      "max": 80,
-      "step": 0.5,
-      "unit": "px"
-    },
-    {
-      "id": "wisps",
-      "label": "Wisp Detail",
-      "type": "float",
-      "default": 0.65,
+      "default": 1,
       "min": 0,
-      "max": 1,
+      "max": 2,
       "step": 0.01
     },
     {
-      "id": "scale",
-      "label": "Plasma Scale",
+      "id": "fill",
+      "label": "Fill",
       "type": "float",
-      "default": 0.018,
-      "min": 0.003,
-      "max": 0.08,
-      "step": 0.001
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "step": 1
     },
     {
-      "id": "speed",
+      "id": "innerIntensity",
+      "label": "Inner Intensity",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "id": "outerIntensity",
+      "label": "Outer Intensity",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    {
+      "id": "spillWidth",
+      "label": "Spill Width",
+      "type": "float",
+      "default": 2,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    {
+      "id": "spillIntensity",
+      "label": "Spill Intensity",
+      "type": "float",
+      "default": 1,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    {
+      "id": "spillSoften",
+      "label": "Spill Soften",
+      "type": "float",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "noise",
+      "label": "Fractal Noise",
+      "type": "float",
+      "default": 18,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "offsetX",
+      "label": "Glow Offset X",
+      "type": "float",
+      "default": 0,
+      "min": -500,
+      "max": 500,
+      "step": 1
+    },
+    {
+      "id": "offsetY",
+      "label": "Glow Offset Y",
+      "type": "float",
+      "default": 0,
+      "min": -500,
+      "max": 500,
+      "step": 1
+    },
+    {
+      "id": "pattern",
+      "label": "Fractal Pattern",
+      "type": "choice",
+      "default": 1,
+      "options": [
+        "Clouds",
+        "Plasma",
+        "Electric",
+        "Brimstone"
+      ]
+    },
+    {
+      "id": "complexity",
+      "label": "Complexity",
+      "type": "float",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "id": "fractalScale",
+      "label": "Fractal Scale",
+      "type": "float",
+      "default": 35,
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "detail",
+      "label": "Fractal Detail",
+      "type": "float",
+      "default": 45,
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "aspect",
+      "label": "Fractal Aspect",
+      "type": "float",
+      "default": 1,
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1
+    },
+    {
+      "id": "direction",
+      "label": "Flow Direction",
+      "type": "float",
+      "default": 90,
+      "min": 0,
+      "max": 360,
+      "step": 1,
+      "unit": "°"
+    },
+    {
+      "id": "flow",
       "label": "Flow Speed",
       "type": "float",
-      "default": 1,
+      "default": 18,
       "min": 0,
-      "max": 5,
-      "step": 0.05
+      "max": 100,
+      "step": 0.1
     },
     {
-      "id": "seed",
-      "label": "Seed",
+      "id": "evolution",
+      "label": "Evolution",
       "type": "float",
-      "default": 1,
+      "default": 0,
       "min": 0,
       "max": 1000,
+      "step": 0.1
+    },
+    {
+      "id": "pulseSpeed",
+      "label": "Pulse Speed",
+      "type": "float",
+      "default": 5,
+      "min": 0,
+      "max": 50,
+      "step": 0.1
+    },
+    {
+      "id": "pulseIntensity",
+      "label": "Pulse Intensity",
+      "type": "float",
+      "default": 12,
+      "min": 0,
+      "max": 100,
       "step": 1
+    },
+    {
+      "id": "glowOpacity",
+      "label": "Glow Opacity",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "sourceOpacity",
+      "label": "Source Opacity",
+      "type": "float",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "glowBehind",
+      "label": "Glow Behind Source",
+      "type": "switch",
+      "default": true
     }
   ],
-  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nlayout(color) uniform half4 color;\nlayout(color) uniform half4 coreColor;\nuniform float intensity;\nuniform float edgeWidth;\nuniform float wisps;\nuniform float scale;\nuniform float speed;\nuniform float seed;\n\nfloat hash21(float2 p) {\n  p = fract(p * float2(123.34, 456.21) + seed * 0.173);\n  p += dot(p, p + 45.32);\n  return fract(p.x * p.y);\n}\nfloat noise2(float2 p) {\n  float2 i = floor(p);\n  float2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash21(i), hash21(i + float2(1.0, 0.0)), f.x),\n             mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), f.x), f.y);\n}\nfloat fbm2(float2 p) {\n  float v = 0.0;\n  float a = 0.5;\n  for (int i = 0; i < 5; i++) {\n    v += noise2(p) * a;\n    p = p * 2.03 + float2(13.7, 9.2);\n    a *= 0.5;\n  }\n  return v;\n}\nfloat maskAt(float2 p) {\n  return float(image.eval(clamp(p, float2(0.0), size - 1.0)).a);\n}\nhalf4 main(float2 coord) {\n  half4 src = image.eval(coord);\n  float radius = clamp(edgeWidth, 1.0, 80.0);\n  float2 dirs[8] = float2[8](\n    float2(1.0,0.0), float2(-1.0,0.0), float2(0.0,1.0), float2(0.0,-1.0),\n    float2(0.707,0.707), float2(-0.707,0.707), float2(0.707,-0.707), float2(-0.707,-0.707)\n  );\n  float nearMask = 0.0;\n  for (int i = 0; i < 8; i++) nearMask = max(nearMask, maskAt(coord + dirs[i] * radius));\n  float inside = float(src.a);\n  float edge = clamp(nearMask - inside, 0.0, 1.0);\n  float2 uv = coord * max(scale, 0.003);\n  float t = time * speed;\n  float2 flow = float2(fbm2(uv * 1.7 + float2(t, seed)), fbm2(uv * 1.7 - float2(seed, t))) - 0.5;\n  float n = fbm2(uv + flow * (2.0 + wisps * 7.0) + float2(0.0, -t * 1.8));\n  float strand = smoothstep(0.43, 0.78, n + wisps * (0.5 - abs(noise2(uv * 3.0 + t) - 0.5)));\n  float aura = edge * (0.28 + 0.72 * strand) * intensity;\n  float inner = inside * smoothstep(0.25, 0.92, 1.0 - nearMask + 0.35) * strand * 0.32 * intensity;\n  float3 base = float3(src.rgb) / max(float(src.a), 0.0001);\n  float3 plasma = float3(color.rgb) * aura * float(color.a);\n  float3 core = float3(coreColor.rgb) * inner * float(coreColor.a);\n  float3 rgb = clamp(base * inside + plasma + core, 0.0, 1.0);\n  float outA = clamp(inside + aura * float(color.a) * 0.72, 0.0, 1.0);\n  return half4(half3(rgb), half(outA));\n}"
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float look;\nuniform float sourceUnmult;\nlayout(color) uniform half4 tint;\nuniform float tintStrength;\nuniform float preserveLuma;\nuniform float distortSource;\nuniform float distortDetail;\nuniform float glowIntensity;\nuniform float distortion;\nuniform float size;\nlayout(color) uniform half4 innerColor;\nlayout(color) uniform half4 outerColor;\nuniform float glowFromSource;\nuniform float contrast;\nuniform float innerThickness;\nuniform float outerThickness;\nuniform float fill;\nuniform float innerIntensity;\nuniform float outerIntensity;\nuniform float spillWidth;\nuniform float spillIntensity;\nuniform float spillSoften;\nuniform float noise;\nuniform float offsetX;\nuniform float offsetY;\nuniform float pattern;\nuniform float complexity;\nuniform float fractalScale;\nuniform float detail;\nuniform float aspect;\nuniform float direction;\nuniform float flow;\nuniform float evolution;\nuniform float pulseSpeed;\nuniform float pulseIntensity;\nuniform float glowOpacity;\nuniform float sourceOpacity;\nuniform float glowBehind;\n\nfloat hash31(float3 p) {\n  p = fract(p * 0.1031);\n  p += dot(p, p.zyx + 31.32);\n  return fract((p.x + p.y) * p.z);\n}\nfloat noise3(float3 p) {\n  float3 i = floor(p);\n  float3 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  float a = hash31(i);\n  float b = hash31(i + float3(1.0,0.0,0.0));\n  float c = hash31(i + float3(0.0,1.0,0.0));\n  float d = hash31(i + float3(1.0,1.0,0.0));\n  float e = hash31(i + float3(0.0,0.0,1.0));\n  float f1 = hash31(i + float3(1.0,0.0,1.0));\n  float g = hash31(i + float3(0.0,1.0,1.0));\n  float h = hash31(i + float3(1.0,1.0,1.0));\n  return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y),\n             mix(mix(e,f1,f.x),mix(g,h,f.x),f.y),f.z);\n}\nfloat fractal(float3 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  float norm = 0.0;\n  for (int i=0;i<10;i++) {\n    if (float(i)>=clamp(complexity,1.0,10.0)) break;\n    sum += noise3(p)*amp;\n    norm += amp;\n    p = p*2.03 + float3(13.1,7.7,3.3);\n    amp *= 0.52;\n  }\n  return sum/max(norm,0.0001);\n}\nfloat alphaAt(float2 p) {\n  return float(image.eval(clamp(p,float2(0.0),size-float2(1.0))).a);\n}\nfloat3 rgbAt(float2 p) {\n  half4 c=image.eval(clamp(p,float2(0.0),size-float2(1.0)));\n  return c.a>0.0001 ? float3(c.rgb)/float(c.a) : float3(0.0);\n}\nhalf4 main(float2 coord) {\n  half4 src=image.eval(coord);\n  float2 dir=float2(cos(radians(direction)),sin(radians(direction)));\n  float t=time*flow*0.035+evolution*0.01;\n  float2 fp=(coord-size*0.5)/max(fractalScale,1.0);\n  fp.y*=max(aspect,0.1);\n  float f=fractal(float3(fp+dir*t, t*0.7));\n  float f2=fractal(float3(fp*1.73-dir*t*0.63+19.2,t*0.43+7.0));\n  float patternField=pattern<0.5 ? f : pattern<1.5 ? mix(f,f2,0.35) : pattern<2.5 ? abs(f-f2)*1.8 : pow(max(f,0.001),0.45);\n  float2 warp=(float2(f,f2)-0.5)*distortion*0.10;\n  float2 sourceCoord=coord+warp*distortSource*0.08;\n  half4 warped=image.eval(sourceCoord);\n  float sourceA=sourceUnmult>0.5 ? max(warped.a,1.0-float(max(warped.r,max(warped.g,warped.b)))) : float(warped.a);\n  float3 sourceRGB=warped.a>0.0001 ? float3(warped.rgb)/float(warped.a) : float3(0.0);\n  float oldLuma=dot(sourceRGB,float3(0.299,0.587,0.114));\n  float3 tinted=mix(sourceRGB,float3(tint.rgb),clamp(tintStrength*0.01,0.0,1.0));\n  if (preserveLuma>0.5) tinted*=oldLuma/max(dot(tinted,float3(0.299,0.587,0.114)),0.0001);\n  float2 glowCoord=coord-float2(offsetX,offsetY);\n  float a0=alphaAt(glowCoord);\n  float radius=max(1.0,size*0.18);\n  float a1=alphaAt(glowCoord+float2(radius,0.0));\n  float a2=alphaAt(glowCoord-float2(radius,0.0));\n  float a3=alphaAt(glowCoord+float2(0.0,radius));\n  float a4=alphaAt(glowCoord-float2(0.0,radius));\n  float a5=alphaAt(glowCoord+float2(radius*0.707,radius*0.707));\n  float a6=alphaAt(glowCoord+float2(-radius*0.707,radius*0.707));\n  float a7=alphaAt(glowCoord+float2(radius*0.707,-radius*0.707));\n  float a8=alphaAt(glowCoord-float2(radius*0.707,radius*0.707));\n  float spread=max(max(max(a1,a2),max(a3,a4)),max(max(a5,a6),max(a7,a8)));\n  float glowMask=max(spread-a0,0.0);\n  float sourceDistort=fractal(float3(sourceCoord/max(fractalScale,1.0),t+distortDetail*0.01));\n  glowMask*=mix(0.45,1.35,smoothstep(0.15,0.85,patternField+sourceDistort*noise*0.002));\n  float inner=smoothstep(0.02,0.8,a0)*pow(max(a0,0.0),max(0.1,innerThickness));\n  float outer=glowMask*pow(max(1.0-spread,0.0),max(0.1,outerThickness));\n  float pulse=1.0+sin(time*pulseSpeed*0.628+evolution*0.05)*pulseIntensity*0.01;\n  float strength=pow(max(glowIntensity,0.0),1.25)*0.12*clamp(fill*0.01,0.0,1.0)*pulse;\n  float3 srcGlow=mix(mix(float3(innerColor.rgb),float3(outerColor.rgb),clamp(patternField,0.0,1.0)),sourceRGB,glowFromSource*0.01);\n  float3 innerRGB=float3(innerColor.rgb)*inner*innerIntensity*0.01;\n  float3 outerRGB=float3(outerColor.rgb)*outer*outerIntensity*0.01;\n  float n=(fractal(float3(coord*0.025,t+13.0))-0.5)*noise*0.004;\n  float3 glowRGB=(innerRGB+outerRGB+srcGlow*(n+0.12))*strength*clamp(glowOpacity*0.01,0.0,1.0);\n  float spill=glowMask*spillWidth*0.12*spillIntensity;\n  glowRGB+=srcGlow*spill*(1.0-spillSoften*0.008);\n  float sourceAlpha=sourceA*clamp(sourceOpacity*0.01,0.0,1.0);\n  float3 sourceOut=tinted*sourceAlpha;\n  float3 outRGB=glowBehind>0.5 ? glowRGB+sourceOut*(1.0-clamp(glowMask*0.5,0.0,1.0)) : sourceOut+glowRGB;\n  float outA=clamp(sourceAlpha+glowMask*strength*0.55,0.0,1.0);\n  return half4(half3(clamp(outRGB,0.0,1.0)),half(outA));\n}"
 }
