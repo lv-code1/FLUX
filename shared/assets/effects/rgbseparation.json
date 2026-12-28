@@ -1,0 +1,133 @@
+{
+  "id": "rgbseparation",
+  "name": "RGB Separation",
+  "category": "distort",
+  "description": "Directional RGB channel offset with adjustable radius, angle, edge distortion, linear or radial displacement and center. Independent FLUX implementation of the Maxon Universe RGB Separation workflow.",
+  "attribution": "Visual/functional reference: RGB Separation — Maxon, Red Giant Universe. Independently implemented for FLUX; no Maxon source code, binaries, proprietary shaders or preset files are included.",
+  "presets": [
+    {
+      "name": "Classic Horizontal",
+      "values": {
+        "radius": 75,
+        "angle": 0,
+        "distortion": 0,
+        "linear": true
+      }
+    },
+    {
+      "name": "Diagonal Prism",
+      "values": {
+        "radius": 95,
+        "angle": 35,
+        "distortion": 18,
+        "linear": false
+      }
+    },
+    {
+      "name": "Soft Lens Split",
+      "values": {
+        "radius": 38,
+        "angle": 0,
+        "distortion": 8,
+        "linear": true,
+        "edgeFalloff": 35
+      }
+    },
+    {
+      "name": "Hard Glitch",
+      "values": {
+        "radius": 180,
+        "angle": 0,
+        "distortion": 55,
+        "linear": true
+      }
+    }
+  ],
+  "params": [
+    {
+      "id": "radius",
+      "label": "Radius",
+      "type": "float",
+      "default": 60,
+      "min": -500,
+      "max": 500,
+      "step": 1
+    },
+    {
+      "id": "angle",
+      "label": "Angle",
+      "type": "angle",
+      "default": 0,
+      "min": -360,
+      "max": 360,
+      "step": 1
+    },
+    {
+      "id": "distortion",
+      "label": "Distortion",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "linear",
+      "label": "Linear Offset",
+      "type": "switch",
+      "default": true
+    },
+    {
+      "id": "centerX",
+      "label": "Center X",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "centerY",
+      "label": "Center Y",
+      "type": "float",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.001
+    },
+    {
+      "id": "edgeFalloff",
+      "label": "Edge Falloff",
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "channelScale",
+      "label": "Channel Scale",
+      "type": "float",
+      "default": 1,
+      "min": 0.1,
+      "max": 3,
+      "step": 0.01
+    },
+    {
+      "id": "greenOffset",
+      "label": "Green Offset",
+      "type": "float",
+      "default": 0,
+      "min": -100,
+      "max": 100,
+      "step": 0.1
+    },
+    {
+      "id": "reverse",
+      "label": "Reverse Red And Blue",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "sksl": "uniform shader image;\nuniform float2 size;\nuniform float time;\nuniform float radius;\nuniform float angle;\nuniform float distortion;\nuniform float linear;\nuniform float centerX;\nuniform float centerY;\nuniform float edgeFalloff;\nuniform float channelScale;\nuniform float greenOffset;\nuniform float reverse;\nfloat2 safeP(float2 p){return clamp(p,float2(0.5),max(size-0.5,float2(0.5)));}\nhalf4 sampleP(float2 p){return image.eval(safeP(p));}\nhalf4 main(float2 coord){\n float2 center=float2(centerX,centerY)*size;\n float2 d=coord-center;\n float a=radians(angle);\n float2 axis=float2(cos(a),sin(a));\n float2 perp=float2(-axis.y,axis.x);\n float2 radial=length(d)>0.001?normalize(d):float2(0.0);\n float mask=1.0-smoothstep(0.0,max(edgeFalloff/100.0,0.001),length(d)/max(length(size)*0.5,1.0));\n float amount=radius*channelScale*0.01*mask;\n float2 base=linear>0.5?axis:radial;\n float2 warp=perp*(distortion/100.0)*dot(d/ max(size,float2(1.0)),axis)*min(size.x,size.y)*0.08;\n float2 ro=base*amount+warp;\n float2 go=base*greenOffset*0.01+warp*0.5;\n float2 bo=-base*amount+warp;\n half4 r=sampleP(coord+ro);\n half4 g=sampleP(coord+go);\n half4 b=sampleP(coord+bo);\n if(reverse>0.5){half t=r.r;r.r=b.r;b.b=t;}\n return half4(r.r,g.g,b.b,max(r.a,max(g.a,b.a)));\n}"
+}
